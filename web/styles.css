@@ -13,8 +13,8 @@
   --bg-mobile-menu: rgba(250, 249, 246, 0.98);
 
   --ink-primary: #18181B;
-  --ink-secondary: #52525B;
-  --ink-muted: #71717A;
+  --ink-secondary: #3F3F46;
+  --ink-muted: #52525B;
 
   --accent: #1E3A5F;
   --accent-hover: #152A45;
@@ -628,13 +628,12 @@ button, input, select, textarea {
 
 .tagline-word {
   display: inline-block;
-  color: var(--ink-primary);
-  opacity: 0.28;
-  transition: opacity var(--dur-layout) var(--ease-base);
+  color: #52525B;
+  transition: color var(--dur-layout) var(--ease-base);
 }
 
 .tagline-word.is-lit {
-  opacity: 1;
+  color: var(--ink-primary);
 }
 
 /* ==========================================================================

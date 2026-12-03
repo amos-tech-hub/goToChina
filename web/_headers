@@ -2,6 +2,8 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -11,11 +13,14 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+
 /styles.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 
 /app.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 
 /data.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800

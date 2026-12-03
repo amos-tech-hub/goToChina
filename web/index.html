@@ -23,7 +23,8 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="./styles.css">
 
   <!-- Google tag (gtag.js) - GA4 -->
@@ -162,7 +163,7 @@
   </header>
 
   <!-- Full Height Mobile Menu (B7) -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
     <ul class="mobile-menu-list">
       <li class="mobile-menu-item"><a href="#guides" class="heading-4 mobile-nav-link" data-i18n="nav.guides">Hospital guides</a></li>
       <li class="mobile-menu-item"><a href="./guides/index.html" class="heading-4 mobile-nav-link">City playbooks</a></li>

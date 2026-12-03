@@ -60,6 +60,7 @@ function initMobileMenu() {
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-hidden", String(!open));
+    menu.inert = !open;
     menu.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
   };

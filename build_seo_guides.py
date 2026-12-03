@@ -850,7 +850,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
               <h3 class="title-3">Airalo China travel eSIM</h3>
               <p class="body-6 text-secondary">Keep WhatsApp, Google Maps, and email working immediately when you land.</p>
             </div>
-            <a href="https://www.airalo.com/china-esim" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-secondary button-sm" style="width:fit-content;">View Airalo eSIM</a>
+            <a href="https://airalo.tpo.li/ks8ppZvV" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-secondary button-sm" style="width:fit-content;">View Airalo eSIM</a>
           </article>
           <article class="affiliate-card">
             <div style="display:flex;flex-direction:column;gap:8px;">

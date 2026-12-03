@@ -422,7 +422,7 @@ export const ROUTE_TEMPLATES = {
         title: "China travel eSIM with built in global routing",
         detail: "Keep WhatsApp, Google Maps, and email working immediately on arrival via Airalo.",
         cta: "View China eSIM plans",
-        url: "https://www.airalo.com/china-esim",
+        url: "https://airalo.tpo.li/ks8ppZvV",
         tag: "Affiliate partner",
       },
       {
@@ -480,7 +480,7 @@ export const ROUTE_TEMPLATES = {
         title: "High speed China roaming eSIM",
         detail: "Access hospital emails, WhatsApp, and translation apps reliably inside hospital buildings.",
         cta: "Get China eSIM",
-        url: "https://www.airalo.com/china-esim",
+        url: "https://airalo.tpo.li/ks8ppZvV",
         tag: "Affiliate partner",
       },
       {
@@ -538,7 +538,7 @@ export const ROUTE_TEMPLATES = {
         title: "10 day China data eSIM",
         detail: "Stay connected for metro maps, Didi rides, and bilingual translation.",
         cta: "Compare eSIM plans",
-        url: "https://www.airalo.com/china-esim",
+        url: "https://airalo.tpo.li/ks8ppZvV",
         tag: "Affiliate partner",
       },
       {
@@ -596,7 +596,7 @@ export const ROUTE_TEMPLATES = {
         title: "Hainan and Mainland China eSIM",
         detail: "Reliable mobile data from Haikou airport straight through your hospital stay.",
         cta: "View eSIM plans",
-        url: "https://www.airalo.com/china-esim",
+        url: "https://airalo.tpo.li/ks8ppZvV",
         tag: "Affiliate partner",
       },
       {

@@ -1,0 +1,26 @@
+# SinoCareRoute
+
+> Independent China medical travel planning guides, verified 2026 self pay cost tables, foreign passport hospital booking workflows, and day by day itineraries across Beijing, Shanghai, Shenzhen, Guangzhou, Chengdu, and Hainan Boao.
+
+## Editorial & Compliance Scope
+- SinoCareRoute is an informational medical travel guide, not a licensed hospital or clinical provider.
+- All medical charges are paid directly by patients to licensed Chinese hospital cashiers or corporate accounts.
+- Covers 2025 NHC public benchmark data (1.28M international patient visits across key Chinese international hospitals) and 2026 visa free transit rules (240 hour transit & 30 day unilateral entry).
+
+## Core Pages
+- [Home & Interactive Hospital Directory](https://sinocareroute.com/): Filter verified Chinese hospitals by specialty and city, generate day by day routes, and request bilingual escorts.
+- [All City & Specialty Playbooks](https://sinocareroute.com/guides/index.html): Complete hub of 8 long form 2026 guides.
+- [Full Citation Knowledge Base](https://sinocareroute.com/llms-full.txt): Complete plain text Markdown reference of all costs, booking channels, and FAQs.
+
+## City & Specialty Playbooks
+- [Shenzhen dental implants and crowns guide for foreigners (2026)](https://sinocareroute.com/guides/shenzhen-dental-implants-guide.html): Shenzhen | $750 to $1,450 per implant | 2 to 4 days (two trips for full implant healing).
+- [How to book Beijing PUMCH International Medical Department with a passport](https://sinocareroute.com/guides/beijing-pumch-international-department-guide.html): Beijing | $85 to $180 specialist consultation | 3 to 7 days.
+- [Shanghai full body executive health checkup guide for foreigners (2026)](https://sinocareroute.com/guides/shanghai-full-body-checkup-guide.html): Shanghai | $380 to $1,250 per package | 2 to 4 days.
+- [Guangzhou SMILE laser eye surgery guide (Zhongshan Ophthalmic Center)](https://sinocareroute.com/guides/guangzhou-smile-laser-eye-surgery-guide.html): Guangzhou | $2,200 to $3,400 bilateral SMILE | 4 to 5 days.
+- [Hospital grade TCM and acupuncture rehab in China: Beijing vs Chengdu](https://sinocareroute.com/guides/china-tcm-rehab-beijing-chengdu-guide.html): Beijing and Chengdu | $35 to $110 per clinical session | 7 to 10 days.
+- [Boao Lecheng International Medical Tourism Pilot Zone guide (2026)](https://sinocareroute.com/guides/hainan-boao-lecheng-medical-tourism-guide.html): Hainan (Boao) | $1,500+ specialized care and screening | 5 to 14 days.
+- [How to plan a China medical trip using the 240 hour visa free transit policy](https://sinocareroute.com/guides/china-240-hour-visa-free-medical-trip-guide.html): All China hubs | $0 visa application fee | 4 to 9 days.
+- [How foreigners pay Chinese hospitals: Visa, Mastercard, Alipay and insurance](https://sinocareroute.com/guides/how-to-pay-chinese-hospitals-foreign-card.html): All China hubs | 0% fee on Alipay/WeChat under 200 RMB; 3% above | Setup takes 15 minutes pre flight.
+- [Shanghai Huashan Hospital Worldwide Medical Center guide for foreigners (2026)](https://sinocareroute.com/guides/shanghai-huashan-hospital-neurology-dermatology-guide.html): Shanghai | $95 to $210 specialist consultation | 4 to 10 days.
+- [Do you need a bilingual medical escort in China? 2026 rates and rules](https://sinocareroute.com/guides/china-hospital-bilingual-medical-escort-guide.html): All China hubs | $110 to $180 per full day | Half day or full day support.
+- [Changsha Xiangya Hospital International Medical Department guide (2026)](https://sinocareroute.com/guides/changsha-xiangya-hospital-international-department-guide.html): Changsha | $70 to $150 specialist consultation | 3 to 7 days.

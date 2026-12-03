@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin-allow-popups
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://emrld.ltd https://*.travelpayouts.com https://*.tpo.li https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://emrld.ltd https://*.travelpayouts.com https://*.tpo.li; frame-src https://challenges.cloudflare.com https://*.travelpayouts.com;
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://emrld.ltd https://*.emrld.ltd https://*.travelpayouts.com https://*.tpo.li https://challenges.cloudflare.com https://static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://emrld.ltd https://*.emrld.ltd https://*.travelpayouts.com; font-src 'self' https://fonts.gstatic.com https://emrld.ltd; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://emrld.ltd https://*.emrld.ltd https://*.travelpayouts.com https://*.tpo.li https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://*.travelpayouts.com https://emrld.ltd;
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8

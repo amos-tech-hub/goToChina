@@ -191,64 +191,95 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="dateline caption-3 mono-data" data-i18n="hero.badge">
-              China Medical Travel Directory · Updated Dec 2026
+              China International Hospital Directory · 2026 Edition
             </span>
 
             <h1 class="heading-1 hero-heading">
-              <span data-i18n="hero.titleLine1">A practical guide to seeing</span><br>
-              <span data-i18n="hero.titleLine2">a doctor in China as a foreigner</span>
+              <span data-i18n="hero.titleLine1">Find accredited hospitals</span><br>
+              <span data-i18n="hero.titleLine2">across China with a passport</span>
             </h1>
 
             <p class="body-3 hero-subheadline" data-i18n="hero.subheadline">
-              Real hospital international departments, foreign passport booking steps, and 2026 self pay prices across Beijing, Shanghai, Changsha, Shenzhen, Guangzhou, Chengdu, and Hainan.
+              Independent clinical navigation covering 14 JCI and Grade 3A International Medical Departments across 10 Chinese cities. Transparent 2026 self pay costs, direct booking desks, and travel logistics.
             </p>
 
-            <div class="hero-cta-row">
-              <a href="#guides" class="btn btn-primary button-md" data-i18n="hero.primaryCta">
-                Browse hospital directory
-              </a>
+            <!-- Intent First Hospital Finder (Mayo Clinic / Qunomedical pattern) -->
+            <div class="hero-finder" role="search" aria-label="Quick hospital finder">
+              <select id="hero-track" class="select-field body-6" aria-label="Select specialty">
+                <option value="all">All specialties</option>
+                <option value="surgery-jci">Oncology, surgery and JCI</option>
+                <option value="neuro-ortho">Neuro, spine and orthopedics</option>
+                <option value="dental-eye">Dental and ophthalmology</option>
+                <option value="checkup">Executive health checkups</option>
+                <option value="tcm-boao">TCM rehab and Boao zone</option>
+              </select>
+
+              <select id="hero-city" class="select-field body-6" aria-label="Select city">
+                <option value="all">All 10 cities</option>
+                <option value="Beijing">Beijing</option>
+                <option value="Shanghai">Shanghai</option>
+                <option value="Hangzhou">Hangzhou (JCI)</option>
+                <option value="Chengdu">Chengdu</option>
+                <option value="Changsha">Changsha</option>
+                <option value="Wuhan">Wuhan</option>
+                <option value="Nanjing">Nanjing</option>
+                <option value="Shenzhen">Shenzhen</option>
+                <option value="Guangzhou">Guangzhou</option>
+                <option value="Hainan (Boao)">Hainan (Boao)</option>
+              </select>
+
+              <button type="button" id="hero-find-btn" class="btn btn-primary button-md" data-i18n="hero.primaryCta">
+                Find hospitals
+              </button>
             </div>
 
             <div class="hero-proof caption-2">
-              <span data-i18n="hero.proofLine">Independent editorial notes compiled from 2025 NHC data (1.28M international visits) and direct hospital desk checks. No hospital fee markups.</span>
+              <span data-i18n="hero.proofLine">Built on 2025 NHC public data (1.28M international visits) and direct hospital desk checks. All medical fees are paid directly to hospital cashiers.</span>
             </div>
           </div>
 
-          <!-- Hero Visual: Plainspoken City Index -->
-          <aside class="hero-visual" aria-label="China medical hub overview">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border-default);">
-              <span class="title-3">Where overseas patients actually go</span>
-              <span class="caption-4 mono-data text-muted">7 CITIES</span>
-            </div>
-
-            <div class="metric-row">
-              <div class="metric-tile">
-                <span class="caption-3 text-accent">Beijing</span>
-                <span class="body-4">PUMCH &amp; Guanganmen</span>
-                <span class="caption-5 mono-data text-muted">Complex cases · Jingtong EN</span>
+          <!-- Authentic Facility Visual Frame (Replaces generic SaaS widget) -->
+          <aside class="hero-facility-frame" aria-label="Featured Chinese hospital">
+            <img
+              src="./images/beijing-pumch.jpg"
+              alt="Peking Union Medical College Hospital Dongdan Campus in Beijing (Wikimedia Commons, CC BY-SA 4.0)"
+              class="hero-facility-img"
+              width="960"
+              height="600"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <div class="hero-facility-meta">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="caption-3 mono-data text-accent">FEATURED INSTITUTION · BEIJING</span>
+                <span class="caption-4 text-muted">Photo: Wikimedia Commons</span>
               </div>
-              <div class="metric-tile">
-                <span class="caption-3 text-accent">Shanghai</span>
-                <span class="body-4">Huashan, Ruijin &amp; Jiahui</span>
-                <span class="caption-5 mono-data text-muted">Neuro, derm &amp; checkups</span>
-              </div>
-              <div class="metric-tile">
-                <span class="caption-3 text-accent">Changsha</span>
-                <span class="body-4">Xiangya Hospital IMD</span>
-                <span class="caption-5 mono-data text-muted">Yale China heritage · MSH</span>
-              </div>
-              <div class="metric-tile">
-                <span class="caption-3 text-accent">Shenzhen &amp; GZ</span>
-                <span class="body-4">Dental &amp; Zhongshan Eye</span>
-                <span class="caption-5 mono-data text-muted">14 min from HK rail</span>
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;border-top:1px solid var(--border-default);">
-              <span class="caption-2 text-secondary">Typical self pay clinical cost vs US/UK/AU</span>
-              <span class="body-4 mono-data text-accent">50% to 75% lower</span>
+              <span class="title-3">Peking Union Medical College Hospital (PUMCH)</span>
+              <p class="caption-2 text-secondary">
+                China's top ranked Grade 3A hospital with an English Jingtong passport booking portal and dedicated International Medical Department.
+              </p>
             </div>
           </aside>
+        </div>
+
+        <!-- Institutional Scale & Trust Strip (Bumrungrad / Mayo pattern) -->
+        <div class="stat-strip" aria-label="Directory coverage metrics">
+          <div class="stat-cell">
+            <span class="heading-5 mono-data text-accent">14</span>
+            <span class="caption-2 text-secondary">Accredited Grade 3A &amp; JCI hospital departments</span>
+          </div>
+          <div class="stat-cell">
+            <span class="heading-5 mono-data text-accent">10 Cities</span>
+            <span class="caption-2 text-secondary">Beijing, Shanghai, Hangzhou, Chengdu, Changsha, Wuhan, Nanjing, SZ, GZ, Hainan</span>
+          </div>
+          <div class="stat-cell">
+            <span class="heading-5 mono-data text-accent">50% to 75%</span>
+            <span class="caption-2 text-secondary">Typical self pay clinical savings vs US, UK, or Australia</span>
+          </div>
+          <div class="stat-cell">
+            <span class="heading-5 mono-data text-accent">$0 Markup</span>
+            <span class="caption-2 text-secondary">Patients always settle clinical invoices directly with hospitals</span>
+          </div>
         </div>
       </div>
     </section>
@@ -276,13 +307,16 @@
               aria-label="Search hospitals and treatments"
             >
             <select id="city-filter" class="select-field body-6 filter-city" aria-label="Filter by city">
-              <option value="all">All cities</option>
+              <option value="all">All 10 cities</option>
               <option value="Beijing">Beijing</option>
               <option value="Shanghai">Shanghai</option>
+              <option value="Hangzhou">Hangzhou</option>
+              <option value="Chengdu">Chengdu</option>
               <option value="Changsha">Changsha</option>
+              <option value="Wuhan">Wuhan</option>
+              <option value="Nanjing">Nanjing</option>
               <option value="Shenzhen">Shenzhen</option>
               <option value="Guangzhou">Guangzhou</option>
-              <option value="Chengdu">Chengdu</option>
               <option value="Hainan (Boao)">Hainan (Boao)</option>
             </select>
           </div>
@@ -547,10 +581,46 @@
             <h3 class="title-2">Changsha Xiangya Hospital International Medical Department guide</h3>
             <p class="body-6 text-secondary">Yale China heritage Grade 3A hub, direct phone booking (+86 731 89752088), and MSH direct billing.</p>
           </a>
+
+          <a href="./guides/hangzhou-sir-run-run-shaw-jci-hospital-guide.html" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="tag tag-accent caption-3">Hangzhou · JCI</span>
+              <span class="caption-4 mono-data text-muted">$80 to $170 consult</span>
+            </div>
+            <h3 class="title-2">Hangzhou Sir Run Run Shaw Hospital JCI international guide</h3>
+            <p class="body-6 text-secondary">China's first JCI accredited public hospital, robotic surgery, and Western style nursing standards.</p>
+          </a>
+
+          <a href="./guides/chengdu-west-china-hospital-international-guide.html" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="tag tag-accent caption-3">Chengdu</span>
+              <span class="caption-4 mono-data text-muted">$75 to $160 consult</span>
+            </div>
+            <h3 class="title-2">Chengdu West China Hospital International Medical Center guide</h3>
+            <p class="body-6 text-secondary">China's #2 hospital for thoracic surgery and oncology diagnostics with 240h visa free airport access.</p>
+          </a>
+
+          <a href="./guides/wuhan-tongji-hospital-international-department-guide.html" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="tag tag-accent caption-3">Wuhan</span>
+              <span class="caption-4 mono-data text-muted">$70 to $145 consult</span>
+            </div>
+            <h3 class="title-2">Wuhan Tongji Hospital International Medical Department guide</h3>
+            <p class="body-6 text-secondary">German Chinese medical heritage since 1900, surgical second opinions, and Hankou transit guide.</p>
+          </a>
+
+          <a href="./guides/nanjing-drum-tower-hospital-international-guide.html" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="tag tag-accent caption-3">Nanjing</span>
+              <span class="caption-4 mono-data text-muted">$75 to $155 consult</span>
+            </div>
+            <h3 class="title-2">Nanjing Drum Tower Hospital International Medical Center guide</h3>
+            <p class="body-6 text-secondary">Renowned spine surgery and rheumatology center 70 minutes by high speed rail from Shanghai.</p>
+          </a>
         </div>
 
         <div style="margin-top:32px;">
-          <a href="./guides/index.html" class="btn btn-secondary button-md">Browse all 11 city playbooks</a>
+          <a href="./guides/index.html" class="btn btn-secondary button-md">Browse all 15 city playbooks</a>
         </div>
       </div>
     </section>
@@ -619,9 +689,13 @@
                   <option value="Flexible">Recommend best city for me</option>
                   <option value="Beijing">Beijing</option>
                   <option value="Shanghai">Shanghai</option>
+                  <option value="Hangzhou">Hangzhou</option>
+                  <option value="Chengdu">Chengdu</option>
+                  <option value="Changsha">Changsha</option>
+                  <option value="Wuhan">Wuhan</option>
+                  <option value="Nanjing">Nanjing</option>
                   <option value="Shenzhen">Shenzhen</option>
                   <option value="Guangzhou">Guangzhou</option>
-                  <option value="Chengdu">Chengdu</option>
                   <option value="Hainan (Boao)">Hainan (Boao)</option>
                 </select>
               </div>

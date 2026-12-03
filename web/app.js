@@ -271,15 +271,18 @@ function renderHospitals() {
       <article class="hospital-card">
         <div style="display:flex;flex-direction:column;gap:16px;">
           <figure class="hospital-media" style="margin:0;">
-            <img src="${h.image}" alt="${h.imageAlt}" loading="lazy" decoding="async">
+            <img src="${h.image}" alt="${h.imageAlt}" width="960" height="540" loading="lazy" decoding="async">
             <div class="media-badge-row">
               <span class="media-pill caption-3">${h.city}</span>
-              <span class="media-pill caption-4 mono-data">${h.typicalStay}</span>
+              <span class="media-pill caption-4 mono-data">${h.accreditation || "Grade 3A"}</span>
             </div>
           </figure>
 
           <div>
-            <span class="caption-3 text-accent">${h.district}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="caption-3 text-accent">${h.district}</span>
+              <span class="caption-4 mono-data text-muted">${h.languages || "EN / CN"}</span>
+            </div>
             <h3 class="title-2" style="margin-top:4px;">${h.name}</h3>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
               <p class="caption-2 text-muted">${h.chineseName}</p>
@@ -289,7 +292,7 @@ function renderHospitals() {
                 data-copy="${h.chineseName}"
                 style="padding:4px 8px;min-height:28px;border:1px solid var(--border-default);"
               >
-                Copy for taxi
+                Copy Chinese
               </button>
             </div>
             <p class="caption-5 text-muted" style="margin-top:4px;">${h.address}</p>
@@ -299,22 +302,22 @@ function renderHospitals() {
             ${h.bestFor.map((item) => `<span class="tag caption-4">${item}</span>`).join("")}
           </div>
 
-          <div class="meta-grid">
-            <div class="meta-item">
-              <span class="caption-4 text-muted">Estimated cost</span>
-              <span class="body-4 mono-data text-accent">${h.estimatedCost}</span>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="caption-4 spec-key">Self pay estimate</span>
+              <span class="body-4 mono-data text-accent spec-val">${h.estimatedCost}</span>
             </div>
-            <div class="meta-item">
-              <span class="caption-4 text-muted">Passport intake</span>
-              <span class="body-5">${h.passportBooking}</span>
+            <div class="spec-row">
+              <span class="caption-4 spec-key">Typical stay</span>
+              <span class="body-6 mono-data spec-val">${h.typicalStay}</span>
             </div>
-            <div class="meta-item">
-              <span class="caption-4 text-muted">Booking channel</span>
-              <span class="body-6 text-secondary">${h.bookingChannel}</span>
+            <div class="spec-row">
+              <span class="caption-4 spec-key">Passport booking</span>
+              <span class="body-6 spec-val">${h.passportBooking}</span>
             </div>
-            <div class="meta-item">
-              <span class="caption-4 text-muted">Hotel zone</span>
-              <span class="body-6 text-secondary">${h.hotelZone}</span>
+            <div class="spec-row">
+              <span class="caption-4 spec-key">Payment &amp; billing</span>
+              <span class="body-6 spec-val">${h.cardPayment}</span>
             </div>
           </div>
 
@@ -325,7 +328,7 @@ function renderHospitals() {
           <span class="caption-4 text-muted">${h.transitTip}</span>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <a href="${h.guideUrl}" class="btn btn-primary button-sm">
-              Read full guide
+              Hospital dossier
             </a>
             <button
               type="button"
@@ -333,7 +336,7 @@ function renderHospitals() {
               data-track="${h.track}"
               data-city="${h.city}"
             >
-              Plan ${h.city} route
+              Plan ${h.city} trip
             </button>
           </div>
         </div>
@@ -357,15 +360,25 @@ function renderHospitals() {
     });
   });
 
+  // Map 6 directory tracks to the 4 core route planner templates
+  const trackToPlanner = {
+    "dental-eye": "dental-eye-checkup",
+    checkup: "dental-eye-checkup",
+    "neuro-ortho": "grade3a-imd",
+    "surgery-jci": "grade3a-imd",
+    "tcm-boao": "tcm-rehab",
+  };
+
   grid.querySelectorAll(".use-in-planner-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const mappedTrack = trackToPlanner[btn.dataset.track] || "grade3a-imd";
       const trackSelect = document.getElementById("planner-track");
       const leadTrack = document.getElementById("lead-track");
       const leadCity = document.getElementById("lead-city");
-      if (trackSelect) trackSelect.value = btn.dataset.track;
-      if (leadTrack) leadTrack.value = btn.dataset.track;
+      if (trackSelect) trackSelect.value = mappedTrack;
+      if (leadTrack) leadTrack.value = mappedTrack;
       if (leadCity) leadCity.value = btn.dataset.city;
-      renderRoutePlan(btn.dataset.track, document.getElementById("planner-visa").value);
+      renderRoutePlan(mappedTrack, document.getElementById("planner-visa").value);
       document.getElementById("planner").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
   });
@@ -741,6 +754,24 @@ document.addEventListener("DOMContentLoaded", () => {
     citySelect.addEventListener("change", (e) => {
       activeCity = e.target.value;
       renderHospitalsWithSkeleton();
+    });
+  }
+
+  // Hero Hospital Finder bar (Mayo Clinic / Qunomedical pattern)
+  const heroFindBtn = document.getElementById("hero-find-btn");
+  if (heroFindBtn) {
+    heroFindBtn.addEventListener("click", () => {
+      const heroTrack = document.getElementById("hero-track");
+      const heroCity = document.getElementById("hero-city");
+      if (heroTrack) activeTrack = heroTrack.value;
+      if (heroCity) {
+        activeCity = heroCity.value;
+        const citySelect = document.getElementById("city-filter");
+        if (citySelect) citySelect.value = activeCity;
+      }
+      renderTrackTabs();
+      renderHospitals();
+      document.getElementById("guides").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
   }
 

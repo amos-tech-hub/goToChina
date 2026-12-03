@@ -540,6 +540,188 @@ GUIDES = [
             ("Is Changsha covered by China's 240 hour visa free transit?", "Yes. Changsha Huanghua International Airport is an approved port for China's 240 hour visa free transit policy when you hold a confirmed onward ticket to a third country or region such as Hong Kong."),
         ],
     },
+    {
+        "slug": "hangzhou-sir-run-run-shaw-jci-hospital-guide",
+        "city": "Hangzhou",
+        "track": "Oncology, surgery and JCI",
+        "title": "Hangzhou Sir Run Run Shaw Hospital JCI international guide (2026)",
+        "meta_title": "Hangzhou Sir Run Run Shaw Hospital JCI Guide for Foreigners (2026) | SinoCareRoute",
+        "meta_desc": "Visit China's first JCI accredited public hospital: Sir Run Run Shaw Hospital in Hangzhou. Minimally invasive surgery, robotic oncology, direct billing, and 45 min Shanghai rail route.",
+        "summary": "Founded with Loma Linda University Health in California and the first public hospital in mainland China accredited by Joint Commission International (JCI), Sir Run Run Shaw Hospital offers Western clinical workflows just 45 minutes from Shanghai by bullet train.",
+        "stay": "3 to 7 days",
+        "cost": "$80 to $170 specialist consultation",
+        "visa": "240 hour visa free transit (Hangzhou Xiaoshan / Shanghai) or 30 day visa free",
+        "booking": "International Medical Center English desk phone or hospital portal",
+        "chinese_names": "浙江大学医学院附属邵逸夫医院 国际保健中心 (庆春院区)",
+        "costs_table": [
+            ("International Center specialist consultation", "$80 to $135", "$350 to $650"),
+            ("Senior chief minimally invasive surgeon consult", "$140 to $175", "$550 to $900"),
+            ("3.0T MRI or contrast CT workup", "$145 to $230", "$1,500 to $3,100"),
+            ("Comprehensive JCI executive screening", "$420 to $980", "$2,200 to $4,800"),
+        ],
+        "sections": [
+            (
+                "Why JCI accreditation matters for international patients",
+                "Joint Commission International (JCI) is the US based global hospital safety standard recognized by international insurers and patients worldwide. Sir Run Run Shaw Hospital of Zhejiang University was the first public hospital in mainland China to earn JCI accreditation, pioneering appointment based outpatient clinics, private exam rooms, and Western style attending physician responsibility.",
+            ),
+            (
+                "Clinical strengths: minimally invasive and robotic surgery",
+                "The hospital is nationally recognized for laparoscopic and Da Vinci robotic surgery in general surgery, urology, gynecology, and oncology, alongside strong cardiology and gastroenterology teams. International patients frequently combine a diagnostic workup here with recovery near West Lake.",
+            ),
+            (
+                "Easy access from Shanghai or Hangzhou Xiaoshan Airport",
+                "High speed trains link Shanghai Hongqiao Station to Hangzhou East in 45 minutes. From Hangzhou East, Metro Line 1 or Line 4 connects to Qingling Road Station (Line 2) within a 5 minute walk of the Qingchun campus at No. 3 East Qingchun Road.",
+            ),
+        ],
+        "itinerary": [
+            ("Pre trip", "Contact the International Medical Center to schedule passport intake and confirm direct insurer billing."),
+            ("Day 1", "Arrive via Hangzhou Xiaoshan Airport or Shanghai high speed rail and stay in Qianjiang New City."),
+            ("Day 2", "Morning passport registration, chief physician consultation, and same day lab or imaging workup."),
+            ("Day 3 to 5", "Review imaging results, collect stamped English medical summaries, and recover near West Lake."),
+        ],
+        "hotel_title": "Hotels near Sir Run Run Shaw Hospital and Qianjiang New City",
+        "hotel_url": "https://www.trip.com/hotels/hangzhou-hotels-detail-list/",
+        "faqs": [
+            ("Is Sir Run Run Shaw Hospital really JCI accredited?", "Yes. It was the first public hospital in mainland China to achieve Joint Commission International accreditation and maintains international nursing and safety protocols."),
+            ("Can I fly into Shanghai and take the train to Hangzhou on 240 hour visa free transit?", "Yes. Cross province travel between Shanghai and Zhejiang Province (Hangzhou) is permitted under China's 240 hour visa free transit rules."),
+        ],
+    },
+    {
+        "slug": "chengdu-west-china-hospital-international-guide",
+        "city": "Chengdu",
+        "track": "Oncology, surgery and JCI",
+        "title": "Chengdu West China Hospital International Medical Center guide (2026)",
+        "meta_title": "Chengdu West China Hospital International Guide & Costs (2026) | SinoCareRoute",
+        "meta_desc": "How foreigners book West China Hospital of Sichuan University in Chengdu. China's #2 ranked hospital for thoracic surgery and oncology, passport booking, and 240h visa free access.",
+        "summary": "Ranked number two nationwide and leading Western China in thoracic surgery, oncology, anesthesiology, and complex diagnostics, West China Hospital pairs elite academic medicine with affordable Chengdu stays.",
+        "stay": "4 to 8 days",
+        "cost": "$75 to $160 specialist consultation",
+        "visa": "240 hour visa free transit (Chengdu Tianfu Airport) or 30 day visa free",
+        "booking": "International Medical Center appointment desk (+86 28 85422098)",
+        "chinese_names": "四川大学华西医院 国际医疗中心 (成都市武侯区国学巷37号)",
+        "costs_table": [
+            ("International Medical Center specialist consult", "$75 to $120", "$350 to $650"),
+            ("Senior thoracic or oncology professor consult", "$130 to $165", "$550 to $950"),
+            ("Chest CT or 3.0T MRI diagnostic scan", "$130 to $215", "$1,400 to $3,000"),
+            ("Multidisciplinary case review (MDT)", "$280 to $490", "$1,800 to $3,500"),
+        ],
+        "sections": [
+            (
+                "Why overseas patients travel to West China Hospital",
+                "Founded in 1892 by Western medical missionaries, West China Hospital of Sichuan University is one of the largest single site academic hospitals in the world and ranks top two nationally for clinical research, thoracic surgery, radiology, and oncology. Its International Medical Center gives overseas visitors structured access without navigating massive general outpatient halls.",
+            ),
+            (
+                "How to book from abroad",
+                "Call the International Medical Center desk (+86 28 85422098) or work with a bilingual escort 10 to 14 days before arrival. Prepare concise English and Chinese summaries of prior CT/PET scans and pathology reports so the desk can match you to the right subspecialty professor.",
+            ),
+            (
+                "Chengdu Tianfu Airport and Huaxiba metro access",
+                "Chengdu Tianfu International Airport (TFU) handles direct flights across Europe, Australia, the Middle East, and Asia under China's 240 hour visa free transit. Metro Line 1 stops at Huaxiba Station directly beside the hospital campus.",
+            ),
+        ],
+        "itinerary": [
+            ("Pre trip", "Call +86 28 85422098 to schedule an International Medical Center slot and prepare prior imaging."),
+            ("Day 1", "Land at Chengdu Tianfu Airport and check into a hotel near Huaxiba or Chunxi Road."),
+            ("Day 2", "Morning passport intake, chief specialist consult, and scheduled blood or radiology workup."),
+            ("Day 3 to 5", "Multidisciplinary review of findings, collect bilingual medical reports, and depart."),
+        ],
+        "hotel_title": "Hotels near West China Hospital (Huaxiba and Chunxi Road)",
+        "hotel_url": "https://www.trip.com/hotels/chengdu-hotels-detail-list/",
+        "faqs": [
+            ("Is Chengdu cheaper than Beijing or Shanghai for a 1 week medical trip?", "Yes. Comparable 4 star hotels and local transport in Chengdu typically run 25% to 40% lower than central Beijing or Shanghai."),
+            ("Can I arrange a multidisciplinary (MDT) oncology review at West China Hospital?", "Yes, MDT consultations can be requested through the International Medical Center with advance submission of pathology and imaging."),
+        ],
+    },
+    {
+        "slug": "wuhan-tongji-hospital-international-department-guide",
+        "city": "Wuhan",
+        "track": "Oncology, surgery and JCI",
+        "title": "Wuhan Tongji Hospital International Medical Department guide (2026)",
+        "meta_title": "Wuhan Tongji Hospital International Department Guide (2026) | SinoCareRoute",
+        "meta_desc": "Guide for foreigners booking Tongji Hospital (HUST) in Wuhan. German Chinese medical heritage since 1900, surgery and urology strengths, 2026 costs, and Hankou metro access.",
+        "summary": "Founded in 1900 by German physician Erich Paulun and renowned across central China for general surgery, urology, obstetrics, and cardiology, Wuhan Tongji Hospital offers high volume clinical expertise at accessible prices.",
+        "stay": "4 to 8 days",
+        "cost": "$70 to $145 specialist consultation",
+        "visa": "240 hour visa free transit (Wuhan Tianhe Airport) or 30 day visa free",
+        "booking": "International Medical Department reservation desk",
+        "chinese_names": "华中科技大学同济医学院附属同济医院 国际医疗部 (汉口院区)",
+        "costs_table": [
+            ("International Department specialist consult", "$70 to $110", "$350 to $600"),
+            ("Chief surgical or urology professor consult", "$115 to $145", "$550 to $850"),
+            ("3.0T MRI or abdominal contrast CT", "$125 to $205", "$1,400 to $2,800"),
+        ],
+        "sections": [
+            (
+                "German Chinese heritage and surgical reputation",
+                "Wuhan Tongji Hospital carries over a century of German Chinese medical training tradition and maintains ongoing academic exchanges with German university hospitals. Many senior department heads speak English or German fluently, making it a strong option for surgical, urological, and internal medicine evaluations.",
+            ),
+            (
+                "Navigating the Hankou main campus",
+                "Book inside the International Medical Department at the Hankou Main Campus (No. 1095 Jiefang Avenue) rather than general clinics. Metro Line 2 (Zhongshan Park Station) and Line 1 (Chongren Road) sit minutes from the entrance.",
+            ),
+            (
+                "Travel connectivity via Wuhan Tianhe Airport",
+                "Wuhan Tianhe International Airport (WUH) participates in China's 240 hour visa free transit policy, and high speed rail connects Wuhan to Shanghai, Beijing, Guangzhou, and Changsha in 1.5 to 4 hours.",
+            ),
+        ],
+        "itinerary": [
+            ("Pre trip", "Reserve an International Medical Department slot and organize prior lab and imaging records."),
+            ("Day 1", "Arrive in Wuhan and stay along Jiefang Avenue or Wuguang CBD near Hankou campus."),
+            ("Day 2", "Passport registration, specialist consultation, and ordered lab or imaging tests."),
+            ("Day 3 to 5", "Follow up consultation, collect stamped receipts and summaries, and depart."),
+        ],
+        "hotel_title": "Hotels near Wuhan Tongji Hospital (Hankou Jiefang Avenue)",
+        "hotel_url": "https://www.trip.com/hotels/wuhan-hotels-detail-list/",
+        "faqs": [
+            ("Are there German speaking doctors at Wuhan Tongji Hospital?", "Several senior physicians trained in Germany speak German as well as English; request language preference when booking the International Medical Department."),
+            ("Do not confuse Wuhan Tongji with Shanghai Tongji Hospital", "Always verify the address No. 1095 Jiefang Avenue in Wuhan when booking flights or taxis, as Shanghai also has a separate Tongji Hospital."),
+        ],
+    },
+    {
+        "slug": "nanjing-drum-tower-hospital-international-guide",
+        "city": "Nanjing",
+        "track": "Neuro, spine and orthopedics",
+        "title": "Nanjing Drum Tower Hospital International Medical Center guide (2026)",
+        "meta_title": "Nanjing Drum Tower Hospital International Guide (Spine & Rheumatology) | SinoCareRoute",
+        "meta_desc": "How foreigners book Nanjing Drum Tower Hospital International Medical Center. Top ranked spine surgery and rheumatology 70 minutes from Shanghai by high speed rail.",
+        "summary": "Founded in 1892 and located just 70 minutes from Shanghai by bullet train, Nanjing Drum Tower Hospital is one of China's premier centers for spine deformity, orthopedics, and autoimmune rheumatology.",
+        "stay": "4 to 7 days",
+        "cost": "$75 to $155 specialist consultation",
+        "visa": "240 hour visa free transit (Nanjing Lukou / Shanghai) or 30 day visa free",
+        "booking": "International Medical Center desk phone or hospital portal",
+        "chinese_names": "南京大学医学院附属鼓楼医院 国际医疗部 (南京市鼓楼区中山路321号)",
+        "costs_table": [
+            ("International Center specialist consult", "$75 to $120", "$350 to $650"),
+            ("Chief spine or rheumatology professor consult", "$125 to $155", "$550 to $900"),
+            ("Full spine 3.0T MRI and orthopedic imaging", "$140 to $230", "$1,600 to $3,400"),
+        ],
+        "sections": [
+            (
+                "Why spine and rheumatology patients choose Nanjing",
+                "Nanjing Drum Tower Hospital (founded in 1892 by American physician Dr. William Edward Macklin) is internationally published in complex spinal deformity surgery, joint reconstruction, autoimmune rheumatology, and hepatobiliary care. Patients flying into Shanghai frequently take the 70 minute high speed train to Nanjing for specialized spine evaluations at lower hotel costs.",
+            ),
+            (
+                "Central Gulou campus and metro convenience",
+                "The main campus sits at No. 321 Zhongshan Road in downtown Gulou District. Nanjing Metro Line 1 and Line 4 intersect at Gulou Station just a 3 minute walk from the International Medical Center entrance.",
+            ),
+            (
+                "Combining Nanjing with Shanghai on one visa free trip",
+                "Because Jiangsu Province (Nanjing) and Shanghai allow cross province travel under China's 240 hour visa free transit, visitors can land at Shanghai Pudong, complete specialist care in Nanjing, and fly onward to Hong Kong, Tokyo, or Seoul.",
+            ),
+        ],
+        "itinerary": [
+            ("Pre trip", "Schedule an International Medical Center appointment and bring prior spine MRI DICOM files."),
+            ("Day 1", "Arrive via Nanjing Lukou Airport or Shanghai high speed rail and stay near Gulou Square."),
+            ("Day 2", "Passport intake, specialist orthopedic or rheumatology consult, and same week imaging."),
+            ("Day 3 to 5", "Review treatment plan, collect bilingual medical summaries and fapiao receipts, and depart."),
+        ],
+        "hotel_title": "Hotels near Nanjing Drum Tower Hospital (Gulou and Xinjiekou)",
+        "hotel_url": "https://www.trip.com/hotels/nanjing-hotels-detail-list/",
+        "faqs": [
+            ("How long is the train from Shanghai to Nanjing Drum Tower Hospital?", "High speed trains from Shanghai Hongqiao to Nanjing South take about 70 minutes, followed by a 20 minute ride on Nanjing Metro Line 1 to Gulou Station."),
+            ("Can I pay Nanjing Drum Tower Hospital International Center with Visa or Mastercard?", "Yes, international cards as well as Alipay and WeChat Pay with foreign cards are accepted at the International Medical Center."),
+        ],
+    },
 ]
 
 
@@ -555,6 +737,10 @@ GUIDE_MEDIA = {
     "shanghai-huashan-hospital-neurology-dermatology-guide": ("../images/shanghai-huashan.jpg", "Real photograph of Huashan Hospital Fudan University in Shanghai (Wikimedia Commons, CC BY-SA 3.0)", "No. 12 Middle Wulumuqi Road, Jingan District, Shanghai · Photo: Wikimedia Commons (CC BY-SA 3.0)"),
     "china-hospital-bilingual-medical-escort-guide": ("../images/shanghai-ruijin.jpg", "Real photograph of Ruijin Hospital Outpatient Department in Shanghai (Wikimedia Commons, CC BY-SA 4.0)", "Beijing, Shanghai, Shenzhen, Guangzhou & Chengdu · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
     "changsha-xiangya-hospital-international-department-guide": ("../images/changsha-xiangya.jpg", "Real photograph at Xiangya Hospital of Central South University in Changsha (Wikimedia Commons, Public domain)", "No. 87 Xiangya Road, Kaifu District, Changsha, Hunan · Photo: Wikimedia Commons (Public domain)"),
+    "hangzhou-sir-run-run-shaw-jci-hospital-guide": ("../images/hangzhou-srrsh.jpg", "Real photograph of Sir Run Run Shaw Hospital in Hangzhou (Wikimedia Commons, CC BY-SA 3.0)", "No. 3 East Qingchun Road, Shangcheng District, Hangzhou · Photo: Wikimedia Commons (CC BY-SA 3.0)"),
+    "chengdu-west-china-hospital-international-guide": ("../images/chengdu-westchina.jpg", "Real photograph of West China Hospital Sichuan University in Chengdu (Wikimedia Commons, CC BY-SA 4.0)", "No. 37 Guoxue Alley, Wuhou District, Chengdu · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
+    "wuhan-tongji-hospital-international-department-guide": ("../images/wuhan-tongji.jpg", "Real photograph of Wuhan Tongji Hospital Hankou Campus (Wikimedia Commons, CC BY-SA 4.0)", "No. 1095 Jiefang Avenue, Qiaokou District, Wuhan · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
+    "nanjing-drum-tower-hospital-international-guide": ("../images/nanjing-drumtower.jpg", "Real photograph of Nanjing Drum Tower Hospital (Wikimedia Commons, CC BY-SA 3.0)", "No. 321 Zhongshan Road, Gulou District, Nanjing · Photo: Wikimedia Commons (CC BY-SA 3.0)"),
 }
 
 
@@ -987,7 +1173,7 @@ def render_guides_hub(all_guides: list[dict]) -> str:
   <main id="main-content" style="padding-top:128px;padding-bottom:80px;">
     <div class="container" style="display:flex;flex-direction:column;gap:40px;">
       <header style="max-width:680px;display:flex;flex-direction:column;gap:16px;">
-        <span class="caption-3 mono-data text-accent">11 DEEP DIVE PLAYBOOKS</span>
+        <span class="caption-3 mono-data text-accent">15 DEEP DIVE PLAYBOOKS</span>
         <h1 class="heading-1 hero-heading">China medical travel playbooks by city and specialty</h1>
         <p class="body-3 text-secondary">
           Every guide includes real 2026 cost comparisons, passport registration instructions, day by day routes, and hotel districts near top hospitals.

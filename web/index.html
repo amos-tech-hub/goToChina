@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=20261204">
+  <link rel="stylesheet" href="./styles.css?v=20261204b">
 
   <!-- Google tag (gtag.js) - GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XWQK0R3ETV"></script>
@@ -645,7 +645,7 @@
             <span class="caption-3 mono-data text-accent">FREE CUSTOM ROUTE &amp; ESCORT MATCHING</span>
             <h2 class="heading-3" data-i18n="ctaBanner.title">Need a tailored route or bilingual hospital escort?</h2>
             <p class="body-3 text-secondary" data-i18n="ctaBanner.subtitle">
-              Share your specialty, preferred city, and travel window. We match your request with verified independent bilingual escorts or accredited private clinics within 24 hours.
+              Share your specialty, preferred city, and travel window. We introduce independent bilingual medical escorts or accredited private clinics within 24 hours.
             </p>
 
             <div class="card">
@@ -657,6 +657,12 @@
           </div>
 
           <form class="form-card" id="lead-form" novalidate>
+            <!-- Anti-spam honeypot (hidden from humans, traps bots) -->
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+              <label for="lead-website">Website</label>
+              <input type="text" id="lead-website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-row">
               <div class="field-group" data-field="name">
                 <label for="lead-name" class="title-4">Your name</label>
@@ -754,6 +760,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=20261204"></script>
+  <script type="module" src="./app.js?v=20261204b"></script>
 </body>
 </html>

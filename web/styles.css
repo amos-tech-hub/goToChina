@@ -1282,6 +1282,12 @@ button, input, select, textarea {
   display: block;
 }
 
+.form-status.is-error {
+  background-color: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
+}
+
 /* ==========================================================================
    FAQ Accordion
    ========================================================================== */

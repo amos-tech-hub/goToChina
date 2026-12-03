@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-OUT_DIR = Path("/Users/adam/code/apple/goToChina/web/images")
+OUT_DIR = Path(__file__).parent / "web" / "images"
 HEADERS = {
     "User-Agent": "SinoCareRouteBot/1.0 (https://sinocareroute.com; contact@sinocareroute.com)"
 }

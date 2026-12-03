@@ -653,14 +653,18 @@ function initLeadForm() {
     if (group) group.classList.toggle("has-error", hasError);
   };
 
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const formLoadedAt = Date.now();
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    statusEl.classList.remove("is-visible");
+    statusEl.classList.remove("is-visible", "is-error");
 
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const notes = form.notes.value.trim();
     const city = form.city.value;
+    const honeypot = form.company_website ? form.company_website.value.trim() : "";
 
     const nameInvalid = name.length < 2;
     const emailInvalid = !emailRegex.test(email);
@@ -681,29 +685,56 @@ function initLeadForm() {
       city,
       contact: form.contact.value.trim(),
       notes,
+      company_website: honeypot,
+      dwellMs: Date.now() - formLoadedAt,
       submittedAt: new Date().toISOString(),
     };
 
-    // Submit to Cloudflare Pages Function (/api/lead) when deployed; fall back gracefully in local static preview
+    const isLocalPreview =
+      window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending request...";
+    }
+
+    let delivered = false;
     try {
-      await fetch("/api/lead", {
+      const resp = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (resp.ok) {
+        const data = await resp.json().catch(() => ({ ok: true }));
+        delivered = Boolean(data && data.ok !== false);
+      }
     } catch (_) {
-      // Static local preview fallback
+      delivered = false;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = LOCALES[currentLocale]?.ctaBanner?.button || "Request custom route";
+      }
     }
 
-    try {
-      const existing = JSON.parse(localStorage.getItem("sinocareroute_leads") || "[]");
-      existing.push(payload);
-      localStorage.setItem("sinocareroute_leads", JSON.stringify(existing));
-    } catch (_) {
-      // Storage unavailable
+    if (!delivered && !isLocalPreview) {
+      statusEl.textContent =
+        "We could not submit your request right now. Please try again in a moment or email contact@sinocareroute.com directly with your city and dates.";
+      statusEl.classList.add("is-visible", "is-error");
+      return;
     }
 
-    statusEl.textContent = `Request received for ${name} (${city}). We will reply to ${email} within 24 hours with a tailored route checklist and vetted escort options.`;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        specialty: payload.track,
+        city: payload.city,
+      });
+    }
+
+    statusEl.textContent = isLocalPreview && !delivered
+      ? `Local preview captured request for ${name} (${city}). In production, this submits to /api/lead.`
+      : `Request received for ${name} (${city}). We will reply to ${email} within 24 hours with a tailored route checklist.`;
     statusEl.classList.add("is-visible");
     form.reset();
   });

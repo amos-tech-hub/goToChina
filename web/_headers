@@ -4,6 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://emrld.ltd https://*.travelpayouts.com https://*.tpo.li https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://emrld.ltd https://*.travelpayouts.com https://*.tpo.li; frame-src https://challenges.cloudflare.com https://*.travelpayouts.com;
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -17,10 +18,10 @@
   Cache-Control: public, max-age=2592000, immutable
 
 /styles.css
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=604800
 
 /app.js
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=604800
 
 /data.js
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=604800

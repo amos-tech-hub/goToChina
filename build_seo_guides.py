@@ -17,12 +17,13 @@ BASE_URL = "https://sinocareroute.com"
 WEB_DIR = Path(__file__).parent / "web"
 GUIDES_DIR = WEB_DIR / "guides"
 
-TRAVELPAYOUTS_SCRIPT = """  <!-- Google Tag Manager / GA4 -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJC6Z4DR"></script>
+TRAVELPAYOUTS_SCRIPT = """  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XWQK0R3ETV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-XWQK0R3ETV');
   </script>
   <!-- Travelpayouts Emerald Verification & Monetization Script -->
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">

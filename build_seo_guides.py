@@ -566,6 +566,11 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
     canonical = f"{BASE_URL}/guides/{guide['slug']}.html"
     img_rel, img_alt, location_addr = GUIDE_MEDIA[guide["slug"]]
     og_image = f"{BASE_URL}/{img_rel.lstrip('../')}"
+    sw_url = (
+        "https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26649691&campaign=adam999&utm_campaign=adam999&utm_source=26649691&utm_medium=Ambassador"
+        if guide["slug"] == "hainan-boao-lecheng-medical-tourism-guide"
+        else "https://safetywing.com/nomad-insurance?referenceID=26649691&campaign=adam999&utm_campaign=adam999&utm_source=26649691&utm_medium=Ambassador"
+    )
     related = [g for g in all_guides if g["slug"] != guide["slug"]][:3]
 
     direct_answer = (
@@ -858,7 +863,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
               <h3 class="title-3">SafetyWing travel medical coverage</h3>
               <p class="body-6 text-secondary">Cover unexpected emergencies and flight disruptions outside elective care.</p>
             </div>
-            <a href="https://safetywing.com/" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-secondary button-sm" style="width:fit-content;">Compare SafetyWing</a>
+            <a href="{esc(sw_url)}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-secondary button-sm" style="width:fit-content;">Compare SafetyWing</a>
           </article>
         </div>
       </section>

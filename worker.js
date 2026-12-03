@@ -26,6 +26,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 301 canonical redirect: www.sinocareroute.com -> sinocareroute.com
+    if (url.hostname === "www.sinocareroute.com") {
+      url.hostname = "sinocareroute.com";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // Redirect legacy /favicon.ico requests to /favicon.svg to eliminate 404 noise
+    if (url.pathname === "/favicon.ico") {
+      return Response.redirect(`${url.origin}/favicon.svg`, 301);
+    }
+
     if (url.pathname === "/api/lead" && request.method === "POST") {
       try {
         const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";

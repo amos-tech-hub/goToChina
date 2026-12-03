@@ -901,7 +901,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261204">
 {TRAVELPAYOUTS_SCRIPT}
   <script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(breadcrumb_ld, ensure_ascii=False)}</script>
@@ -1146,7 +1146,7 @@ def render_guides_hub(all_guides: list[dict]) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261204">
 {TRAVELPAYOUTS_SCRIPT}
 </head>
 <body>

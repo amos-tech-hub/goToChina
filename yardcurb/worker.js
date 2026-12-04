@@ -493,19 +493,47 @@ async function generateImageWithFal(env, { imageDataUrl, prompt }) {
   return url;
 }
 
-async function verifyTurnstile(env, token, ip) {
+async function verifyTurnstile(env, token, ip, expectedAction) {
   if (!env.TURNSTILE_SECRET_KEY) return true;
-  if (!token) return false;
-  const form = new URLSearchParams();
-  form.append("secret", env.TURNSTILE_SECRET_KEY);
-  form.append("response", token);
-  if (ip) form.append("remoteip", ip);
-  const resp = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body: form,
-  });
-  const data = await resp.json().catch(() => ({}));
-  return Boolean(data.success);
+  const expectedHostnames = new Set(
+    String(env.TURNSTILE_HOSTNAMES || "")
+      .split(",")
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean)
+  );
+  if (
+    typeof token !== "string" ||
+    token.length === 0 ||
+    token.length > 2048 ||
+    expectedHostnames.size === 0
+  ) {
+    return false;
+  }
+
+  let result;
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET_KEY,
+        response: token,
+        remoteip: ip || "",
+      }),
+    });
+    if (!r.ok) return false;
+    result = await r.json();
+  } catch {
+    return false;
+  }
+
+  return Boolean(
+    result &&
+      result.success === true &&
+      result.action === expectedAction &&
+      expectedHostnames.has(String(result.hostname || "").toLowerCase())
+  );
 }
 
 async function getOrCreateUser(env, email, ipHash = "") {
@@ -575,6 +603,12 @@ export default {
         }
 
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const turnstileToken = String(body["cf-turnstile-response"] || body.turnstileToken || "");
+        const humanOk = await verifyTurnstile(env, turnstileToken, ip, "login");
+        if (!humanOk) {
+          return json({ ok: false, error: "Human verification failed. Complete the Turnstile check and try again." }, 403);
+        }
+
         const ipHash = await sha256Hex(ip);
         const loginBurst = await checkRateLimit(env, `login_ip:${ipHash}`, 15, 600);
         if (!loginBurst.allowed) {
@@ -643,7 +677,7 @@ export default {
         const locationInput = String(body.location || "").trim();
         const customNotes = String(body.notes || "").trim();
         const paintPaletteId = String(body.paintPaletteId || "").trim();
-        const turnstileToken = String(body.turnstileToken || "");
+        const turnstileToken = String(body["cf-turnstile-response"] || body.turnstileToken || "");
 
         if (!imageDataUrl.startsWith("data:image/") && !imageDataUrl.startsWith("/images/")) {
           return json({ ok: false, error: "Upload a JPG or PNG photo first." }, 400);
@@ -654,9 +688,9 @@ export default {
 
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
         const ipHash = await sha256Hex(ip);
-        const humanOk = await verifyTurnstile(env, turnstileToken, ip);
+        const humanOk = await verifyTurnstile(env, turnstileToken, ip, "generate");
         if (!humanOk) {
-          return json({ ok: false, error: "Verification check failed. Refresh and try again." }, 403);
+          return json({ ok: false, error: "Human verification failed. Complete the Turnstile check and try again." }, 403);
         }
 
         // Per-IP burst protection (max 6 renders per 10 min)

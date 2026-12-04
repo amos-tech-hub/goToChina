@@ -24,7 +24,56 @@
     user: null,
     credits: 2,
     liveImageApi: false,
+    turnstileSiteKey: "",
+    turnstile: {
+      login: { widgetId: null, token: "" },
+      generate: { widgetId: null, token: "" },
+    },
   };
+
+  function renderTurnstileWidget(surface) {
+    const key = state.turnstileSiteKey;
+    const slot = state.turnstile[surface];
+    const container = document.getElementById(`turnstile-${surface}`);
+    if (!key || !slot || !container || !window.turnstile) return;
+    if (slot.widgetId !== null) return;
+    slot.widgetId = window.turnstile.render(container, {
+      sitekey: key,
+      action: surface,
+      theme: "light",
+      callback: (token) => { slot.token = token; },
+      "expired-callback": () => { slot.token = ""; },
+      "error-callback": () => { slot.token = ""; },
+    });
+  }
+
+  function resetTurnstileWidget(surface) {
+    const slot = state.turnstile[surface];
+    if (!slot) return;
+    slot.token = "";
+    if (slot.widgetId !== null && window.turnstile) {
+      try { window.turnstile.reset(slot.widgetId); } catch {}
+    }
+  }
+
+  function initTurnstileWhenReady() {
+    if (!state.turnstileSiteKey) return;
+    const tryRender = () => {
+      if (window.turnstile && typeof window.turnstile.render === "function") {
+        renderTurnstileWidget("generate");
+        renderTurnstileWidget("login");
+        return true;
+      }
+      return false;
+    };
+    if (!tryRender()) {
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts += 1;
+        if (tryRender() || attempts > 40) clearInterval(timer);
+      }, 250);
+    }
+  }
 
   const LOCAL_PAINT_PALETTES = {
     "sw-alabaster-iron": {
@@ -348,6 +397,8 @@
       if (cfgResp.ok) {
         const cfg = await cfgResp.json();
         state.liveImageApi = Boolean(cfg.liveImageApi);
+        state.turnstileSiteKey = String(cfg.turnstileSiteKey || "");
+        initTurnstileWhenReady();
         const note = document.getElementById("studio-mode-note");
         if (note && !cfg.liveImageApi) {
           note.textContent = "Interactive preview mode active. Connect FAL_KEY in Cloudflare secrets for live custom photo edits.";
@@ -381,7 +432,10 @@
 
     const setModal = (open) => {
       modal.classList.toggle("is-open", open);
-      if (open && emailInput) emailInput.focus();
+      if (open) {
+        renderTurnstileWidget("login");
+        if (emailInput) emailInput.focus();
+      }
     };
 
     openBtn.addEventListener("click", () => setModal(true));
@@ -398,12 +452,20 @@
         errorEl.hidden = false;
         return;
       }
+      if (state.turnstileSiteKey && !state.turnstile.login.token) {
+        errorEl.textContent = "Complete the human verification check first.";
+        errorEl.hidden = false;
+        return;
+      }
       errorEl.hidden = true;
       try {
         const resp = await fetch("/api/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({
+            email,
+            "cf-turnstile-response": state.turnstile.login.token,
+          }),
         });
         const data = await resp.json();
         if (!resp.ok || !data.ok) {
@@ -421,6 +483,8 @@
         state.user = { email };
         updateAuthUI();
         setModal(false);
+      } finally {
+        resetTurnstileWidget("login");
       }
     });
   }
@@ -578,6 +642,10 @@
 
     // Generate button
     generateBtn.addEventListener("click", async () => {
+      if (state.turnstileSiteKey && !state.turnstile.generate.token) {
+        showStudioAlert("Complete the human verification check above before generating.", "error");
+        return;
+      }
       showStudioAlert("");
       generateBtn.disabled = true;
       generateBtn.textContent = "Locking architecture and rendering...";
@@ -595,6 +663,7 @@
             paintPaletteId: state.paintPaletteId,
             elements: Array.from(state.elements),
             location: locationInput ? locationInput.value.trim() : "",
+            "cf-turnstile-response": state.turnstile.generate.token,
           }),
         });
         const data = await resp.json();
@@ -630,6 +699,7 @@
         renderPlan(DEFAULT_PLAN);
         showStudioAlert("Preview updated locally. Run npx wrangler dev for live API generation.", "success");
       } finally {
+        resetTurnstileWidget("generate");
         if (skeleton) skeleton.style.display = "none";
         if (resultWrap) resultWrap.style.display = "flex";
         generateBtn.disabled = false;

@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=2">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <!-- Google Tag Manager & GA4 -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZ3B79L468"></script>
@@ -374,6 +375,8 @@
             </div>
 
             <div id="studio-alert" class="inline-alert body-5" hidden></div>
+
+            <div id="turnstile-generate" style="min-height: 0;"></div>
 
             <button id="generate-btn" type="button" class="btn btn-primary button-md" style="width: 100%;">
               <span>Generate redesign and plant list</span>
@@ -820,12 +823,13 @@
           <label class="title-4" for="auth-email">Email address</label>
           <input id="auth-email" type="email" class="text-input body-5" placeholder="you@example.com" required>
         </div>
+        <div id="turnstile-login" style="min-height: 0;"></div>
         <div id="auth-error" class="inline-alert is-error body-6" hidden></div>
         <button type="submit" class="btn btn-primary button-md">Continue with email</button>
       </form>
     </div>
   </div>
 
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

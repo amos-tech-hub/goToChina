@@ -21,6 +21,11 @@
     liveImageApi: false,
   };
 
+  function trackEvent(eventName, params = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...params });
+  }
+
   // ========================================================================
   // 1. Before / After Slider Controller
   // ========================================================================
@@ -290,6 +295,7 @@
         }
         state.user = data.user;
         state.credits = Number(data.user.credits ?? 2);
+        trackEvent("sign_in", { method: "email" });
         updateAuthUI();
         setModal(false);
       } catch {
@@ -480,6 +486,7 @@
           if (afterTag) afterTag.textContent = `After · ${state.style.replace(/-/g, " ")}`;
           if (rerollBtn) rerollBtn.hidden = !data.rerollAvailable;
           renderPlan(data.plan);
+          trackEvent("generate_redesign", { area: state.area, style: state.style, mode: data.mode });
 
           const modeMsg =
             data.mode === "live"
@@ -522,6 +529,7 @@
             if (afterImg) afterImg.src = data.afterUrl;
             if (downloadBtn) downloadBtn.href = data.afterUrl;
             rerollBtn.hidden = true;
+            trackEvent("free_reroll", { area: state.area, style: state.style });
             showStudioAlert(data.message || "Free reroll complete. No credit was charged.", "success");
           } else {
             showStudioAlert(data.error || "Could not reroll right now.", "error");
@@ -544,6 +552,7 @@
     document.querySelectorAll(".checkout-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const packId = btn.dataset.pack;
+        trackEvent("begin_checkout", { pack_id: packId });
         btn.disabled = true;
         try {
           const resp = await fetch("/api/checkout", {

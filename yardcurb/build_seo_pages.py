@@ -21,6 +21,14 @@ from pathlib import Path
 BASE_URL = "https://yardcurb.app"
 WEB_DIR = Path(__file__).parent / "web"
 
+GTM_SNIPPET = """  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>"""
+
 LOCALE_UI = {
     "en": {
         "nav_home": "Home",
@@ -721,6 +729,7 @@ def render_page(page: dict, related: list[dict]) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=1">
+{GTM_SNIPPET}
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
 </head>
@@ -889,6 +898,7 @@ def render_hub() -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=1">
+{GTM_SNIPPET}
 </head>
 <body>
   <main class="container section">

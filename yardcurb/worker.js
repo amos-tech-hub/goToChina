@@ -163,6 +163,32 @@ async function hmacSign(secret, payloadStr) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function verifyStandardWebhook(secret, rawBody, headers) {
+  const whId = headers.get("webhook-id") || "";
+  const whTs = headers.get("webhook-timestamp") || "";
+  const whSig = headers.get("webhook-signature") || "";
+  if (!whId || !whTs || !whSig || !secret) return false;
+
+  const cleanSecret = secret.startsWith("whsec_") ? secret.slice(6) : secret;
+  const keyBytes = Uint8Array.from(atob(cleanSecret), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey(
+    "raw",
+    keyBytes,
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signedPayload = `${whId}.${whTs}.${rawBody}`;
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(signedPayload));
+  const expectedB64 = btoa(String.fromCharCode(...new Uint8Array(sigBuf)));
+
+  const candidates = whSig.split(/\s+/);
+  return candidates.some((part) => {
+    const [, sigVal] = part.split(",");
+    return sigVal === expectedB64;
+  });
+}
+
 async function encodeSession(env, sessionObj) {
   const secret = env.SESSION_SECRET || "yardcurb-local-dev-secret-change-in-prod";
   const payload = btoa(JSON.stringify(sessionObj));
@@ -439,7 +465,7 @@ export default {
         siteUrl: env.SITE_URL || url.origin,
         liveImageApi: Boolean(env.FAL_KEY),
         livePlanApi: Boolean(env.GEMINI_API_KEY),
-        livePayments: Boolean(env.CREEM_API_KEY || env.LEMON_CHECKOUT_HOMEOWNER),
+        livePayments: Boolean(env.DODO_PAYMENTS_API_KEY || env.CREEM_API_KEY || env.CHECKOUT_URL_HOMEOWNER),
         hasDatabase: Boolean(env.DB),
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
         freeCredits: parseInt(env.FREE_CREDITS || "2", 10),
@@ -698,7 +724,41 @@ export default {
         const session = await decodeSession(env, getCookie(request, "yc_session"));
         const email = session?.email || String(body.email || "").trim().toLowerCase();
 
-        // Option A: Pre-configured Lemon Squeezy / Creem direct checkout URLs in env
+        // Option A: Dodo Payments Checkout Sessions API (live_mode or test_mode)
+        const dodoProductId = env[`DODO_PRODUCT_${pack.id.toUpperCase()}`];
+        if (env.DODO_PAYMENTS_API_KEY && dodoProductId) {
+          const dodoBase =
+            env.DODO_PAYMENTS_ENVIRONMENT === "live_mode"
+              ? "https://live.dodopayments.com"
+              : "https://test.dodopayments.com";
+          const resp = await fetch(`${dodoBase}/checkouts`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              product_cart: [{ product_id: dodoProductId, quantity: 1 }],
+              customer: email ? { email } : undefined,
+              return_url: `${env.SITE_URL || url.origin}/?payment=success&pack=${pack.id}`,
+              metadata: {
+                user_id: session?.uid || "",
+                email: email || "",
+                pack_id: pack.id,
+              },
+            }),
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data.checkout_url) {
+              return json({ ok: true, checkoutUrl: data.checkout_url });
+            }
+          }
+          const errText = await resp.text().catch(() => "");
+          return json({ ok: false, error: `Dodo checkout error (${resp.status}): ${errText.slice(0, 140)}` }, 502);
+        }
+
+        // Option B: Pre-configured direct checkout URLs in env
         const directUrlMap = {
           homeowner: env.CHECKOUT_URL_HOMEOWNER,
           makeover: env.CHECKOUT_URL_MAKEOVER,
@@ -712,7 +772,7 @@ export default {
           return json({ ok: true, checkoutUrl: checkoutUrl.toString() });
         }
 
-        // Option B: Creem API checkout creation
+        // Option C: Creem API checkout creation
         if (env.CREEM_API_KEY && env[`CREEM_PRODUCT_${pack.id.toUpperCase()}`]) {
           const resp = await fetch("https://api.creem.io/v1/checkouts", {
             method: "POST",
@@ -739,17 +799,61 @@ export default {
         return json({
           ok: false,
           code: "CHECKOUT_NOT_CONFIGURED",
-          error: "Payment checkout is ready to connect. Set CHECKOUT_URL_* or CREEM_API_KEY in Cloudflare secrets.",
+          error: "Payment checkout is ready to connect. Set DODO_PAYMENTS_API_KEY + DODO_PRODUCT_* in Cloudflare secrets.",
         }, 503);
       } catch {
         return json({ ok: false, error: "Could not start checkout." }, 500);
       }
     }
 
-    // 8. Payment webhook (Creem / Lemon Squeezy HMAC verification -> D1 credit top-up)
+    // 8. Payment webhook (Dodo Standard Webhooks + Creem / Lemon Squeezy -> D1 credit top-up)
     if (pathname === "/api/webhook/payment" && request.method === "POST") {
       try {
         const rawBody = await request.text();
+        const isDodo = Boolean(request.headers.get("webhook-signature"));
+
+        if (isDodo) {
+          const dodoSecret = env.DODO_PAYMENTS_WEBHOOK_KEY || env.PAYMENT_WEBHOOK_SECRET || "";
+          if (!dodoSecret) return json({ ok: false, error: "Dodo webhook key not configured." }, 503);
+          const valid = await verifyStandardWebhook(dodoSecret, rawBody, request.headers);
+          if (!valid) return json({ ok: false, error: "Invalid Dodo webhook signature." }, 401);
+
+          const event = JSON.parse(rawBody);
+          if (event?.type && event.type !== "payment.succeeded") {
+            return json({ ok: true, ignored: event.type });
+          }
+          const data = event?.data || {};
+          const meta = data.metadata || {};
+          const email = String(meta.email || data.customer?.email || "").trim().toLowerCase();
+          const packId = meta.pack_id || "homeowner";
+          const pack = PACKS[packId] || PACKS.homeowner;
+          const providerOrderId = String(
+            request.headers.get("webhook-id") || data.payment_id || crypto.randomUUID()
+          );
+
+          if (env.DB && email) {
+            const user = await getOrCreateUser(env, email);
+            const already = await env.DB.prepare(
+              "SELECT id FROM orders WHERE provider_order_id = ?"
+            )
+              .bind(providerOrderId)
+              .first();
+            if (!already) {
+              await env.DB.prepare(
+                "INSERT INTO orders (id, provider, provider_order_id, user_id, pack_id, credits_added, amount_cents) VALUES (?, ?, ?, ?, ?, ?, ?)"
+              )
+                .bind(crypto.randomUUID(), "dodo", providerOrderId, user.id, pack.id, pack.credits, pack.amountCents)
+                .run();
+              await env.DB.prepare(
+                "UPDATE users SET credits = credits + ?, updated_at = datetime('now') WHERE id = ?"
+              )
+                .bind(pack.credits, user.id)
+                .run();
+            }
+          }
+          return json({ ok: true, provider: "dodo" });
+        }
+
         const webhookSecret = env.PAYMENT_WEBHOOK_SECRET || "";
         if (!webhookSecret) {
           return json({ ok: false, error: "Webhook secret not configured." }, 503);

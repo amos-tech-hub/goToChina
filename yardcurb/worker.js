@@ -66,6 +66,59 @@ const ELEMENT_PROMPTS = {
   "dark-trim": "fresh matte charcoal exterior trim and natural cedar front porch accents",
 };
 
+const PAINT_PALETTES = {
+  "sw-alabaster-iron": {
+    id: "sw-alabaster-iron",
+    brand: "Sherwin-Williams",
+    label: "Alabaster + Iron Ore",
+    body: { code: "SW 7008", name: "Alabaster", hex: "#EDEAE0", sheen: "Exterior Satin" },
+    trim: { code: "SW 7069", name: "Iron Ore", hex: "#434341", sheen: "Exterior Semi Gloss" },
+    door: { code: "Natural Cedar", name: "Warm Cedar Stain", hex: "#9E6B43", sheen: "UV Spar Urethane" },
+  },
+  "sw-urbane-pure": {
+    id: "sw-urbane-pure",
+    brand: "Sherwin-Williams",
+    label: "Urbane Bronze + Pure White",
+    body: { code: "SW 7048", name: "Urbane Bronze", hex: "#54504A", sheen: "Exterior Satin" },
+    trim: { code: "SW 7005", name: "Pure White", hex: "#EDECE6", sheen: "Exterior Semi Gloss" },
+    door: { code: "SW 7005", name: "Pure White", hex: "#EDECE6", sheen: "Exterior Semi Gloss" },
+  },
+  "sw-agreeable-tricorn": {
+    id: "sw-agreeable-tricorn",
+    brand: "Sherwin-Williams",
+    label: "Agreeable Gray + Tricorn Black",
+    body: { code: "SW 7029", name: "Agreeable Gray", hex: "#D1CBC1", sheen: "Exterior Satin" },
+    trim: { code: "SW 6258", name: "Tricorn Black", hex: "#2F2F30", sheen: "Exterior Semi Gloss" },
+    door: { code: "SW 6258", name: "Tricorn Black", hex: "#2F2F30", sheen: "Exterior Semi Gloss" },
+  },
+  "sw-clary-alabaster": {
+    id: "sw-clary-alabaster",
+    brand: "Sherwin-Williams",
+    label: "Clary Sage + Alabaster",
+    body: { code: "SW 6178", name: "Clary Sage", hex: "#A8AC97", sheen: "Exterior Satin" },
+    trim: { code: "SW 7008", name: "Alabaster", hex: "#EDEAE0", sheen: "Exterior Semi Gloss" },
+    door: { code: "SW 7048", name: "Urbane Bronze", hex: "#54504A", sheen: "Exterior Semi Gloss" },
+  },
+  "bm-whitedove-halenavy": {
+    id: "bm-whitedove-halenavy",
+    brand: "Benjamin Moore",
+    label: "White Dove + Hale Navy",
+    body: { code: "OC-17", name: "White Dove", hex: "#F0EDE5", sheen: "Aura Exterior Low Lustre" },
+    trim: { code: "HC-154", name: "Hale Navy", hex: "#3D4652", sheen: "Aura Exterior Soft Gloss" },
+    door: { code: "HC-154", name: "Hale Navy", hex: "#3D4652", sheen: "Aura Exterior Soft Gloss" },
+  },
+  "bm-revere-wroughtiron": {
+    id: "bm-revere-wroughtiron",
+    brand: "Benjamin Moore",
+    label: "Revere Pewter + Wrought Iron",
+    body: { code: "HC-172", name: "Revere Pewter", hex: "#CBC6BA", sheen: "Aura Exterior Low Lustre" },
+    trim: { code: "2124-10", name: "Wrought Iron", hex: "#44474A", sheen: "Aura Exterior Soft Gloss" },
+    door: { code: "Natural Cedar", name: "Warm Cedar Stain", hex: "#9E6B43", sheen: "UV Spar Urethane" },
+  },
+};
+
+const LOCAL_SHARE_STORE = new Map();
+
 const DEMO_AFTER_BY_AREA = {
   "front-yard": "/images/front-after.jpg",
   "backyard": "/images/front-after.jpg",
@@ -147,18 +200,24 @@ function clearSessionCookie() {
   return "yc_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0";
 }
 
-function buildStructureLockPrompt({ area, style, elements, customNotes }) {
+function buildStructureLockPrompt({ area, style, elements, customNotes, paintPaletteId }) {
   const areaText = AREA_PROMPTS[area] || AREA_PROMPTS["front-yard"];
   const styleText = STYLE_PROMPTS[style] || STYLE_PROMPTS["modern-native"];
   const elemList = (Array.isArray(elements) ? elements : [])
     .map((e) => ELEMENT_PROMPTS[e])
     .filter(Boolean);
+  const palette = paintPaletteId ? PAINT_PALETTES[paintPaletteId] : null;
 
   const parts = [
     "Strictly preserve the exact house architecture, roofline, window positions, doors, fence boundaries, driveway geometry, neighboring structures, and camera angle.",
     `Modify only the ${areaText}.`,
     `Redesign into a ${styleText}.`,
   ];
+  if (palette) {
+    parts.push(
+      `Paint the exterior body siding in ${palette.brand} ${palette.body.code} ${palette.body.name} (${palette.body.hex}), window trim and fascia in ${palette.trim.code} ${palette.trim.name} (${palette.trim.hex}), and front door accent in ${palette.door.name} (${palette.door.hex}).`
+    );
+  }
   if (elemList.length > 0) {
     parts.push(`Include ${elemList.join(", ")}.`);
   }
@@ -364,7 +423,12 @@ async function getOrCreateUser(env, email) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, rawEnv) {
+    const env = {
+      ...rawEnv,
+      DB: rawEnv.DB || rawEnv.yardcurb_db,
+      MEDIA: rawEnv.MEDIA || rawEnv.yardcurb_media,
+    };
     const url = new URL(request.url);
     const { pathname } = url;
 
@@ -380,6 +444,7 @@ export default {
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
         freeCredits: parseInt(env.FREE_CREDITS || "2", 10),
         packs: Object.values(PACKS),
+        paintPalettes: Object.values(PAINT_PALETTES),
       });
     }
 
@@ -447,6 +512,7 @@ export default {
         const elements = Array.isArray(body.elements) ? body.elements.slice(0, 6) : [];
         const locationInput = String(body.location || "").trim();
         const customNotes = String(body.notes || "").trim();
+        const paintPaletteId = String(body.paintPaletteId || "").trim();
         const turnstileToken = String(body.turnstileToken || "");
 
         if (!imageDataUrl.startsWith("data:image/") && !imageDataUrl.startsWith("/images/")) {
@@ -480,7 +546,8 @@ export default {
           return json({ ok: false, code: "NO_CREDITS", error: "You used both free preview credits. Choose a one time pack below." }, 402);
         }
 
-        const prompt = buildStructureLockPrompt({ area, style, elements, customNotes });
+        const prompt = buildStructureLockPrompt({ area, style, elements, customNotes, paintPaletteId });
+        const paintSpec = paintPaletteId && PAINT_PALETTES[paintPaletteId] ? PAINT_PALETTES[paintPaletteId] : null;
         const generationId = crypto.randomUUID();
         let afterUrl = DEMO_AFTER_BY_AREA[area] || "/images/front-after.jpg";
         let mode = "demo";
@@ -555,6 +622,7 @@ export default {
             afterUrl,
             prompt,
             plan,
+            paintSpec,
             creditsRemaining: newCredits,
             rerollAvailable: true,
           },
@@ -758,7 +826,238 @@ export default {
       return new Response(obj.body, { headers });
     }
 
-    // 10. Static assets fallback
+    // 10. Multi-option Share & Vote Board API
+    if (pathname === "/api/share" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const title = String(body.title || "Outdoor redesign comparison").trim().slice(0, 120);
+        const location = String(body.location || "").trim().slice(0, 80);
+        const rawOptions = Array.isArray(body.options) ? body.options.slice(0, 4) : [];
+        if (rawOptions.length < 2) {
+          return json({ ok: false, error: "Save at least 2 options before creating a vote link." }, 400);
+        }
+
+        const options = rawOptions.map((o, idx) => ({
+          key: String.fromCharCode(65 + idx),
+          label: String(o.label || `Option ${String.fromCharCode(65 + idx)}`).slice(0, 80),
+          area: String(o.area || "front-yard"),
+          style: String(o.style || "modern-native"),
+          afterUrl: String(o.afterUrl || "/images/front-after.jpg"),
+          diyRange: String(o.diyRange || ""),
+          proRange: String(o.proRange || ""),
+          hardinessZone: String(o.hardinessZone || ""),
+          paintLabel: String(o.paintLabel || ""),
+          paintBody: o.paintBody || null,
+          paintTrim: o.paintTrim || null,
+        }));
+
+        const votes = {};
+        options.forEach((o) => { votes[o.key] = 0; });
+
+        const shareId = crypto.randomUUID().replace(/-/g, "").slice(0, 10);
+        if (env.DB) {
+          await env.DB.prepare(
+            "INSERT INTO share_boards (id, title, location_input, options_json, votes_json) VALUES (?, ?, ?, ?, ?)"
+          )
+            .bind(shareId, title, location, JSON.stringify(options), JSON.stringify(votes))
+            .run();
+        } else {
+          LOCAL_SHARE_STORE.set(shareId, { id: shareId, title, location, options, votes });
+        }
+
+        const shareUrl = `${url.origin}/share/${shareId}`;
+        return json({ ok: true, shareId, shareUrl, options, votes });
+      } catch {
+        return json({ ok: false, error: "Could not create share board." }, 500);
+      }
+    }
+
+    const voteMatch = pathname.match(/^\/api\/share\/([a-zA-Z0-9_-]{4,32})\/vote$/);
+    if (voteMatch && request.method === "POST") {
+      const shareId = voteMatch[1];
+      try {
+        const body = await request.json();
+        const choice = String(body.choice || "").toUpperCase();
+        let board = null;
+        if (env.DB) {
+          const row = await env.DB.prepare("SELECT * FROM share_boards WHERE id = ?").bind(shareId).first();
+          if (row) {
+            board = {
+              id: row.id,
+              title: row.title,
+              location: row.location_input || "",
+              options: JSON.parse(row.options_json || "[]"),
+              votes: JSON.parse(row.votes_json || "{}"),
+            };
+          }
+        } else {
+          board = LOCAL_SHARE_STORE.get(shareId) || null;
+        }
+        if (!board) return json({ ok: false, error: "Vote board not found." }, 404);
+        if (!(choice in board.votes)) return json({ ok: false, error: "Invalid option." }, 400);
+
+        board.votes[choice] = Number(board.votes[choice] || 0) + 1;
+        if (env.DB) {
+          await env.DB.prepare("UPDATE share_boards SET votes_json = ? WHERE id = ?")
+            .bind(JSON.stringify(board.votes), shareId)
+            .run();
+        } else {
+          LOCAL_SHARE_STORE.set(shareId, board);
+        }
+        return json({ ok: true, votes: board.votes });
+      } catch {
+        return json({ ok: false, error: "Could not record vote." }, 500);
+      }
+    }
+
+    const sharePageMatch = pathname.match(/^\/share\/([a-zA-Z0-9_-]{4,32})$/);
+    if (sharePageMatch && request.method === "GET") {
+      const shareId = sharePageMatch[1];
+      let board = null;
+      if (env.DB) {
+        const row = await env.DB.prepare("SELECT * FROM share_boards WHERE id = ?").bind(shareId).first();
+        if (row) {
+          board = {
+            id: row.id,
+            title: row.title,
+            location: row.location_input || "",
+            options: JSON.parse(row.options_json || "[]"),
+            votes: JSON.parse(row.votes_json || "{}"),
+          };
+        }
+      } else {
+        board = LOCAL_SHARE_STORE.get(shareId) || null;
+      }
+      if (!board) {
+        return new Response("Share board not found or expired.", { status: 404 });
+      }
+      return new Response(renderShareBoardHtml(board), {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+
+    // 11. Static assets fallback
     return env.ASSETS.fetch(request);
   },
 };
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderShareBoardHtml(board) {
+  const totalVotes = Object.values(board.votes || {}).reduce((a, b) => a + Number(b || 0), 0);
+  const cards = board.options
+    .map((opt) => {
+      const count = Number(board.votes[opt.key] || 0);
+      const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+      const paintRow = opt.paintLabel
+        ? `<div class="caption-4" style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+             ${opt.paintBody ? `<span style="width:14px;height:14px;border-radius:4px;border:1px solid #CECBC2;background:${escapeHtml(opt.paintBody.hex)};display:inline-block;"></span>` : ""}
+             ${opt.paintTrim ? `<span style="width:14px;height:14px;border-radius:4px;border:1px solid #CECBC2;background:${escapeHtml(opt.paintTrim.hex)};display:inline-block;"></span>` : ""}
+             <span>${escapeHtml(opt.paintLabel)}</span>
+           </div>`
+        : "";
+      return `
+        <article class="card" data-option="${escapeHtml(opt.key)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="caption-3 mono-data text-accent">OPTION ${escapeHtml(opt.key)}</span>
+            <span class="caption-3 mono-data" data-vote-count="${escapeHtml(opt.key)}">${count} votes (${pct}%)</span>
+          </div>
+          <img src="${escapeHtml(opt.afterUrl)}" alt="Option ${escapeHtml(opt.key)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--border-default);">
+          <div>
+            <h2 class="heading-6">${escapeHtml(opt.label)}</h2>
+            <p class="caption-2 text-secondary">${escapeHtml(opt.hardinessZone || "")}${opt.diyRange ? ` · DIY ${escapeHtml(opt.diyRange)}` : ""}</p>
+            ${paintRow}
+          </div>
+          <button type="button" class="btn btn-primary button-md vote-btn" data-choice="${escapeHtml(opt.key)}" style="margin-top:auto;">Vote for Option ${escapeHtml(opt.key)}</button>
+        </article>`;
+    })
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(board.title)} | YardCurb Vote Board</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <main class="container section">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s-200);margin-bottom:var(--s-400);">
+      <div>
+        <span class="caption-3 mono-data text-accent">YARDCURB COMPARE AND VOTE</span>
+        <h1 class="heading-3">${escapeHtml(board.title)}</h1>
+        ${board.location ? `<p class="body-6 text-secondary">Location: ${escapeHtml(board.location)} · Pick your favorite concept below. No login needed.</p>` : `<p class="body-6 text-secondary">Pick your favorite concept below. No login needed.</p>`}
+      </div>
+      <a href="/#studio" class="btn btn-secondary button-sm">Create your own board</a>
+    </div>
+
+    <div id="vote-status" class="inline-alert is-success body-5" style="margin-bottom:var(--s-300);" hidden></div>
+
+    <div class="grid-${board.options.length === 2 ? "2" : "3"}">
+      ${cards}
+    </div>
+
+    <div class="card" style="margin-top:var(--s-600);align-items:center;text-align:center;">
+      <p class="body-5 text-secondary">Want to test paint colors or yard makeovers on your own house without a subscription?</p>
+      <a href="/#studio" class="btn btn-primary button-md">Try 2 free renders on YardCurb</a>
+    </div>
+  </main>
+
+  <script>
+    const shareId = ${JSON.stringify(board.id)};
+    const statusEl = document.getElementById("vote-status");
+    const votedKey = "yc_voted_" + shareId;
+
+    function updateCounts(votes) {
+      const total = Object.values(votes).reduce((a, b) => a + Number(b || 0), 0);
+      Object.entries(votes).forEach(([k, v]) => {
+        const el = document.querySelector('[data-vote-count="' + k + '"]');
+        if (el) {
+          const pct = total > 0 ? Math.round((Number(v) / total) * 100) : 0;
+          el.textContent = v + " votes (" + pct + "%)";
+        }
+      });
+    }
+
+    document.querySelectorAll(".vote-btn").forEach((btn) => {
+      if (localStorage.getItem(votedKey)) btn.disabled = true;
+      btn.addEventListener("click", async () => {
+        const choice = btn.dataset.choice;
+        document.querySelectorAll(".vote-btn").forEach((b) => (b.disabled = true));
+        try {
+          const resp = await fetch("/api/share/" + shareId + "/vote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ choice }),
+          });
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            localStorage.setItem(votedKey, choice);
+            updateCounts(data.votes);
+            statusEl.textContent = "Vote recorded for Option " + choice + ". Thanks for weighing in.";
+            statusEl.hidden = false;
+          }
+        } catch {
+          statusEl.textContent = "Could not save vote right now. Try refreshing.";
+          statusEl.className = "inline-alert is-error body-5";
+          statusEl.hidden = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>`;
+}

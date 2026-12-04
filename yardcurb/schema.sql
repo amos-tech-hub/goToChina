@@ -46,3 +46,12 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS share_boards (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  location_input TEXT,
+  options_json TEXT NOT NULL,
+  votes_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

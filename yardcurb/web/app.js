@@ -13,12 +13,60 @@
   const state = {
     area: "front-yard",
     style: "modern-native",
+    paintPaletteId: "",
     elements: new Set(["pathway", "lighting"]),
     imageDataUrl: "/images/front-before.jpg",
+    lastAfterUrl: "/images/front-after.jpg",
+    lastPlan: null,
+    lastPaintSpec: null,
     lastGenerationId: null,
+    savedOptions: [],
     user: null,
     credits: 2,
     liveImageApi: false,
+  };
+
+  const LOCAL_PAINT_PALETTES = {
+    "sw-alabaster-iron": {
+      id: "sw-alabaster-iron",
+      brand: "Sherwin-Williams",
+      label: "Alabaster + Iron Ore",
+      body: { code: "SW 7008", name: "Alabaster", hex: "#EDEAE0", sheen: "Exterior Satin" },
+      trim: { code: "SW 7069", name: "Iron Ore", hex: "#434341", sheen: "Exterior Semi Gloss" },
+      door: { code: "Natural Cedar", name: "Warm Cedar Stain", hex: "#9E6B43", sheen: "UV Spar Urethane" },
+    },
+    "sw-urbane-pure": {
+      id: "sw-urbane-pure",
+      brand: "Sherwin-Williams",
+      label: "Urbane Bronze + Pure White",
+      body: { code: "SW 7048", name: "Urbane Bronze", hex: "#54504A", sheen: "Exterior Satin" },
+      trim: { code: "SW 7005", name: "Pure White", hex: "#EDECE6", sheen: "Exterior Semi Gloss" },
+      door: { code: "SW 7005", name: "Pure White", hex: "#EDECE6", sheen: "Exterior Semi Gloss" },
+    },
+    "sw-agreeable-tricorn": {
+      id: "sw-agreeable-tricorn",
+      brand: "Sherwin-Williams",
+      label: "Agreeable Gray + Tricorn Black",
+      body: { code: "SW 7029", name: "Agreeable Gray", hex: "#D1CBC1", sheen: "Exterior Satin" },
+      trim: { code: "SW 6258", name: "Tricorn Black", hex: "#2F2F30", sheen: "Exterior Semi Gloss" },
+      door: { code: "SW 6258", name: "Tricorn Black", hex: "#2F2F30", sheen: "Exterior Semi Gloss" },
+    },
+    "sw-clary-alabaster": {
+      id: "sw-clary-alabaster",
+      brand: "Sherwin-Williams",
+      label: "Clary Sage + Alabaster",
+      body: { code: "SW 6178", name: "Clary Sage", hex: "#A8AC97", sheen: "Exterior Satin" },
+      trim: { code: "SW 7008", name: "Alabaster", hex: "#EDEAE0", sheen: "Exterior Semi Gloss" },
+      door: { code: "SW 7048", name: "Urbane Bronze", hex: "#54504A", sheen: "Exterior Semi Gloss" },
+    },
+    "bm-whitedove-halenavy": {
+      id: "bm-whitedove-halenavy",
+      brand: "Benjamin Moore",
+      label: "White Dove + Hale Navy",
+      body: { code: "OC-17", name: "White Dove", hex: "#F0EDE5", sheen: "Aura Exterior Low Lustre" },
+      trim: { code: "HC-154", name: "Hale Navy", hex: "#3D4652", sheen: "Aura Exterior Soft Gloss" },
+      door: { code: "HC-154", name: "Hale Navy", hex: "#3D4652", sheen: "Aura Exterior Soft Gloss" },
+    },
   };
 
   function trackEvent(eventName, params = {}) {
@@ -166,8 +214,56 @@
     totalProRange: "$4,800 to $8,600",
   };
 
+  function renderPaintSpec(spec) {
+    const panel = document.getElementById("paint-spec-panel");
+    const grid = document.getElementById("paint-spec-grid");
+    const heading = document.getElementById("paint-spec-heading");
+    if (!panel || !grid) return;
+    state.lastPaintSpec = spec || null;
+
+    if (!spec) {
+      panel.hidden = true;
+      panel.style.display = "none";
+      return;
+    }
+
+    if (heading) heading.textContent = `Official ${spec.brand} paint specification`;
+    grid.textContent = "";
+    [
+      { role: "Body siding", data: spec.body },
+      { role: "Trim & fascia", data: spec.trim },
+      { role: "Front door", data: spec.door },
+    ].forEach(({ role, data }) => {
+      if (!data) return;
+      const item = document.createElement("div");
+      item.className = "paint-spec-item";
+      const chip = document.createElement("span");
+      chip.className = "paint-spec-chip";
+      chip.style.backgroundColor = data.hex;
+      const info = document.createElement("div");
+      info.style.display = "flex";
+      info.style.flexDirection = "column";
+      const roleEl = document.createElement("span");
+      roleEl.className = "caption-5 text-muted";
+      roleEl.textContent = role;
+      const nameEl = document.createElement("span");
+      nameEl.className = "caption-3";
+      nameEl.textContent = `${data.code} · ${data.name}`;
+      const sheenEl = document.createElement("span");
+      sheenEl.className = "caption-5 text-secondary";
+      sheenEl.textContent = data.sheen;
+      info.append(roleEl, nameEl, sheenEl);
+      item.append(chip, info);
+      grid.appendChild(item);
+    });
+
+    panel.hidden = false;
+    panel.style.display = "flex";
+  }
+
   function renderPlan(plan) {
     const p = plan || DEFAULT_PLAN;
+    state.lastPlan = p;
     const zoneEl = document.getElementById("plan-zone");
     const summaryEl = document.getElementById("plan-summary");
     const diyEl = document.getElementById("plan-diy-total");
@@ -382,6 +478,16 @@
       });
     });
 
+    // Official Paint Palette swatches (Sherwin-Williams & Benjamin Moore)
+    document.querySelectorAll("[data-paint-group] .swatch-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("[data-paint-group] .swatch-card").forEach((c) => c.classList.remove("is-active"));
+        card.classList.add("is-active");
+        state.paintPaletteId = card.dataset.paint || "";
+        renderPaintSpec(state.paintPaletteId ? LOCAL_PAINT_PALETTES[state.paintPaletteId] : null);
+      });
+    });
+
     // Multi-select chips (elements)
     document.querySelectorAll("[data-chip-multi]").forEach((group) => {
       group.querySelectorAll(".chip").forEach((chip) => {
@@ -467,6 +573,7 @@
             imageDataUrl: state.imageDataUrl,
             area: state.area,
             style: state.style,
+            paintPaletteId: state.paintPaletteId,
             elements: Array.from(state.elements),
             location: locationInput ? locationInput.value.trim() : "",
           }),
@@ -480,6 +587,7 @@
           showStudioAlert(data.error || "Render failed. Your credit was not charged.", "error");
         } else {
           state.lastGenerationId = data.generationId;
+          state.lastAfterUrl = data.afterUrl;
           state.credits = Number(data.creditsRemaining ?? state.credits);
           updateAuthUI();
 
@@ -489,7 +597,8 @@
           if (afterTag) afterTag.textContent = `After · ${state.style.replace(/-/g, " ")}`;
           if (rerollBtn) rerollBtn.hidden = !data.rerollAvailable;
           renderPlan(data.plan);
-          trackEvent("generate_redesign", { area: state.area, style: state.style, mode: data.mode });
+          renderPaintSpec(data.paintSpec || (state.paintPaletteId ? LOCAL_PAINT_PALETTES[state.paintPaletteId] : null));
+          trackEvent("generate_redesign", { area: state.area, style: state.style, paint: state.paintPaletteId || "none", mode: data.mode });
 
           const modeMsg =
             data.mode === "live"
@@ -547,7 +656,152 @@
     }
 
     if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
+      printBtn.addEventListener("click", () => {
+        const pb = document.getElementById("print-before-img");
+        const pa = document.getElementById("print-after-img");
+        const pt = document.getElementById("print-brief-title");
+        const pm = document.getElementById("print-brief-meta");
+        if (pb) pb.src = state.imageDataUrl;
+        if (pa) pa.src = state.lastAfterUrl || "/images/front-after.jpg";
+        if (pt) pt.textContent = `${state.area.replace(/-/g, " ").toUpperCase()} · ${state.style.replace(/-/g, " ")} Proposal`;
+        if (pm) {
+          const loc = locationInput ? locationInput.value.trim() : "";
+          pm.textContent = `${loc ? loc + " · " : ""}${new Date().toLocaleDateString()} · yardcurb.app`;
+        }
+        trackEvent("export_hoa_pdf", { area: state.area, style: state.style, paint: state.paintPaletteId || "none" });
+        window.print();
+      });
+    }
+
+    // Multi-Option Compare & Vote Board
+    const saveVoteBtn = document.getElementById("save-vote-btn");
+    const createShareBtn = document.getElementById("create-share-btn");
+    const voteStrip = document.getElementById("vote-board-strip");
+    const voteEmpty = document.getElementById("vote-board-empty");
+    const shareBox = document.getElementById("share-link-box");
+    const shareAnchor = document.getElementById("share-link-anchor");
+    const copyShareBtn = document.getElementById("copy-share-btn");
+
+    function renderVoteBoard() {
+      if (!voteStrip || !createShareBtn) return;
+      voteStrip.textContent = "";
+      if (voteEmpty) voteEmpty.hidden = state.savedOptions.length > 0;
+      createShareBtn.disabled = state.savedOptions.length < 2;
+      createShareBtn.textContent =
+        state.savedOptions.length >= 2
+          ? `Create vote link (${state.savedOptions.length} options)`
+          : `Create vote link (save ${2 - state.savedOptions.length} more)`;
+
+      state.savedOptions.forEach((opt, idx) => {
+        const card = document.createElement("div");
+        card.className = "vote-thumb-card";
+        const top = document.createElement("div");
+        top.style.display = "flex";
+        top.style.justifyContent = "space-between";
+        top.style.alignItems = "center";
+        const tag = document.createElement("span");
+        tag.className = "caption-3 mono-data text-accent";
+        tag.textContent = `OPTION ${String.fromCharCode(65 + idx)}`;
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "btn btn-secondary button-xsm";
+        rm.textContent = "Remove";
+        rm.addEventListener("click", () => {
+          state.savedOptions.splice(idx, 1);
+          renderVoteBoard();
+        });
+        top.append(tag, rm);
+
+        const img = document.createElement("img");
+        img.src = opt.afterUrl;
+        img.alt = opt.label;
+        const lbl = document.createElement("span");
+        lbl.className = "caption-3";
+        lbl.textContent = opt.label;
+        const sub = document.createElement("span");
+        sub.className = "caption-5 text-secondary";
+        sub.textContent = opt.paintLabel || opt.diyRange || opt.hardinessZone;
+
+        card.append(top, img, lbl, sub);
+        voteStrip.appendChild(card);
+      });
+    }
+
+    if (saveVoteBtn) {
+      saveVoteBtn.addEventListener("click", () => {
+        if (state.savedOptions.length >= 4) {
+          showStudioAlert("Vote board holds up to 4 options. Remove one to add another.", "error");
+          return;
+        }
+        const plan = state.lastPlan || DEFAULT_PLAN;
+        const paint = state.lastPaintSpec;
+        const label = paint
+          ? `${state.style.replace(/-/g, " ")} (${paint.label})`
+          : `${state.area.replace(/-/g, " ")} · ${state.style.replace(/-/g, " ")}`;
+        state.savedOptions.push({
+          label,
+          area: state.area,
+          style: state.style,
+          afterUrl: state.lastAfterUrl || "/images/front-after.jpg",
+          diyRange: plan.totalDiyRange || "",
+          proRange: plan.totalProRange || "",
+          hardinessZone: plan.hardinessZone || "",
+          paintLabel: paint ? `${paint.brand}: ${paint.body.code} + ${paint.trim.code}` : "",
+          paintBody: paint ? paint.body : null,
+          paintTrim: paint ? paint.trim : null,
+        });
+        renderVoteBoard();
+        showStudioAlert(`Saved as Option ${String.fromCharCode(64 + state.savedOptions.length)} on your vote board.`, "success");
+      });
+    }
+
+    if (createShareBtn) {
+      createShareBtn.addEventListener("click", async () => {
+        if (state.savedOptions.length < 2) return;
+        createShareBtn.disabled = true;
+        createShareBtn.textContent = "Creating vote link...";
+        try {
+          const resp = await fetch("/api/share", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: "Which outdoor design should we pick?",
+              location: locationInput ? locationInput.value.trim() : "",
+              options: state.savedOptions,
+            }),
+          });
+          const data = await resp.json();
+          if (resp.ok && data.ok && data.shareUrl) {
+            if (shareAnchor) {
+              shareAnchor.href = data.shareUrl;
+              shareAnchor.textContent = data.shareUrl;
+            }
+            if (shareBox) {
+              shareBox.hidden = false;
+              shareBox.style.display = "flex";
+            }
+            trackEvent("create_vote_board", { option_count: state.savedOptions.length });
+          } else {
+            showStudioAlert(data.error || "Could not create vote link.", "error");
+          }
+        } catch {
+          showStudioAlert("Share link requires the Cloudflare Worker backend.", "error");
+        } finally {
+          renderVoteBoard();
+        }
+      });
+    }
+
+    if (copyShareBtn && shareAnchor) {
+      copyShareBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shareAnchor.href);
+          copyShareBtn.textContent = "Copied";
+          setTimeout(() => { copyShareBtn.textContent = "Copy link"; }, 1800);
+        } catch {
+          copyShareBtn.textContent = "Select URL";
+        }
+      });
     }
 
     // Checkout buttons

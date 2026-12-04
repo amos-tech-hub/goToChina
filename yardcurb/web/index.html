@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=1">
+  <link rel="stylesheet" href="/styles.css?v=2">
   <!-- Google Tag Manager & GA4 -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZ3B79L468"></script>
@@ -244,7 +244,58 @@
             </div>
 
             <div class="control-group">
-              <span class="title-4">4. Elements to include (optional)</span>
+              <span class="title-4">4. Official exterior paint palette (optional)</span>
+              <div class="swatch-grid" data-paint-group>
+                <button type="button" class="swatch-card is-active" data-paint="">
+                  <span class="caption-3">Keep original paint</span>
+                  <span class="caption-5 text-muted">Landscaping focus only</span>
+                </button>
+                <button type="button" class="swatch-card" data-paint="sw-alabaster-iron">
+                  <div class="swatch-dots">
+                    <span class="swatch-dot" style="background:#EDEAE0;"></span>
+                    <span class="swatch-dot" style="background:#434341;"></span>
+                    <span class="swatch-dot" style="background:#9E6B43;"></span>
+                    <span class="caption-4 text-muted">SW</span>
+                  </div>
+                  <span class="caption-3">Alabaster + Iron Ore</span>
+                </button>
+                <button type="button" class="swatch-card" data-paint="sw-urbane-pure">
+                  <div class="swatch-dots">
+                    <span class="swatch-dot" style="background:#54504A;"></span>
+                    <span class="swatch-dot" style="background:#EDECE6;"></span>
+                    <span class="caption-4 text-muted">SW</span>
+                  </div>
+                  <span class="caption-3">Urbane Bronze + Pure White</span>
+                </button>
+                <button type="button" class="swatch-card" data-paint="sw-agreeable-tricorn">
+                  <div class="swatch-dots">
+                    <span class="swatch-dot" style="background:#D1CBC1;"></span>
+                    <span class="swatch-dot" style="background:#2F2F30;"></span>
+                    <span class="caption-4 text-muted">SW</span>
+                  </div>
+                  <span class="caption-3">Agreeable Gray + Tricorn</span>
+                </button>
+                <button type="button" class="swatch-card" data-paint="sw-clary-alabaster">
+                  <div class="swatch-dots">
+                    <span class="swatch-dot" style="background:#A8AC97;"></span>
+                    <span class="swatch-dot" style="background:#EDEAE0;"></span>
+                    <span class="caption-4 text-muted">SW</span>
+                  </div>
+                  <span class="caption-3">Clary Sage + Alabaster</span>
+                </button>
+                <button type="button" class="swatch-card" data-paint="bm-whitedove-halenavy">
+                  <div class="swatch-dots">
+                    <span class="swatch-dot" style="background:#F0EDE5;"></span>
+                    <span class="swatch-dot" style="background:#3D4652;"></span>
+                    <span class="caption-4 text-muted">BM</span>
+                  </div>
+                  <span class="caption-3">White Dove + Hale Navy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="title-4">5. Elements to include (optional)</span>
               <div class="chip-grid" data-chip-multi="elements">
                 <button type="button" class="chip body-5 is-active" data-value="pathway">Flagstone pathway</button>
                 <button type="button" class="chip body-5 is-active" data-value="lighting">Brass path lights</button>
@@ -256,7 +307,7 @@
             </div>
 
             <div class="control-group">
-              <label class="title-4" for="location-input">5. ZIP code or city (for plant hardiness)</label>
+              <label class="title-4" for="location-input">6. ZIP code or city (for plant hardiness)</label>
               <input id="location-input" type="text" class="text-input body-5" placeholder="e.g. 78704, Austin TX, Munich, or Tokyo" value="78704">
             </div>
 
@@ -277,8 +328,9 @@
               </div>
               <div style="display: flex; gap: var(--s-75); flex-wrap: wrap;">
                 <button id="reroll-btn" type="button" class="btn btn-secondary button-sm" hidden>Free structure reroll</button>
+                <button id="save-vote-btn" type="button" class="btn btn-secondary button-sm">Save to vote board</button>
                 <a id="download-btn" href="/images/front-after.jpg" download="yardcurb-redesign.jpg" class="btn btn-secondary button-sm">Download image</a>
-                <button id="print-plan-btn" type="button" class="btn btn-secondary button-sm">Print plant plan</button>
+                <button id="print-plan-btn" type="button" class="btn btn-primary button-sm">Export HOA / contractor PDF</button>
               </div>
             </div>
 
@@ -293,6 +345,27 @@
 
             <!-- Live Result View -->
             <div id="studio-result-wrap" style="display: flex; flex-direction: column; gap: var(--s-300);">
+              <!-- Print-only HOA & Contractor Brief Header + Side-by-side Before/After -->
+              <div class="print-only-brief" id="print-only-brief">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #141413;padding-bottom:8px;">
+                  <div>
+                    <div class="caption-3 text-accent">YARDCURB · HOA &amp; CONTRACTOR PROJECT BRIEF</div>
+                    <h2 class="heading-5" id="print-brief-title">Front Yard &amp; Exterior Redesign Proposal</h2>
+                  </div>
+                  <div class="caption-4 mono-data text-muted" id="print-brief-meta">Generated on yardcurb.app</div>
+                </div>
+                <div class="print-ba-grid">
+                  <div>
+                    <div class="caption-3 text-muted" style="margin-bottom:4px;">EXISTING CONDITION (BEFORE)</div>
+                    <img id="print-before-img" src="/images/front-before.jpg" alt="Existing property condition">
+                  </div>
+                  <div>
+                    <div class="caption-3 text-accent" style="margin-bottom:4px;">PROPOSED CONCEPT (AFTER · STRUCTURE LOCKED)</div>
+                    <img id="print-after-img" src="/images/front-after.jpg" alt="Proposed property redesign">
+                  </div>
+                </div>
+              </div>
+
               <div class="ba-slider" data-ba-slider id="studio-slider">
                 <img id="studio-after-img" src="/images/front-after.jpg" alt="Generated outdoor redesign preview" class="ba-img">
                 <div class="ba-before-wrap" data-ba-before>
@@ -331,6 +404,12 @@
 
                 <p class="body-6 text-secondary" id="plan-summary">Tailored for your local hardiness zone. Focuses on hardy perennial structure and clean stone border lines while keeping the existing home architecture intact.</p>
 
+                <!-- Official Paint Specification (shown when a SW/BM palette is selected) -->
+                <div id="paint-spec-panel" hidden style="display:none;flex-direction:column;gap:var(--s-100);">
+                  <span class="title-4" id="paint-spec-heading">Official paint specification</span>
+                  <div class="paint-spec-grid" id="paint-spec-grid"></div>
+                </div>
+
                 <div class="plan-grid">
                   <div class="plan-box">
                     <h5 class="title-4">Recommended climate plants</h5>
@@ -340,6 +419,23 @@
                     <h5 class="title-4">Materials and cost breakdown</h5>
                     <ul class="plan-list" id="plan-materials"></ul>
                   </div>
+                </div>
+              </div>
+
+              <!-- Multi-Option Compare & Vote Board -->
+              <div class="vote-board-panel" id="vote-board-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s-100);">
+                  <div>
+                    <span class="caption-3 mono-data text-accent">COMPARE AND VOTE BOARD</span>
+                    <h4 class="heading-6">Share 2 to 4 options with your partner or client</h4>
+                  </div>
+                  <button id="create-share-btn" type="button" class="btn btn-primary button-sm" disabled>Create vote link (save 2+ options)</button>
+                </div>
+                <p class="body-6 text-secondary" id="vote-board-empty">Generate a concept and click Save to vote board to build a side by side poll link anyone can vote on without signing in.</p>
+                <div class="vote-board-strip" id="vote-board-strip"></div>
+                <div id="share-link-box" class="inline-alert is-success body-5" hidden style="display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s-100);">
+                  <span>Vote board ready: <a id="share-link-anchor" href="#" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;"></a></span>
+                  <button id="copy-share-btn" type="button" class="btn btn-secondary button-xsm">Copy link</button>
                 </div>
               </div>
             </div>
@@ -653,6 +749,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=1"></script>
+  <script src="/app.js?v=2"></script>
 </body>
 </html>

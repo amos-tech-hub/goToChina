@@ -957,6 +957,169 @@ button, input, select, textarea {
   }
 }
 
+/* ==========================================================================
+   Paint Brand Swatch Picker, Vote Board & HOA PDF Print Stylesheet
+   ========================================================================== */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-75);
+}
+
+.swatch-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-50);
+  padding: var(--s-75) var(--s-100);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-hover) var(--ease-out-expo), background-color var(--dur-hover) var(--ease-out-expo), transform var(--dur-hover) var(--ease-out-expo);
+}
+.swatch-card:hover {
+  border-color: var(--border-strong);
+}
+.swatch-card:active {
+  transform: scale(0.98);
+}
+.swatch-card.is-active {
+  border-color: var(--accent);
+  background: var(--bg-accent-soft);
+}
+
+.swatch-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--s-50);
+}
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(20, 20, 19, 0.18);
+  flex-shrink: 0;
+}
+
+.paint-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-100);
+}
+.paint-spec-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-100);
+  padding: var(--s-100);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+}
+.paint-spec-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(20, 20, 19, 0.2);
+  flex-shrink: 0;
+}
+
+.vote-board-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  padding: var(--s-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-200);
+}
+
+.vote-board-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-200);
+}
+
+.vote-thumb-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  padding: var(--s-100);
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-75);
+}
+
+.vote-thumb-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+/* Dedicated HOA & Contractor 1-Page Print / PDF Layout */
+.print-only-brief {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+  }
+  .nav-wrap, .mobile-menu, .hero, .tagline-section, #compare, #how-it-works, #pricing, #faq, .cta-banner, .site-footer, .studio-controls, .output-toolbar, #studio-slider, .vote-board-panel, .section-header, #auth-modal {
+    display: none !important;
+  }
+  #studio {
+    padding: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .container, .studio-card {
+    max-width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    display: block !important;
+  }
+  .print-only-brief {
+    display: block !important;
+    margin-bottom: 16px;
+  }
+  .print-ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .print-ba-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #CECBC2;
+  }
+  .plan-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #CECBC2 !important;
+    padding: 14px !important;
+    break-inside: avoid;
+  }
+  .plan-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .paint-spec-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .paint-spec-grid, .vote-board-strip { grid-template-columns: 1fr; }
+}
+
 /* Responsive Breakpoints (390px mobile zero-overflow verified) */
 @media (max-width: 960px) {
   .studio-card { grid-template-columns: 1fr; }

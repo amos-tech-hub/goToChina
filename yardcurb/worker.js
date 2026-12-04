@@ -119,6 +119,83 @@ const PAINT_PALETTES = {
 
 const LOCAL_SHARE_STORE = new Map();
 
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "mailinator.com", "guerrillamail.com", "guerrillamail.net", "10minutemail.com",
+  "tempmail.com", "temp-mail.org", "yopmail.com", "sharklasers.com", "trashmail.com",
+  "dispostable.com", "getnada.com", "mohmal.com", "throwawaymail.com", "maildrop.cc",
+  "fakeinbox.com", "mintemail.com", "emailondeck.com", "burnermail.io", "mailnesia.com",
+]);
+
+function normalizeEmail(raw) {
+  const email = String(raw || "").trim().toLowerCase();
+  const at = email.indexOf("@");
+  if (at <= 0) return email;
+  let local = email.slice(0, at);
+  const domain = email.slice(at + 1);
+  // Strip +alias tags (e.g. user+1@gmail.com -> user@gmail.com) and Gmail dots to block free-credit farming
+  const plusIdx = local.indexOf("+");
+  if (plusIdx > 0) local = local.slice(0, plusIdx);
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    local = local.replace(/\./g, "");
+    return `${local}@gmail.com`;
+  }
+  return `${local}@${domain}`;
+}
+
+function isDisposableEmail(email) {
+  const domain = email.split("@")[1] || "";
+  return DISPOSABLE_EMAIL_DOMAINS.has(domain);
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+}
+
+function isAllowedOrigin(request, url) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true; // Non-browser / direct API client
+  try {
+    const o = new URL(origin);
+    return (
+      o.origin === url.origin ||
+      o.hostname === "yardcurb.app" ||
+      o.hostname === "www.yardcurb.app" ||
+      o.hostname.endsWith(".workers.dev") ||
+      o.hostname === "127.0.0.1" ||
+      o.hostname === "localhost"
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function checkRateLimit(env, key, limit, windowSec) {
+  if (!env.DB) return { allowed: true, count: 1 };
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT count, window_start FROM rate_limits WHERE key = ?")
+    .bind(key)
+    .first();
+
+  if (!row || now - Number(row.window_start) >= windowSec) {
+    await env.DB.prepare(
+      "INSERT INTO rate_limits (key, count, window_start) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = 1, window_start = ?"
+    )
+      .bind(key, now, now)
+      .run();
+    return { allowed: true, count: 1 };
+  }
+
+  const next = Number(row.count) + 1;
+  if (next > limit) {
+    return { allowed: false, count: row.count, retryAfter: Math.max(1, windowSec - (now - Number(row.window_start))) };
+  }
+  await env.DB.prepare("UPDATE rate_limits SET count = count + 1 WHERE key = ?")
+    .bind(key)
+    .run();
+  return { allowed: true, count: next };
+}
+
 const DEMO_AFTER_BY_AREA = {
   "front-yard": "/images/front-after.jpg",
   "backyard": "/images/backyard-after.jpg",
@@ -431,21 +508,29 @@ async function verifyTurnstile(env, token, ip) {
   return Boolean(data.success);
 }
 
-async function getOrCreateUser(env, email) {
+async function getOrCreateUser(env, email, ipHash = "") {
   const freeCredits = parseInt(env.FREE_CREDITS || "2", 10);
   if (!env.DB) {
-    return { id: `demo_${email}`, email, credits: freeCredits, mode: "demo" };
+    return { id: `demo_${email}`, email, credits: freeCredits, mode: "demo", isNew: false };
   }
   const existing = await env.DB.prepare("SELECT id, email, credits FROM users WHERE email = ?")
     .bind(email)
     .first();
-  if (existing) return existing;
+  if (existing) return { ...existing, isNew: false };
+
+  // Cap new free-credit accounts per IP (max 2 new accounts per 24h)
+  if (ipHash) {
+    const signupCap = await checkRateLimit(env, `signup_ip:${ipHash}`, 2, 86400);
+    if (!signupCap.allowed) {
+      throw Object.assign(new Error("Too many new accounts from this network today. Sign in with your existing email."), { status: 429 });
+    }
+  }
 
   const id = crypto.randomUUID();
   await env.DB.prepare("INSERT INTO users (id, email, credits) VALUES (?, ?, ?)")
     .bind(id, email, freeCredits)
     .run();
-  return { id, email, credits: freeCredits };
+  return { id, email, credits: freeCredits, isNew: true };
 }
 
 export default {
@@ -474,15 +559,29 @@ export default {
       });
     }
 
-    // 2. Email sign-in (lightweight passwordless session)
+    // 2. Email sign-in (lightweight passwordless session + anti-farming guards)
     if (pathname === "/api/auth/login" && request.method === "POST") {
       try {
+        if (!isAllowedOrigin(request, url)) {
+          return json({ ok: false, error: "Forbidden origin." }, 403);
+        }
         const body = await request.json();
-        const email = String(body.email || "").trim().toLowerCase();
+        const email = normalizeEmail(body.email);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           return json({ ok: false, error: "Enter a valid email address." }, 400);
         }
-        const user = await getOrCreateUser(env, email);
+        if (isDisposableEmail(email)) {
+          return json({ ok: false, error: "Temporary disposable emails are not supported. Use a regular email address." }, 400);
+        }
+
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const ipHash = await sha256Hex(ip);
+        const loginBurst = await checkRateLimit(env, `login_ip:${ipHash}`, 15, 600);
+        if (!loginBurst.allowed) {
+          return json({ ok: false, error: "Too many sign in attempts. Wait a few minutes and try again." }, 429);
+        }
+
+        const user = await getOrCreateUser(env, email, ipHash);
         const token = await encodeSession(env, {
           uid: user.id,
           email: user.email,
@@ -494,7 +593,8 @@ export default {
           { "Set-Cookie": buildSessionCookie(token, request) }
         );
       } catch (err) {
-        return json({ ok: false, error: `Could not sign in right now. (${err?.message || "Database error"})` }, 500);
+        const status = err?.status || 500;
+        return json({ ok: false, error: err?.message || "Could not sign in right now." }, status);
       }
     }
 
@@ -528,9 +628,13 @@ export default {
       });
     }
 
-    // 5. Generate yard / exterior redesign + climate plant & budget plan
+    // 5. Generate yard / exterior redesign + climate plant & budget plan (5-layer anti-abuse protected)
     if (pathname === "/api/generate" && request.method === "POST") {
+      let deductedUserId = null;
       try {
+        if (!isAllowedOrigin(request, url)) {
+          return json({ ok: false, error: "Forbidden origin." }, 403);
+        }
         const body = await request.json();
         const imageDataUrl = String(body.imageDataUrl || "");
         const area = String(body.area || "front-yard");
@@ -548,10 +652,17 @@ export default {
           return json({ ok: false, error: "Photo is too large. Keep uploads under 10 MB." }, 400);
         }
 
-        const ip = request.headers.get("CF-Connecting-IP") || "";
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const ipHash = await sha256Hex(ip);
         const humanOk = await verifyTurnstile(env, turnstileToken, ip);
         if (!humanOk) {
           return json({ ok: false, error: "Verification check failed. Refresh and try again." }, 403);
+        }
+
+        // Per-IP burst protection (max 6 renders per 10 min)
+        const burstCheck = await checkRateLimit(env, `gen_burst:${ipHash}`, 6, 600);
+        if (!burstCheck.allowed) {
+          return json({ ok: false, error: "Slow down a moment. Too many renders in 10 minutes." }, 429);
         }
 
         let session = await decodeSession(env, getCookie(request, "yc_session"));
@@ -561,13 +672,42 @@ export default {
           if (!session) {
             return json({ ok: false, code: "AUTH_REQUIRED", error: "Sign in with your email to claim 2 free renders." }, 401);
           }
-          const dbUser = await env.DB.prepare("SELECT id, email, credits FROM users WHERE id = ?")
+
+          // Check whether user has any paid order; free-only IPs are capped at 4 renders/day
+          const hasPaid = await env.DB.prepare("SELECT id FROM orders WHERE user_id = ? LIMIT 1")
             .bind(session.uid)
             .first();
-          if (!dbUser || dbUser.credits < 1) {
+          const dailyIpLimit = hasPaid ? 40 : 4;
+          const ipDailyCheck = await checkRateLimit(env, `gen_day:${ipHash}`, dailyIpLimit, 86400);
+          if (!ipDailyCheck.allowed) {
+            return json(
+              { ok: false, error: hasPaid ? "Daily safety limit reached for this network." : "Daily free render limit reached for this network. Buy a one time pack to continue." },
+              429
+            );
+          }
+
+          // Global daily FAL/Gemini cost circuit breaker
+          const today = new Date().toISOString().slice(0, 10);
+          const globalCap = parseInt(env.DAILY_GLOBAL_RENDER_CAP || "150", 10);
+          const globalCheck = await checkRateLimit(env, `global_renders:${today}`, globalCap, 86400);
+          if (!globalCheck.allowed) {
+            return json({ ok: false, error: "Daily rendering capacity reached. Please try again tomorrow." }, 503);
+          }
+
+          // Atomic credit deduction BEFORE calling paid FAL/Gemini APIs (blocks concurrent double-spend)
+          const deduct = await env.DB.prepare(
+            "UPDATE users SET credits = credits - 1, updated_at = datetime('now') WHERE id = ? AND credits >= 1"
+          )
+            .bind(session.uid)
+            .run();
+          if (!deduct?.meta?.changes) {
             return json({ ok: false, code: "NO_CREDITS", error: "You have 0 credits left. Pick a one time pack to continue." }, 402);
           }
-          currentCredits = dbUser.credits;
+          deductedUserId = session.uid;
+          const updatedUser = await env.DB.prepare("SELECT credits FROM users WHERE id = ?")
+            .bind(session.uid)
+            .first();
+          currentCredits = Number(updatedUser?.credits ?? 0) + 1;
         } else if (currentCredits < 1) {
           return json({ ok: false, code: "NO_CREDITS", error: "You used both free preview credits. Choose a one time pack below." }, 402);
         }
@@ -611,9 +751,6 @@ export default {
         const extraHeaders = {};
 
         if (env.DB && session) {
-          await env.DB.prepare("UPDATE users SET credits = ?, updated_at = datetime('now') WHERE id = ?")
-            .bind(newCredits, session.uid)
-            .run();
           await env.DB.prepare(
             "INSERT INTO generations (id, user_id, area, style, elements_json, location_input, hardiness_zone, prompt_used, after_url, plan_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
           )
@@ -656,6 +793,14 @@ export default {
           extraHeaders
         );
       } catch (err) {
+        // Refund the atomically deducted credit if upstream FAL/Gemini failed
+        if (deductedUserId && env.DB) {
+          try {
+            await env.DB.prepare("UPDATE users SET credits = credits + 1, updated_at = datetime('now') WHERE id = ?")
+              .bind(deductedUserId)
+              .run();
+          } catch {}
+        }
         return json(
           { ok: false, error: `Render failed. Your credit was not deducted. (${err.message || "Upstream error"})` },
           502
@@ -663,9 +808,12 @@ export default {
       }
     }
 
-    // 6. Free reroll if structure glitched (max 1 per generation, 0 credits deducted)
+    // 6. Free reroll if structure glitched (auth + ownership + atomic lock + rate limit)
     if (pathname === "/api/reroll" && request.method === "POST") {
       try {
+        if (!isAllowedOrigin(request, url)) {
+          return json({ ok: false, error: "Forbidden origin." }, 403);
+        }
         const body = await request.json();
         const generationId = String(body.generationId || "");
         const imageDataUrl = String(body.imageDataUrl || "");
@@ -678,17 +826,26 @@ export default {
           return json({ ok: false, error: "Missing generation reference." }, 400);
         }
 
+        const ipHash = await sha256Hex(request.headers.get("CF-Connecting-IP") || "unknown");
+        const burstCheck = await checkRateLimit(env, `reroll_burst:${ipHash}`, 4, 600);
+        if (!burstCheck.allowed) {
+          return json({ ok: false, error: "Too many reroll requests. Wait a few minutes." }, 429);
+        }
+
         if (env.DB) {
-          const prev = await env.DB.prepare("SELECT id, reroll_used FROM generations WHERE id = ?")
-            .bind(generationId)
-            .first();
-          if (!prev) return json({ ok: false, error: "Generation not found." }, 404);
-          if (prev.reroll_used) {
-            return json({ ok: false, error: "Free reroll was already used for this render." }, 409);
+          const session = await decodeSession(env, getCookie(request, "yc_session"));
+          if (!session) {
+            return json({ ok: false, error: "Sign in required to reroll your render." }, 401);
           }
-          await env.DB.prepare("UPDATE generations SET reroll_used = 1 WHERE id = ?")
-            .bind(generationId)
+          // Atomic single-use lock scoped to owner user_id
+          const lock = await env.DB.prepare(
+            "UPDATE generations SET reroll_used = 1 WHERE id = ? AND user_id = ? AND reroll_used = 0"
+          )
+            .bind(generationId, session.uid)
             .run();
+          if (!lock?.meta?.changes) {
+            return json({ ok: false, error: "Free reroll is unavailable or already used for this render." }, 409);
+          }
         }
 
         const prompt =

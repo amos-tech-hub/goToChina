@@ -17,6 +17,7 @@
 		"SITE_NAME": "YardCurb",
 		"SITE_URL": "https://yardcurb.app",
 		"FREE_CREDITS": "2",
+		"DAILY_GLOBAL_RENDER_CAP": "150",
 		"FAL_MODEL": "fal-ai/flux-pro/kontext",
 		"GEMINI_MODEL": "gemini-3.5-flash-lite"
 	},

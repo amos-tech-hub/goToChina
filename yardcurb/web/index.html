@@ -172,10 +172,18 @@
 
         <!-- Hero Interactive Before/After Showcase -->
         <div class="hero-visual">
-          <div class="ba-slider" data-ba-slider>
-            <img src="/images/front-after.jpg" alt="Redesigned suburban front yard with curved stone garden beds, native grasses, lavender, and pathway lights while keeping the exact house unchanged" class="ba-img">
+          <div class="hero-visual-bar" style="padding-bottom: var(--s-100); padding-top: var(--s-50);">
+            <div class="chip-grid" data-hero-showcase>
+              <button type="button" class="chip caption-3 is-active" data-before="/images/front-before.jpg" data-after="/images/front-after.jpg" data-tag="After · Modern native" data-meta="USDA Zone 7b · Native landscaping · Est. DIY $1,360 to $2,400">Front yard landscaping</button>
+              <button type="button" class="chip caption-3" data-before="/images/backyard-before.jpg" data-after="/images/backyard-after.jpg" data-tag="After · Fire pit &amp; pergola" data-meta="Backyard patio · Stone fire pit + cedar pergola · Est. DIY $2,100 to $3,800">Backyard fire pit</button>
+              <button type="button" class="chip caption-3" data-before="/images/front-before.jpg" data-after="/images/exterior-after.jpg" data-tag="After · SW 7008 + SW 7069" data-meta="Sherwin-Williams Alabaster + Iron Ore trim · Est. DIY $850 to $1,600">Exterior paint (SW 7008)</button>
+            </div>
+            <span class="caption-4 text-muted">100% real YardCurb AI outputs</span>
+          </div>
+          <div class="ba-slider" data-ba-slider id="hero-slider">
+            <img id="hero-after-img" src="/images/front-after.jpg" alt="Redesigned suburban front yard with curved stone garden beds, native grasses, lavender, and pathway lights while keeping the exact house unchanged" class="ba-img">
             <div class="ba-before-wrap" data-ba-before>
-              <img src="/images/front-before.jpg" alt="Original suburban front yard with patchy lawn, bare soil, and plain hedges" class="ba-img">
+              <img id="hero-before-img" src="/images/front-before.jpg" alt="Original suburban front yard with patchy lawn, bare soil, and plain hedges" class="ba-img">
             </div>
             <div class="ba-handle" data-ba-handle aria-hidden="true">
               <div class="ba-knob">
@@ -185,12 +193,12 @@
               </div>
             </div>
             <span class="ba-tag ba-tag-before caption-3">Before</span>
-            <span class="ba-tag ba-tag-after caption-3">After · Modern native</span>
-            <input type="range" min="0" max="100" value="50" class="ba-range" data-ba-range aria-label="Drag to compare before and after front yard makeover">
+            <span class="ba-tag ba-tag-after caption-3" id="hero-after-tag">After · Modern native</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" data-ba-range aria-label="Drag to compare before and after makeover">
           </div>
           <div class="hero-visual-bar">
-            <span class="caption-2 text-secondary">Drag the divider to verify how roof lines, windows, garage, and driveway stay locked in place.</span>
-            <span class="caption-3 mono-data text-accent">USDA Zone 7b · Est. DIY $1,360 to $2,400</span>
+            <span class="caption-2 text-secondary">Drag the divider to verify how roof lines, windows, garage, and fence boundaries stay locked in place.</span>
+            <span class="caption-3 mono-data text-accent" id="hero-showcase-meta">USDA Zone 7b · Native landscaping · Est. DIY $1,360 to $2,400</span>
           </div>
         </div>
       </div>
@@ -420,6 +428,7 @@
                     <ul class="plan-list" id="plan-materials"></ul>
                   </div>
                 </div>
+                <p class="caption-5 text-muted">Methodology: Hardiness zones follow the USDA Plant Hardiness Zone Map. DIY ranges reflect average US retail nursery and hardware pricing; pro ranges reflect regional landscape installation estimates for planning purposes.</p>
               </div>
 
               <!-- Multi-Option Compare & Vote Board -->
@@ -624,6 +633,20 @@
           </article>
         </div>
         <div id="pricing-alert" class="inline-alert body-5" style="margin-top: var(--s-300);" hidden></div>
+
+        <!-- Trust, Privacy & Anti-Spam Guarantee Strip -->
+        <div class="grid-2" style="margin-top: var(--s-400);">
+          <div class="card" style="gap: var(--s-100);">
+            <span class="caption-3 mono-data text-accent">ZERO LEAD SELLING PROMISE</span>
+            <h3 class="heading-6">We never sell your address or phone to contractors</h3>
+            <p class="body-6 text-secondary">Unlike home improvement lead directories, YardCurb earns revenue solely from one time credit packs. Your uploaded photos stay private, are never published publicly, and you will never get spam calls from sales reps.</p>
+          </div>
+          <div class="card" style="gap: var(--s-100);">
+            <span class="caption-3 mono-data text-accent">RISK REVERSAL &amp; HUMAN SUPPORT</span>
+            <h3 class="heading-6">14 day refund and direct email support</h3>
+            <p class="body-6 text-secondary">Checkout and global tax compliance are handled securely by Dodo Payments (Merchant of Record). Unused credit packs are refundable within 14 days. Questions or custom requests? Email <a href="mailto:support@yardcurb.app" class="text-accent" style="text-decoration: underline;">support@yardcurb.app</a> for a human reply within 24 hours.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -724,8 +747,8 @@
       </div>
 
       <div class="footer-bottom caption-4">
-        <span>© 2026 YardCurb. All rights reserved.</span>
-        <span>One time packs · Zero recurring billing</span>
+        <span>© 2026 YardCurb · Contact: <a href="mailto:support@yardcurb.app" style="text-decoration: underline;">support@yardcurb.app</a></span>
+        <span>Sherwin-Williams® and Benjamin Moore® are registered trademarks of their respective owners; codes shown for visual planning reference only.</span>
       </div>
     </div>
   </footer>

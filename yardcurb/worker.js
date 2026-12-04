@@ -121,9 +121,9 @@ const LOCAL_SHARE_STORE = new Map();
 
 const DEMO_AFTER_BY_AREA = {
   "front-yard": "/images/front-after.jpg",
-  "backyard": "/images/front-after.jpg",
-  "exterior": "/images/front-after.jpg",
-  "patio": "/images/front-after.jpg",
+  "backyard": "/images/backyard-after.jpg",
+  "exterior": "/images/exterior-after.jpg",
+  "patio": "/images/backyard-after.jpg",
 };
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -493,8 +493,8 @@ export default {
           200,
           { "Set-Cookie": buildSessionCookie(token, request) }
         );
-      } catch {
-        return json({ ok: false, error: "Could not sign in right now. Try again." }, 500);
+      } catch (err) {
+        return json({ ok: false, error: `Could not sign in right now. (${err?.message || "Database error"})` }, 500);
       }
     }
 

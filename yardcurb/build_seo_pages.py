@@ -671,6 +671,15 @@ def render_page(page: dict, related: list[dict]) -> str:
     studio_href = (
         f"/?area={preset['area']}&style={preset['style']}&elements={preset['elements']}#studio"
     )
+    if preset["area"] in ("backyard", "patio"):
+        before_img = "/images/backyard-before.jpg"
+        after_img = "/images/backyard-after.jpg"
+    elif preset["area"] == "exterior":
+        before_img = "/images/front-before.jpg"
+        after_img = "/images/exterior-after.jpg"
+    else:
+        before_img = "/images/front-before.jpg"
+        after_img = "/images/front-after.jpg"
 
     faq_ld = {
         "@context": "https://schema.org",
@@ -776,9 +785,9 @@ def render_page(page: dict, related: list[dict]) -> str:
 
         <div class="hero-visual">
           <div class="ba-slider" data-ba-slider>
-            <img src="/images/front-after.jpg" alt="{html.escape(page['h1'])}" class="ba-img">
+            <img src="{after_img}" alt="{html.escape(page['h1'])}" class="ba-img">
             <div class="ba-before-wrap" data-ba-before>
-              <img src="/images/front-before.jpg" alt="Original property photo before AI redesign" class="ba-img">
+              <img src="{before_img}" alt="Original property photo before AI redesign" class="ba-img">
             </div>
             <div class="ba-handle" data-ba-handle aria-hidden="true">
               <div class="ba-knob">
@@ -848,7 +857,8 @@ def render_page(page: dict, related: list[dict]) -> str:
   <footer class="site-footer">
     <div class="container footer-bottom caption-4">
       <a href="/">{html.escape(ui['back_home'])}</a>
-      <div style="display:flex;gap:var(--s-200);">
+      <div style="display:flex;gap:var(--s-200);flex-wrap:wrap;">
+        <a href="mailto:support@yardcurb.app">support@yardcurb.app</a>
         <a href="/tools/">{html.escape(ui['nav_all'])}</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
@@ -856,7 +866,7 @@ def render_page(page: dict, related: list[dict]) -> str:
     </div>
   </footer>
 
-  <script src="/app.js?v=1"></script>
+  <script src="/app.js?v=2"></script>
 </body>
 </html>
 """

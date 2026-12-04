@@ -96,6 +96,25 @@
       range.addEventListener("input", () => update(range.value));
       update(range.value);
     });
+
+    // Hero 3-case real showcase switcher
+    const heroGroup = document.querySelector("[data-hero-showcase]");
+    if (heroGroup) {
+      const beforeImg = document.getElementById("hero-before-img");
+      const afterImg = document.getElementById("hero-after-img");
+      const afterTag = document.getElementById("hero-after-tag");
+      const metaEl = document.getElementById("hero-showcase-meta");
+      heroGroup.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          heroGroup.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          if (beforeImg && btn.dataset.before) beforeImg.src = btn.dataset.before;
+          if (afterImg && btn.dataset.after) afterImg.src = btn.dataset.after;
+          if (afterTag && btn.dataset.tag) afterTag.textContent = btn.dataset.tag;
+          if (metaEl && btn.dataset.meta) metaEl.textContent = btn.dataset.meta;
+        });
+      });
+    }
   }
 
   // ========================================================================

@@ -21,12 +21,14 @@ from pathlib import Path
 BASE_URL = "https://yardcurb.app"
 WEB_DIR = Path(__file__).parent / "web"
 
-GTM_SNIPPET = """  <!-- Google Tag Manager -->
+GTM_SNIPPET = """  <!-- Google Tag Manager & GA4 -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZ3B79L468"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-BZ3B79L468');
   </script>"""
 
 LOCALE_UI = {

@@ -41,9 +41,13 @@
       sitekey: key,
       action: surface,
       theme: "light",
+      retry: "auto",
       callback: (token) => { slot.token = token; },
       "expired-callback": () => { slot.token = ""; },
-      "error-callback": () => { slot.token = ""; },
+      "error-callback": (code) => {
+        slot.token = "";
+        console.warn(`Turnstile (${surface}) error:`, code);
+      },
     });
   }
 
@@ -61,7 +65,6 @@
     const tryRender = () => {
       if (window.turnstile && typeof window.turnstile.render === "function") {
         renderTurnstileWidget("generate");
-        renderTurnstileWidget("login");
         return true;
       }
       return false;
@@ -433,7 +436,13 @@
     const setModal = (open) => {
       modal.classList.toggle("is-open", open);
       if (open) {
-        renderTurnstileWidget("login");
+        window.requestAnimationFrame(() => {
+          if (state.turnstile.login.widgetId === null) {
+            renderTurnstileWidget("login");
+          } else {
+            resetTurnstileWidget("login");
+          }
+        });
         if (emailInput) emailInput.focus();
       }
     };

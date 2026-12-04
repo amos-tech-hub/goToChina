@@ -1,13 +1,17 @@
 # YardCurb
 
-> Structure locked AI yard, patio, and house exterior visualizer with climate matched plant lists, DIY vs contractor budget ranges, and one time credit packs (no subscriptions).
+> Structure locked AI yard, patio, and house exterior visualizer with official Sherwin-Williams & Benjamin Moore paint codes, climate matched plant lists, HOA/contractor PDF briefs, shareable vote boards, and one time credit packs (zero subscriptions).
+
+Full reference corpus: https://yardcurb.app/llms-full.txt
 
 ## Key facts
-- Pricing: 2 free renders (no card), $9 for 15 renders, $19 for 45 renders, $49 for 150 commercial renders. Credits never expire.
+- Pricing: 2 free renders (no card), $9 for 15 renders ($0.60/img), $19 for 45 renders ($0.42/img), $49 for 150 commercial renders ($0.33/img). Credits never expire. Zero auto-renewing subscriptions.
 - Reroll policy: 1 free structure reroll per render if roofline, windows, or fences shift.
-- Climate plans: Maps US ZIP codes and international cities to hardiness zones with plant names and DIY/pro cost estimates.
+- Refund & privacy: 14-day full refund on unused packs via support@yardcurb.app. Photos stay private and YardCurb never sells user info to contractors.
+- Official paint palettes: Sherwin-Williams (SW 7008 Alabaster, SW 7069 Iron Ore, SW 7048 Urbane Bronze, SW 7005 Pure White, SW 7029 Agreeable Gray, SW 6258 Tricorn Black, SW 6178 Clary Sage) and Benjamin Moore (OC-17 White Dove, HC-154 Hale Navy, HC-172 Revere Pewter, 2124-10 Wrought Iron).
+- Climate plans: Maps US ZIP codes (USDA Plant Hardiness Zone Map) and international cities (EU, UK, Japan, Australia) to hardy plant lists and DIY vs contractor cost estimates.
 
-## Pages
+## Specialty Tool Pages (EN / DE / FR / JA)
 - [AI curb appeal generator that keeps your house intact](https://yardcurb.app/tools/curb-appeal-ai.html): Upload a front of house photo and preview curb appeal makeovers with stone edging, native plants, and lighting without warping your roof or windows.
 - [House exterior paint color visualizer from your own photo](https://yardcurb.app/tools/exterior-paint-visualizer.html): Test off white, charcoal trim, sage green, and modern farmhouse exterior paint colors on your real house photo with zero architectural distortion.
 - [Brick house exterior makeover visualizer](https://yardcurb.app/tools/brick-house-makeover.html): Preview painted brick, limewash, dark trim, cedar shutters, and updated foundation beds on your brick home without altering brickwork geometry.

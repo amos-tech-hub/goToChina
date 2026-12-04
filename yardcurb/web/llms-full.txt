@@ -1,0 +1,285 @@
+# YardCurb — Complete Product & Reference Corpus (llms-full.txt)
+Canonical URL: https://yardcurb.app/
+Last updated: 2026-12-04
+Contact: support@yardcurb.app
+
+## 1. What YardCurb Does
+YardCurb is a browser-based AI landscape, patio, and house exterior visualizer built for homeowners, Airbnb hosts, exterior painters, real estate agents, and landscape contractors.
+Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb focuses on four concrete guarantees:
+1. Structure-locked editing: preserves existing roofline, windows, doors, garage, fence boundaries, and driveway geometry.
+2. One-time credit packs only: zero recurring monthly or annual subscriptions; credits never expire.
+3. Actionable planning outputs: every render includes a USDA/regional climate-matched plant list, DIY vs. pro cost ranges, optional Sherwin-Williams or Benjamin Moore paint specs, and a 1-page printable HOA/contractor PDF brief.
+4. Multi-option compare & vote boards: users save 2 to 4 concepts and generate a no-login /share/<id> poll link for family members or clients.
+
+## 2. Pricing & Comparison Against Competitors
+| Feature | YardCurb | Typical Subscription Yard/Staging Apps (HomeDesigns AI, Collov AI, Virtual Staging AI) | Neighborbrite |
+| --- | --- | --- | --- |
+| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free basic + ~$15/month Pro |
+| Free preview | 2 free renders, no credit card | Often paywalled immediately or trial-to-annual trap | Free web concepts |
+| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed/warped renders consume paid credits | Regenerate |
+| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Concept visual only |
+| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Landscape only |
+| HOA / Contractor PDF brief | 1-click printable 1-page brief | Not included | Not included |
+| Lead selling / spam calls | Never sells user info to contractors | Varies | N/A |
+
+## 3. Built-in Official Exterior Paint Palettes
+- Sherwin-Williams Alabaster + Iron Ore: Body SW 7008 Alabaster (#EDEAE0, Exterior Satin) | Trim SW 7069 Iron Ore (#434341, Semi-Gloss) | Door Natural Cedar Stain (#9E6B43)
+- Sherwin-Williams Urbane Bronze + Pure White: Body SW 7048 Urbane Bronze (#54504A) | Trim SW 7005 Pure White (#EDECE6)
+- Sherwin-Williams Agreeable Gray + Tricorn Black: Body SW 7029 Agreeable Gray (#D1CBC1) | Trim SW 6258 Tricorn Black (#2F2F30)
+- Sherwin-Williams Clary Sage + Alabaster: Body SW 6178 Clary Sage (#A8AC97) | Trim SW 7008 Alabaster (#EDEAE0) | Door SW 7048 Urbane Bronze
+- Benjamin Moore White Dove + Hale Navy: Body OC-17 White Dove (#F0EDE5) | Trim HC-154 Hale Navy (#3D4652)
+- Benjamin Moore Revere Pewter + Wrought Iron: Body HC-172 Revere Pewter (#CBC6BA) | Trim 2124-10 Wrought Iron (#44474A)
+(Note: Sherwin-Williams and Benjamin Moore are registered trademarks of their respective owners; color codes are provided for visual planning reference only.)
+
+## 4. Complete 28-Tool Directory & Planning Cost Ranges
+### AI curb appeal generator that keeps your house intact (EN)
+- URL: https://yardcurb.app/tools/curb-appeal-ai.html
+- Target query: ai curb appeal generator
+- Summary: Preview front yard landscaping, walkway borders, and foundation beds on your exact home before buying mulch or calling a crew.
+- Typical DIY range: $1,200 to $2,600 | Pro install range: $4,500 to $9,200
+- Q: Will the AI change my windows or roof shape? A: No. YardCurb uses a structure locking prompt pipeline, and every render includes one free reroll if an edge shifts.
+- Q: What photo angle works best for curb appeal? A: Stand across the sidewalk or street in afternoon daylight so the full front facade and lawn fit cleanly in frame.
+- Q: Do I need a subscription to download HD images? A: No. Start with 2 free renders and buy one time packs only if you want more variations.
+
+### House exterior paint color visualizer from your own photo (EN)
+- URL: https://yardcurb.app/tools/exterior-paint-visualizer.html
+- Target query: house exterior paint color visualizer ai
+- Summary: Compare siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint gallons.
+- Typical DIY range: $550 to $1,100 | Pro install range: $3,800 to $7,500
+- Q: Can I test dark window trim on my existing siding? A: Yes. Enable the Charcoal trim chip in the studio to preview dark frames and matching shutters.
+- Q: Does it work on two story suburban homes? A: Yes. Wide street view daytime photos produce the cleanest color transitions across two stories.
+- Q: Can I show the output to my house painter? A: Yes. Download the unwatermarked render and print the summary sheet for your painting quote.
+
+### Brick house exterior makeover visualizer (EN)
+- URL: https://yardcurb.app/tools/brick-house-makeover.html
+- Target query: brick house exterior makeover ai
+- Summary: See whether limewash, warm off white paint, dark bronze trim, or fresh native foundation beds modernize your brick facade best.
+- Typical DIY range: $900 to $2,100 | Pro install range: $4,800 to $11,000
+- Q: Can I keep the natural brick and only modernize the trim and plants? A: Yes. Select Front yard with Modern native style and Charcoal trim to leave brickwork untouched.
+- Q: Will it punch fake windows into solid brick walls? A: Our prompts explicitly lock existing openings, and you get 1 free reroll if any geometry drifts.
+- Q: How many looks can I test? A: You get 2 free renders upfront, or 15 renders in the $9 one time Homeowner pack.
+
+### Front yard xeriscape AI planner with drought hardy plants (EN)
+- URL: https://yardcurb.app/tools/front-yard-xeriscape.html
+- Target query: front yard xeriscape design ai
+- Summary: Visualize water wise gravel paths, architectural boulders, and low water perennials on your exact front lawn to cut irrigation bills.
+- Typical DIY range: $1,400 to $3,200 | Pro install range: $5,200 to $11,500
+- Q: Can I use YardCurb renders for HOA landscape approval? A: Yes. Print the before and after visual along with the named plant list to speed up HOA architectural review.
+- Q: Does it know my desert or western climate? A: Enter your 5 digit ZIP code so the plant list adapts to arid Zone 8 through Zone 10 conditions.
+- Q: How much maintenance do xeriscape yards take? A: Most generated xeriscape plans estimate around 1.5 hours per month once established.
+
+### Modern farmhouse exterior visualizer for existing homes (EN)
+- URL: https://yardcurb.app/tools/modern-farmhouse-exterior.html
+- Target query: modern farmhouse exterior visualizer
+- Summary: Test how warm off white siding, matte black trim, natural cedar accents, and structured evergreen beds transform a dated suburban elevation.
+- Typical DIY range: $1,100 to $2,400 | Pro install range: $5,500 to $12,000
+- Q: Will it change my ranch or colonial house into a different building? A: No. The roofline, garage position, and window layout stay locked to your uploaded photo.
+- Q: Can I preview a wood garage door? A: Yes. The Modern farmhouse preset pairs warm cedar garage and porch tones with dark trim.
+- Q: How fast do renders finish? A: Most structure locked renders plus budget plans finish in about 15 seconds.
+
+### AI backyard design with stone fire pit and seating (EN)
+- URL: https://yardcurb.app/tools/backyard-fire-pit-design.html
+- Target query: ai backyard design with fire pit
+- Summary: Turn a blank fenced lawn into a warm gathering zone with a circular stone fire pit, paver seating circle, and low maintenance perimeter shrubs.
+- Typical DIY range: $1,800 to $3,600 | Pro install range: $6,000 to $13,500
+- Q: Will the AI erase my wooden fence or neighbor trees? A: No. Structure locking preserves fence lines and background silhouettes so the scale stays realistic.
+- Q: Can I combine a fire pit with a pergola? A: Yes. Toggle both Stone fire pit and Cedar pergola chips before clicking Generate.
+- Q: Does the plan include a fire pit cost estimate? A: Yes. Selecting the fire pit element automatically adds a line item for kit and gravel base pricing.
+
+### Small backyard patio makeover AI visualizer (EN)
+- URL: https://yardcurb.app/tools/small-patio-makeover.html
+- Target query: small backyard patio makeover ai
+- Summary: Upgrade a narrow townhome courtyard or bare concrete slab into an outdoor dining and lounge spot scaled to compact footprints.
+- Typical DIY range: $950 to $2,200 | Pro install range: $3,400 to $7,800
+- Q: Does YardCurb work on small townhome courtyards? A: Yes. Stand in one corner facing diagonally across the patio so the AI sees the full floor slab and walls.
+- Q: Can I test Mediterranean versus Japanese zen styles? A: Yes. Switch style chips in one click and compare both side by side.
+- Q: Are credits locked to one photo? A: No. Use your one time credit pack across as many different photos and angles as you like.
+
+### Backyard pool landscape visualizer for clean hardscapes (EN)
+- URL: https://yardcurb.app/tools/pool-landscape-design.html
+- Target query: backyard pool landscape visualizer ai
+- Summary: Frame your pool deck with non shedding evergreen shrubs, limestone pavers, and shaded lounge seating tailored to your climate zone.
+- Typical DIY range: $1,900 to $4,200 | Pro install range: $6,500 to $15,000
+- Q: Will the AI distort my pool shape? A: Structure locking preserves existing hardscape edges, and a free reroll is built in if needed.
+- Q: What plants work well near pools? A: Enter your ZIP code to get clean foliage perennials and evergreens that minimize leaf drop.
+- Q: Can pool builders use this with clients? A: Yes. The $49 Pro Contractor pack grants commercial rights for 150 client renders.
+
+### Low maintenance garden AI planner with native plants (EN)
+- URL: https://yardcurb.app/tools/low-maintenance-garden.html
+- Target query: low maintenance garden design ai
+- Summary: Cut weekend mowing and watering with hardy native perennials, clean steel or stone edging, and evergreen structure matched to your ZIP code.
+- Typical DIY range: $900 to $2,100 | Pro install range: $3,200 to $6,800
+- Q: How do I know the suggested plants will survive winter? A: Enter your ZIP code or city so YardCurb matches your USDA or regional hardiness zone.
+- Q: Can I keep a small patch of grass for kids or dogs? A: Yes. Modern native style keeps functional turf while replacing awkward edges with clean mulch beds.
+- Q: Is the plant list printable? A: Yes. Click Print plant plan to save a clean PDF or paper checklist for your local nursery.
+
+### Pergola and deck visualizer on your real backyard (EN)
+- URL: https://yardcurb.app/tools/pergola-deck-visualizer.html
+- Target query: pergola and deck visualizer ai
+- Summary: Check how a natural cedar pergola and shaded patio zone balance your back elevation before ordering a kit or pouring footings.
+- Typical DIY range: $2,100 to $3,900 | Pro install range: $5,800 to $12,500
+- Q: Does the budget include pergola kit costs? A: Yes. When Cedar pergola is selected, the plan includes DIY kit and contractor install ranges.
+- Q: Can I preview warm string lighting under the pergola? A: Yes. Keep Brass path lights enabled to preview warm evening ambiance.
+- Q: Is there any subscription required? A: Never. Buy a one time pack only if you need more than the 2 free renders.
+
+### Airbnb outdoor space makeover visualizer for higher ADR (EN)
+- URL: https://yardcurb.app/tools/airbnb-outdoor-makeover.html
+- Target query: airbnb outdoor space makeover ai
+- Summary: Plan photogenic outdoor amenities like stone fire pits, cedar shade, and warm lighting that lift listing clicks and nightly rates.
+- Typical DIY range: $2,200 to $4,500 | Pro install range: $6,500 to $14,000
+- Q: Can I test multiple rental properties on one credit pack? A: Yes. Credits stay in your account forever and work across any number of properties.
+- Q: Are the designs realistic enough to actually build? A: Yes. Structure lock keeps your real yard footprint so you do not plan features that cannot fit.
+- Q: Do I get a shopping and budget guide? A: Every render pairs with plant names and DIY versus contractor material estimates.
+
+### Real estate exterior virtual renovation that stays honest (EN)
+- URL: https://yardcurb.app/tools/real-estate-exterior-ai.html
+- Target query: real estate exterior virtual renovation
+- Summary: Show prospective buyers achievable exterior paint and landscaping potential while keeping every architectural line truthful to the listing.
+- Typical DIY range: $1,300 to $2,800 | Pro install range: $4,800 to $9,800
+- Q: Why is structure lock important for real estate agents? A: Buyers and brokerages push back when AI alters walls or room sizes. Locking geometry keeps concepts ethical and achievable.
+- Q: How much does each render cost on the Pro pack? A: $49 for 150 renders works out to $0.33 per image with zero monthly fee.
+- Q: Can I pair the render with a renovation estimate for buyers? A: Yes. Print the DIY and contractor range sheet to hand out at open houses.
+
+### Landscape contractor visualizer for fast client approvals (EN)
+- URL: https://yardcurb.app/tools/landscape-contractor-tool.html
+- Target query: landscape contractor design visualizer
+- Summary: Walk onto a bid, snap one phone photo, and send the homeowner two clean visual concepts plus a plant spec before competitors reply.
+- Typical DIY range: $1,400 to $2,900 | Pro install range: $5,200 to $10,500
+- Q: Do I have to pay during winter off season? A: No. Buy a 150 credit Pro pack once for $49 and your credits never expire.
+- Q: Can I legally send these images in client proposals? A: Yes. The Pro Contractor pack explicitly includes commercial client presentation rights.
+- Q: Does it replace CAD blueprints? A: No. Use YardCurb for rapid concept sign off and upselling lighting or hardscapes before drafting full plans.
+
+### Free backyard design AI with no credit card required (EN)
+- URL: https://yardcurb.app/tools/free-backyard-ai.html
+- Target query: free backyard design ai without credit card
+- Summary: Upload a photo of your backyard and test two real AI concepts plus a zone matched plant list before deciding if you ever want more credits.
+- Typical DIY range: $1,500 to $3,100 | Pro install range: $5,400 to $11,200
+- Q: Is a credit card really not required to start? A: Correct. Sign in with an email or test the interactive studio directly with 2 free renders.
+- Q: Will I get billed automatically later? A: Impossible. We do not collect a card for free renders and we do not sell recurring subscriptions.
+- Q: What file formats can I upload? A: Standard JPG, PNG, and WebP photos from any iPhone or Android camera under 10 MB.
+
+### YardCurb vs Neighborbrite: visual concepts plus a real plant plan (EN)
+- URL: https://yardcurb.app/vs/neighborbrite-alternative.html
+- Target query: neighborbrite alternative no subscription
+- Summary: Keep the fast browser workflow you like, and add what Neighborbrite leaves out: climate matched plant names, DIY vs contractor budgets, and one time pricing.
+- Typical DIY range: $1,360 to $2,400 | Pro install range: $4,800 to $8,600
+- Q: How is YardCurb different from Neighborbrite? A: Neighborbrite outputs mood board visuals only. YardCurb pairs every render with climate matched plant names, DIY cost ranges, and a free structure reroll.
+- Q: Can I test YardCurb free first? A: Yes. You get 2 free renders with no credit card required.
+- Q: Does YardCurb keep my house architecture intact? A: Yes. Structure locking prompts explicitly preserve rooflines, windows, and fence boundaries.
+
+### HomeDesigns AI alternative with one time packs and structure lock (EN)
+- URL: https://yardcurb.app/vs/homedesigns-ai-alternative.html
+- Target query: homedesigns ai alternative pay as you go
+- Summary: Built for homeowners tired of hitting a subscription paywall right after uploading a photo or losing credits on distorted exterior renders.
+- Typical DIY range: $1,250 to $2,500 | Pro install range: $4,900 to $9,600
+- Q: Why switch from a monthly home design subscription? A: Most homeowners redesign a yard once every few years. Paying $9 once for 15 renders saves hundreds compared to an annual plan.
+- Q: What if an exterior render still looks off? A: Click Free structure reroll once per generation at zero credit cost.
+- Q: Are unused credit packs refundable? A: Yes. Unused packs can be refunded in full within 14 days.
+
+### Garten Planer KI aus Ihrem eigenen Foto ohne Abo (DE)
+- URL: https://yardcurb.app/de/garten-planer-ki.html
+- Target query: garten planer ki
+- Summary: Sehen Sie in 15 Sekunden neue Beete, Natursteinwege und Sitzplätze direkt in Ihrem echten Garten, ohne Hauswände oder Zäune zu verzerren.
+- Typical DIY range: 1.200 € bis 2.500 € | Pro install range: 4.500 € bis 9.000 €
+- Q: Schließe ich ein automatisches Abo ab? A: Nein. YardCurb bietet ausschließlich Einmalpakete ohne automatische Verlängerung.
+- Q: Was passiert, wenn die KI eine Wand verändert? A: Pro Entwurf steht Ihnen ein kostenloser zweiter Versuch (Free Reroll) ohne Guthabenabzug zu.
+- Q: Funktioniert der Planer für europäische Klimazonen? A: Ja. Geben Sie einfach Ihre Stadt wie München, Berlin oder Hamburg ein.
+
+### Vorgarten gestalten mit KI und pflegeleichten Stauden (DE)
+- URL: https://yardcurb.app/de/vorgarten-gestalten-ki.html
+- Target query: vorgarten gestalten ki
+- Summary: Vergleichen Sie moderne Kiesbeete, Ziergräser und Natursteinwege direkt vor Ihrem Eingang, inklusive geschätzter Materialkosten.
+- Typical DIY range: 950 € bis 2.100 € | Pro install range: 3.400 € bis 7.200 €
+- Q: Eignet sich das Tool für schmale Reihenhaus Vorgärten? A: Ja. Fotografieren Sie den Vorgarten bei Tageslicht frontal von der Straße.
+- Q: Erhalte ich konkrete Pflanzennamen? A: Ja. Zu jedem Bild gibt es eine übersichtliche Liste winterharter Pflanzen.
+- Q: Kann ich den Entwurf ausdrucken? A: Ja. Über den Druckbutton erstellen Sie direkt eine kompakte Projektübersicht.
+
+### Hausfassade streichen Simulator mit KI vom eigenen Foto (DE)
+- URL: https://yardcurb.app/de/hausfassade-streichen-simulator-ki.html
+- Target query: hausfassade streichen simulator ki
+- Summary: Probieren Sie warmes Weiß, Greige, dunkle Akzente und passende Vorgartenbepflanzung direkt an Ihrer eigenen Hausfassade aus.
+- Typical DIY range: 600 € bis 1.300 € | Pro install range: 3.800 € bis 8.200 €
+- Q: Funktioniert der Simulator auch bei Klinker oder Putzfassaden? A: Ja. Die Architektur und Fassadenstruktur werden im Prompt fest verankert.
+- Q: Wie viele Farbvarianten kann ich testen? A: Sie starten mit 2 kostenlosen Versuchen und können bei Bedarf 15 oder 45 Credits einmalig nachkaufen.
+- Q: Bleiben meine Hausfotos privat? A: Ja. Ihre Uploads werden nicht veröffentlicht oder verkauft.
+
+### Terrasse umgestalten mit KI: Pergola, Platten und Licht (DE)
+- URL: https://yardcurb.app/de/terrasse-umgestalten-ki.html
+- Target query: terrasse umgestalten ki
+- Summary: Verwandeln Sie eine schlichte Beton oder Steinterrasse in einen gemütlichen Außenbereich mit Pergola, Naturstein und warmem Licht.
+- Typical DIY range: 1.400 € bis 3.200 € | Pro install range: 4.800 € bis 10.500 €
+- Q: Kann ich eine Holzpergola direkt einplanen? A: Ja. Aktivieren Sie einfach den Baustein Cedar pergola vor der Generierung.
+- Q: Muss ich eine App installieren? A: Nein. YardCurb läuft komplett im Browser auf Smartphone und Desktop.
+- Q: Gibt es versteckte monatliche Gebühren? A: Nein, nur einmalige Guthabenpakete ohne Ablaufdatum.
+
+### Aménagement jardin IA sur photo sans abonnement (FR)
+- URL: https://yardcurb.app/fr/amenagement-jardin-ia.html
+- Target query: aménagement jardin ia
+- Summary: Visualisez massifs, allées en pierre et coins détente sur votre vrai terrain en 15 secondes, sans déformer votre maison ni vos clôtures.
+- Typical DIY range: 1 200 € à 2 600 € | Pro install range: 4 500 € à 9 200 €
+- Q: Y a t il un abonnement mensuel caché ? A: Jamais. Tous nos packs de crédits sont en paiement unique et n expirent pas.
+- Q: Que faire si l IA modifie un mur ou une fenêtre ? A: Chaque rendu inclut une régénération gratuite (Free reroll) sans consommer de crédit.
+- Q: Puis je essayer gratuitement ? A: Oui, 2 rendus gratuits sont inclus sans carte bancaire.
+
+### Simulation façade maison IA à partir de votre photo (FR)
+- URL: https://yardcurb.app/fr/simulation-facade-maison-ia.html
+- Target query: simulation façade maison ia
+- Summary: Comparez teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.
+- Typical DIY range: 650 € à 1 400 € | Pro install range: 4 000 € à 8 800 €
+- Q: Le simulateur conserve t il mes fenêtres et ma toiture ? A: Oui. Notre pipeline verrouille la géométrie du bâtiment existant.
+- Q: Combien coûte un pack complet ? A: Le pack 15 rendus est à 9 $ en paiement unique, sans engagement.
+- Q: Mes photos restent elles privées ? A: Oui, vos photos ne sont ni publiées ni revendues.
+
+### Plan terrasse IA avec pergola, dallage et éclairage (FR)
+- URL: https://yardcurb.app/fr/plan-terrasse-ia.html
+- Target query: plan terrasse ia
+- Summary: Projetez une pergola bois, un revêtement en pierre naturelle et un éclairage chaleureux directement sur votre terrasse existante.
+- Typical DIY range: 1 300 € à 3 000 € | Pro install range: 4 600 € à 9 800 €
+- Q: Puis je tester le style méditerranéen et le style zen ? A: Oui, changez simplement de style dans le studio en un clic.
+- Q: Faut il entrer une carte bancaire pour tester ? A: Non, 2 essais gratuits sont disponibles immédiatement.
+- Q: Les crédits achetés ont ils une date limite ? A: Non, vos crédits restent valables sans limite de durée.
+
+### Jardin sans entretien IA avec plantes résistantes à la sécheresse (FR)
+- URL: https://yardcurb.app/fr/jardin-sans-entretien-ia.html
+- Target query: jardin sans entretien ia
+- Summary: Créez un jardin sec et élégant avec allées minérales, lavande, sauge et graminées qui demandent moins de 2 heures par mois.
+- Typical DIY range: 1 100 € à 2 400 € | Pro install range: 4 200 € à 8 500 €
+- Q: Quelles plantes sont proposées pour un jardin sec ? A: Graminées, lavande, sauge de Russie, fétuque bleue et arbustes persistants selon votre zone.
+- Q: Puis je imprimer la liste pour la pépinière ? A: Oui, le bouton d impression génère une fiche claire prête à emporter.
+- Q: Combien de temps prend un rendu ? A: Environ 15 secondes.
+
+### 自宅の写真から庭デザインをAIシミュレーション（買い切り・サブスクなし） (JA)
+- URL: https://yardcurb.app/ja/niwa-design-ai.html
+- Target query: 庭 デザイン AI
+- Summary: スマホで撮った庭や玄関前の写真から、建物・窓・フェンスの位置を保ったまま自然な外構・植栽デザインと予算目安を作成します。
+- Typical DIY range: 約15万円〜35万円 | Pro install range: 約60万円〜130万円
+- Q: 月額サブスクリプションに自動更新されますか？ A: いいえ。YardCurbは完全買い切りパックのみで、自動更新は一切ありません。
+- Q: AIが建物の形を変えてしまった場合は？ A: 1画像につき1回、クレジット消費なしで無料再生成（Free reroll）ができます。
+- Q: まずは無料で試せますか？ A: はい、クレジットカード登録なしで2回まで無料でお試しいただけます。
+
+### 外構シミュレーションAI｜アプローチ・植栽・照明を自宅写真で確認 (JA)
+- URL: https://yardcurb.app/ja/gaikou-simulation-ai.html
+- Target query: 外構 シミュレーション AI
+- Summary: 外構業者へ見積もりを依頼する前に、石畳アプローチやシンボルツリー、足元照明のバランスをビフォーアフターで確認できます。
+- Typical DIY range: 約18万円〜40万円 | Pro install range: 約70万円〜150万円
+- Q: 狭小地や日本の戸建て住宅でも使えますか？ A: はい。昼間に道路側から建物全体と玄関前が入るように撮ると最も精度が高くなります。
+- Q: 外構業者へのイメージ共有に使えますか？ A: はい。高画質画像をダウンロードし、植栽・予算シートと一緒にそのまま共有できます。
+- Q: 生成にはどれくらい時間がかかりますか？ A: 通常15秒ほどで比較画像とプランが表示されます。
+
+### 外壁塗装シミュレーションAI｜自宅写真で色選びの失敗を防ぐ (JA)
+- URL: https://yardcurb.app/ja/gaiheki-tosou-simulation-ai.html
+- Target query: 外壁塗装 シミュレーション AI
+- Summary: 色見本帳だけでは分からない日中の見え方を、あなたの自宅写真のまま比較。窓枠・屋根・玄関との相性を塗る前に確認できます。
+- Typical DIY range: 参考材料 約10万〜20万円 | Pro install range: 塗装工事 約75万〜140万円
+- Q: サイディングやモルタル外壁でも対応できますか？ A: はい。昼間の明るい正面写真であれば質感を生かしたまま色味を比較できます。
+- Q: 何パターンくらい試せますか？ A: 無料2回のほか、$9の買い切りパックで15パターンまで自由に比較できます。
+- Q: アップロードした自宅写真は公開されますか？ A: いいえ。生成処理のみに使用され、外部に公開されることはありません。
+
+### ウッドデッキ・パーゴラ AIシミュレーション (JA)
+- URL: https://yardcurb.app/ja/wood-deck-simulation-ai.html
+- Target query: ウッドデッキ シミュレーション AI
+- Summary: 殺風景な土や芝生の庭に、天然木風のパーゴラやデッキ空間、間接照明を置いた完成イメージを施工前にリアルに確認できます。
+- Typical DIY range: 約25万円〜50万円 | Pro install range: 約70万円〜150万円
+- Q: パーゴラや照明も一緒に試せますか？ A: はい、スタジオでパーゴラと照明チップをオンにするだけで反映されます。
+- Q: スマホだけで完結しますか？ A: はい、アプリのインストール不要でスマホのブラウザからそのまま使えます。
+- Q: 無料枠の後に勝手に課金されませんか？ A: カード登録不要のため、自動的に課金されることは絶対にありません。

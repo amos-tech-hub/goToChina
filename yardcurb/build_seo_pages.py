@@ -14,12 +14,66 @@ Run: python3 build_seo_pages.py
 After buying your domain, update BASE_URL below and re-run.
 """
 
+from datetime import date
 import html
 import json
 from pathlib import Path
 
 BASE_URL = "https://yardcurb.app"
 WEB_DIR = Path(__file__).parent / "web"
+LASTMOD = date.today().isoformat()
+
+# Multilingual hreflang clusters linking equivalent EN / DE / FR / JA pages
+HREFLANG_CLUSTERS = {
+    "front-yard": {
+        "en": "/tools/curb-appeal-ai.html",
+        "de": "/de/vorgarten-gestalten-ki.html",
+        "fr": "/fr/amenagement-jardin-ia.html",
+        "ja": "/ja/gaikou-simulation-ai.html",
+    },
+    "exterior-paint": {
+        "en": "/tools/exterior-paint-visualizer.html",
+        "de": "/de/hausfassade-streichen-simulator-ki.html",
+        "fr": "/fr/simulation-facade-maison-ia.html",
+        "ja": "/ja/gaiheki-tosou-simulation-ai.html",
+    },
+    "backyard": {
+        "en": "/tools/backyard-fire-pit-design.html",
+        "de": "/de/garten-planer-ki.html",
+        "fr": "/fr/amenagement-jardin-ia.html",
+        "ja": "/ja/niwa-design-ai.html",
+    },
+    "patio": {
+        "en": "/tools/small-patio-makeover.html",
+        "de": "/de/terrasse-umgestalten-ki.html",
+        "fr": "/fr/plan-terrasse-ia.html",
+        "ja": "/ja/wood-deck-simulation-ai.html",
+    },
+    "low-maintenance": {
+        "en": "/tools/low-maintenance-garden.html",
+        "fr": "/fr/jardin-sans-entretien-ia.html",
+    },
+}
+
+SLUG_TO_CLUSTER = {
+    "curb-appeal-ai": "front-yard",
+    "vorgarten-gestalten-ki": "front-yard",
+    "gaikou-simulation-ai": "front-yard",
+    "exterior-paint-visualizer": "exterior-paint",
+    "hausfassade-streichen-simulator-ki": "exterior-paint",
+    "simulation-facade-maison-ia": "exterior-paint",
+    "gaiheki-tosou-simulation-ai": "exterior-paint",
+    "backyard-fire-pit-design": "backyard",
+    "garten-planer-ki": "backyard",
+    "amenagement-jardin-ia": "backyard",
+    "niwa-design-ai": "backyard",
+    "small-patio-makeover": "patio",
+    "terrasse-umgestalten-ki": "patio",
+    "plan-terrasse-ia": "patio",
+    "wood-deck-simulation-ai": "patio",
+    "low-maintenance-garden": "low-maintenance",
+    "jardin-sans-entretien-ia": "low-maintenance",
+}
 
 GTM_SNIPPET = """  <!-- Google Tag Manager & GA4 -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
@@ -702,6 +756,36 @@ def render_page(page: dict, related: list[dict]) -> str:
             {"@type": "ListItem", "position": 3, "name": page["h1"], "item": canonical},
         ],
     }
+    app_ld = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": f"YardCurb — {page['h1']}",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "inLanguage": page["lang"],
+        "url": canonical,
+        "image": f"{BASE_URL}{after_img}",
+        "offers": {
+            "@type": "AggregateOffer",
+            "lowPrice": "0.00",
+            "highPrice": "49.00",
+            "priceCurrency": "USD",
+            "offerCount": "4",
+        },
+    }
+
+    cluster_key = SLUG_TO_CLUSTER.get(page["slug"])
+    hreflang_lines = []
+    if cluster_key:
+        cluster = HREFLANG_CLUSTERS[cluster_key]
+        for lang_code, rel_path in cluster.items():
+            hreflang_lines.append(
+                f'  <link rel="alternate" hreflang="{lang_code}" href="{BASE_URL}{rel_path}">'
+            )
+        hreflang_lines.append(
+            f'  <link rel="alternate" hreflang="x-default" href="{BASE_URL}{cluster.get("en", url_path)}">'
+        )
+    hreflang_html = "\n".join(hreflang_lines)
 
     highlights_html = "\n".join(
         f'          <li class="body-5" style="display:flex;gap:var(--s-75);"><span class="text-accent">✓</span><span>{html.escape(h)}</span></li>'
@@ -729,20 +813,28 @@ def render_page(page: dict, related: list[dict]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(page['meta_title'])}</title>
   <meta name="description" content="{html.escape(page['meta_desc'])}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{canonical}">
+{hreflang_html}
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YardCurb">
   <meta property="og:title" content="{html.escape(page['meta_title'])}">
   <meta property="og:description" content="{html.escape(page['meta_desc'])}">
-  <meta property="og:image" content="{BASE_URL}/og-cover.svg">
+  <meta property="og:image" content="{BASE_URL}{after_img}">
   <meta property="og:url" content="{canonical}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(page['meta_title'])}">
+  <meta name="twitter:description" content="{html.escape(page['meta_desc'])}">
+  <meta name="twitter:image" content="{BASE_URL}{after_img}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=1">
+  <link rel="stylesheet" href="/styles.css?v=2">
 {GTM_SNIPPET}
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>
 </head>
 <body>
   <a class="skip-link button-sm" href="#main-content">Skip to content</a>
@@ -943,9 +1035,19 @@ def build():
     (WEB_DIR / "tools").mkdir(parents=True, exist_ok=True)
     (WEB_DIR / "tools" / "index.html").write_text(render_hub(), encoding="utf-8")
 
-    # Sitemap
+    # Sitemap with lastmod & priority
+    sitemap_rows = [
+        (f"{BASE_URL}/", "1.0", "daily"),
+        (f"{BASE_URL}/tools/", "0.9", "weekly"),
+    ]
+    for p in PAGES:
+        sitemap_rows.append((f"{BASE_URL}/{p['dir']}/{p['slug']}.html", "0.85", "weekly"))
+    sitemap_rows.append((f"{BASE_URL}/privacy.html", "0.3", "monthly"))
+    sitemap_rows.append((f"{BASE_URL}/terms.html", "0.3", "monthly"))
+
     sitemap_entries = "\n".join(
-        f"  <url><loc>{u}</loc><changefreq>weekly</changefreq></url>" for u in urls
+        f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        for u, prio, freq in sitemap_rows
     )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -955,28 +1057,104 @@ def build():
     )
     (WEB_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
-    # robots.txt
-    robots = f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n"
+    # robots.txt explicitly welcoming Search + AI / GEO crawlers
+    robots = "\n".join([
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /api/",
+        "Disallow: /share/",
+        "",
+        "# Explicitly allow AI search & answer engine crawlers (GEO)",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        f"Sitemap: {BASE_URL}/sitemap.xml",
+        f"# AI knowledge index: {BASE_URL}/llms.txt",
+        f"# Full AI knowledge corpus: {BASE_URL}/llms-full.txt",
+        "",
+    ])
     (WEB_DIR / "robots.txt").write_text(robots, encoding="utf-8")
 
-    # llms.txt (GEO / AI search summary)
+    # llms.txt (compact GEO index)
     llms_lines = [
         "# YardCurb",
         "",
-        "> Structure locked AI yard, patio, and house exterior visualizer with climate matched plant lists, DIY vs contractor budget ranges, and one time credit packs (no subscriptions).",
+        "> Structure locked AI yard, patio, and house exterior visualizer with official Sherwin-Williams & Benjamin Moore paint codes, climate matched plant lists, HOA/contractor PDF briefs, shareable vote boards, and one time credit packs (zero subscriptions).",
+        "",
+        f"Full reference corpus: {BASE_URL}/llms-full.txt",
         "",
         "## Key facts",
-        "- Pricing: 2 free renders (no card), $9 for 15 renders, $19 for 45 renders, $49 for 150 commercial renders. Credits never expire.",
+        "- Pricing: 2 free renders (no card), $9 for 15 renders ($0.60/img), $19 for 45 renders ($0.42/img), $49 for 150 commercial renders ($0.33/img). Credits never expire. Zero auto-renewing subscriptions.",
         "- Reroll policy: 1 free structure reroll per render if roofline, windows, or fences shift.",
-        "- Climate plans: Maps US ZIP codes and international cities to hardiness zones with plant names and DIY/pro cost estimates.",
+        "- Refund & privacy: 14-day full refund on unused packs via support@yardcurb.app. Photos stay private and YardCurb never sells user info to contractors.",
+        "- Official paint palettes: Sherwin-Williams (SW 7008 Alabaster, SW 7069 Iron Ore, SW 7048 Urbane Bronze, SW 7005 Pure White, SW 7029 Agreeable Gray, SW 6258 Tricorn Black, SW 6178 Clary Sage) and Benjamin Moore (OC-17 White Dove, HC-154 Hale Navy, HC-172 Revere Pewter, 2124-10 Wrought Iron).",
+        "- Climate plans: Maps US ZIP codes (USDA Plant Hardiness Zone Map) and international cities (EU, UK, Japan, Australia) to hardy plant lists and DIY vs contractor cost estimates.",
         "",
-        "## Pages",
+        "## Specialty Tool Pages (EN / DE / FR / JA)",
     ]
     for p in PAGES:
         llms_lines.append(f"- [{p['h1']}]({BASE_URL}/{p['dir']}/{p['slug']}.html): {p['meta_desc']}")
     (WEB_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
-    print(f"Generated {len(PAGES)} pSEO pages, tools hub, sitemap.xml ({len(urls)} URLs), robots.txt, and llms.txt.")
+    # llms-full.txt (comprehensive GEO citation corpus for ChatGPT Search, Perplexity, Claude, AI Overviews)
+    full_lines = [
+        "# YardCurb — Complete Product & Reference Corpus (llms-full.txt)",
+        f"Canonical URL: {BASE_URL}/",
+        f"Last updated: {LASTMOD}",
+        "Contact: support@yardcurb.app",
+        "",
+        "## 1. What YardCurb Does",
+        "YardCurb is a browser-based AI landscape, patio, and house exterior visualizer built for homeowners, Airbnb hosts, exterior painters, real estate agents, and landscape contractors.",
+        "Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb focuses on four concrete guarantees:",
+        "1. Structure-locked editing: preserves existing roofline, windows, doors, garage, fence boundaries, and driveway geometry.",
+        "2. One-time credit packs only: zero recurring monthly or annual subscriptions; credits never expire.",
+        "3. Actionable planning outputs: every render includes a USDA/regional climate-matched plant list, DIY vs. pro cost ranges, optional Sherwin-Williams or Benjamin Moore paint specs, and a 1-page printable HOA/contractor PDF brief.",
+        "4. Multi-option compare & vote boards: users save 2 to 4 concepts and generate a no-login /share/<id> poll link for family members or clients.",
+        "",
+        "## 2. Pricing & Comparison Against Competitors",
+        "| Feature | YardCurb | Typical Subscription Yard/Staging Apps (HomeDesigns AI, Collov AI, Virtual Staging AI) | Neighborbrite |",
+        "| --- | --- | --- | --- |",
+        "| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free basic + ~$15/month Pro |",
+        "| Free preview | 2 free renders, no credit card | Often paywalled immediately or trial-to-annual trap | Free web concepts |",
+        "| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed/warped renders consume paid credits | Regenerate |",
+        "| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Concept visual only |",
+        "| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Landscape only |",
+        "| HOA / Contractor PDF brief | 1-click printable 1-page brief | Not included | Not included |",
+        "| Lead selling / spam calls | Never sells user info to contractors | Varies | N/A |",
+        "",
+        "## 3. Built-in Official Exterior Paint Palettes",
+        "- Sherwin-Williams Alabaster + Iron Ore: Body SW 7008 Alabaster (#EDEAE0, Exterior Satin) | Trim SW 7069 Iron Ore (#434341, Semi-Gloss) | Door Natural Cedar Stain (#9E6B43)",
+        "- Sherwin-Williams Urbane Bronze + Pure White: Body SW 7048 Urbane Bronze (#54504A) | Trim SW 7005 Pure White (#EDECE6)",
+        "- Sherwin-Williams Agreeable Gray + Tricorn Black: Body SW 7029 Agreeable Gray (#D1CBC1) | Trim SW 6258 Tricorn Black (#2F2F30)",
+        "- Sherwin-Williams Clary Sage + Alabaster: Body SW 6178 Clary Sage (#A8AC97) | Trim SW 7008 Alabaster (#EDEAE0) | Door SW 7048 Urbane Bronze",
+        "- Benjamin Moore White Dove + Hale Navy: Body OC-17 White Dove (#F0EDE5) | Trim HC-154 Hale Navy (#3D4652)",
+        "- Benjamin Moore Revere Pewter + Wrought Iron: Body HC-172 Revere Pewter (#CBC6BA) | Trim 2124-10 Wrought Iron (#44474A)",
+        "(Note: Sherwin-Williams and Benjamin Moore are registered trademarks of their respective owners; color codes are provided for visual planning reference only.)",
+        "",
+        "## 4. Complete 28-Tool Directory & Planning Cost Ranges",
+    ]
+    for p in PAGES:
+        full_lines.append(f"### {p['h1']} ({p['lang'].upper()})")
+        full_lines.append(f"- URL: {BASE_URL}/{p['dir']}/{p['slug']}.html")
+        full_lines.append(f"- Target query: {p['keyword']}")
+        full_lines.append(f"- Summary: {p['lead']}")
+        full_lines.append(f"- Typical DIY range: {p['diy_range']} | Pro install range: {p['pro_range']}")
+        for q, a in p["faqs"]:
+            full_lines.append(f"- Q: {q} A: {a}")
+        full_lines.append("")
+    (WEB_DIR / "llms-full.txt").write_text("\n".join(full_lines), encoding="utf-8")
+
+    print(f"Generated {len(PAGES)} pSEO pages, tools hub, sitemap.xml ({len(sitemap_rows)} URLs), robots.txt, llms.txt, and llms-full.txt.")
 
 
 if __name__ == "__main__":

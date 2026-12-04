@@ -1,3 +1,22 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /share/
+
+# Explicitly allow AI search & answer engine crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://yardcurb.app/sitemap.xml
+# AI knowledge index: https://yardcurb.app/llms.txt
+# Full AI knowledge corpus: https://yardcurb.app/llms-full.txt

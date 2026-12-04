@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YardCurb | Structure Locked AI Yard and Exterior Visualizer</title>
+  <meta name="description" content="Upload one photo of your front yard, backyard, or house exterior. Get structure locked AI redesigns plus climate zone plant lists and DIY budget estimates. Pay once, no subscription.">
+  <link rel="canonical" href="https://yardcurb.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YardCurb | Redesign your yard and exterior without breaking the house">
+  <meta property="og:description" content="Structure locked AI yard and exterior makeovers with climate matched plant and budget lists. One time packs from $9, zero subscriptions.">
+  <meta property="og:image" content="https://yardcurb.app/og-cover.svg">
+  <meta property="og:url" content="https://yardcurb.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "YardCurb",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "url": "https://yardcurb.app/",
+    "description": "Structure locked AI yard, patio, and house exterior visualizer with climate zone plant and budget lists and one time credit packs.",
+    "offers": [
+      { "@type": "Offer", "name": "Homeowner pack (15 renders)", "price": "9.00", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Full outdoor pack (45 renders)", "price": "19.00", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro contractor pack (150 renders)", "price": "49.00", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will YardCurb charge a recurring monthly or annual subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every YardCurb pack is a single one time payment. Credits never expire and there are no automatic renewals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if the AI alters my roofline, windows, or fence?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YardCurb uses structure locked image editing prompts to preserve existing architecture. If a render still shifts a wall or window, click Free reroll to regenerate once at zero credit cost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the climate zone plant and budget list work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter a US ZIP code or city name alongside your photo. YardCurb maps your local hardiness zone and pairs every render with hardy plant species, water needs, and DIY versus contractor budget ranges."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use YardCurb for both landscaping and house exterior paint?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose Front yard, Backyard, House exterior, or Patio and deck in the studio to preview siding colors, trim finishes, cedar accents, pathways, fire pits, and native planting beds."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main-content">Skip to content</a>
+
+  <!-- Floating Translucent Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="/" class="brand-link" aria-current="page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5L12 4l9 7.5"/>
+            <path d="M6 10v9h12v-9"/>
+          </svg>
+        </span>
+        <span class="title-3">YardCurb</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#studio" class="nav-link title-4">Studio</a>
+        <a href="#compare" class="nav-link title-4">Why YardCurb</a>
+        <a href="#pricing" class="nav-link title-4">Pricing</a>
+        <a href="#faq" class="nav-link title-4">FAQ</a>
+        <a href="/tools/" class="nav-link title-4">All 28 tools</a>
+      </div>
+
+      <div class="nav-actions">
+        <span id="nav-credit-pill" class="credit-pill caption-3 mono-data" title="Available render credits">2 free credits</span>
+        <button id="nav-auth-btn" type="button" class="btn btn-secondary button-sm btn-pill">Sign in</button>
+        <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-height Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#studio" class="heading-4 mobile-nav-item">Studio</a>
+    <a href="#compare" class="heading-4 mobile-nav-item">Why YardCurb</a>
+    <a href="#pricing" class="heading-4 mobile-nav-item">Pricing</a>
+    <a href="#faq" class="heading-4 mobile-nav-item">FAQ</a>
+    <a href="/tools/" class="heading-4 mobile-nav-item">All 28 tools</a>
+    <a href="#studio" class="btn btn-primary button-md mobile-nav-item" style="align-self: flex-start;">Redesign your yard free</a>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge caption-4">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Structure locked outdoor AI · Zero recurring subscriptions</span>
+        </div>
+
+        <h1 class="heading-1 hero-heading">
+          Redesign your yard and exterior<br>without breaking the house
+        </h1>
+
+        <p class="body-3 hero-sub">
+          Upload one daylight photo of your front yard, backyard, or exterior siding. Preview realistic landscaping and paint makeovers in 15 seconds, paired with a climate matched plant and budget list.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#studio" class="btn btn-primary button-md">
+            <span>Try 2 free renders</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="hero-proof caption-2">
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F5E3B" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              No credit card required
+            </span>
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F5E3B" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              One time packs from $9
+            </span>
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F5E3B" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Free reroll if structure shifts
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Before/After Showcase -->
+        <div class="hero-visual">
+          <div class="ba-slider" data-ba-slider>
+            <img src="/images/front-after.jpg" alt="Redesigned suburban front yard with curved stone garden beds, native grasses, lavender, and pathway lights while keeping the exact house unchanged" class="ba-img">
+            <div class="ba-before-wrap" data-ba-before>
+              <img src="/images/front-before.jpg" alt="Original suburban front yard with patchy lawn, bare soil, and plain hedges" class="ba-img">
+            </div>
+            <div class="ba-handle" data-ba-handle aria-hidden="true">
+              <div class="ba-knob">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-tag ba-tag-before caption-3">Before</span>
+            <span class="ba-tag ba-tag-after caption-3">After · Modern native</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" data-ba-range aria-label="Drag to compare before and after front yard makeover">
+          </div>
+          <div class="hero-visual-bar">
+            <span class="caption-2 text-secondary">Drag the divider to verify how roof lines, windows, garage, and driveway stay locked in place.</span>
+            <span class="caption-3 mono-data text-accent">USDA Zone 7b · Est. DIY $1,360 to $2,400</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Studio -->
+    <section id="studio" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="caption-3 mono-data text-accent">INTERACTIVE STUDIO</span>
+          <h2 class="heading-3">Test your own photo right now</h2>
+          <p class="body-3 text-secondary">Upload a straight on daylight photo or load our sample house. Choose your zone, style, and hardscape elements to generate both the visual and your planting spec.</p>
+        </div>
+
+        <div class="studio-card">
+          <!-- Controls -->
+          <div class="studio-controls">
+            <div class="control-group">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label class="title-4" for="photo-input">1. Property photo</label>
+                <button id="load-sample-btn" type="button" class="btn btn-secondary button-xsm">Load sample yard</button>
+              </div>
+              <div id="upload-zone" class="upload-zone" tabindex="0" role="button" aria-label="Upload property photo">
+                <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <img id="upload-preview" class="upload-thumb" src="/images/front-before.jpg" alt="Selected property photo preview">
+                <span id="upload-label" class="body-5">Sample front yard loaded · Click or drop your own JPG/PNG</span>
+                <span class="caption-5 text-muted">Best results: wide daytime shot, under 10 MB</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="title-4">2. Area to redesign</span>
+              <div class="chip-grid" data-chip-group="area">
+                <button type="button" class="chip body-5 is-active" data-value="front-yard">Front yard</button>
+                <button type="button" class="chip body-5" data-value="backyard">Backyard</button>
+                <button type="button" class="chip body-5" data-value="exterior">House exterior</button>
+                <button type="button" class="chip body-5" data-value="patio">Patio and deck</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="title-4">3. Design style</span>
+              <div class="chip-grid" data-chip-group="style">
+                <button type="button" class="chip body-5 is-active" data-value="modern-native">Modern native</button>
+                <button type="button" class="chip body-5" data-value="xeriscape">Water wise xeriscape</button>
+                <button type="button" class="chip body-5" data-value="modern-farmhouse">Modern farmhouse</button>
+                <button type="button" class="chip body-5" data-value="cottage-garden">Cottage garden</button>
+                <button type="button" class="chip body-5" data-value="japanese-zen">Japanese zen</button>
+                <button type="button" class="chip body-5" data-value="mediterranean">Mediterranean</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="title-4">4. Elements to include (optional)</span>
+              <div class="chip-grid" data-chip-multi="elements">
+                <button type="button" class="chip body-5 is-active" data-value="pathway">Flagstone pathway</button>
+                <button type="button" class="chip body-5 is-active" data-value="lighting">Brass path lights</button>
+                <button type="button" class="chip body-5" data-value="fire-pit">Stone fire pit</button>
+                <button type="button" class="chip body-5" data-value="pergola">Cedar pergola</button>
+                <button type="button" class="chip body-5" data-value="native-plants">Native perennials</button>
+                <button type="button" class="chip body-5" data-value="dark-trim">Charcoal trim</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="title-4" for="location-input">5. ZIP code or city (for plant hardiness)</label>
+              <input id="location-input" type="text" class="text-input body-5" placeholder="e.g. 78704, Austin TX, Munich, or Tokyo" value="78704">
+            </div>
+
+            <div id="studio-alert" class="inline-alert body-5" hidden></div>
+
+            <button id="generate-btn" type="button" class="btn btn-primary button-md" style="width: 100%;">
+              <span>Generate redesign and plant list</span>
+            </button>
+            <p class="caption-5 text-muted" id="studio-mode-note">Uses 1 credit. Failed upstream renders are never charged.</p>
+          </div>
+
+          <!-- Output Canvas + Climate Plan -->
+          <div class="studio-output">
+            <div class="output-toolbar">
+              <div>
+                <h3 class="heading-6" id="result-title">Preview comparison</h3>
+                <p class="caption-2 text-muted" id="result-subtitle">Drag the handle to inspect before and after details.</p>
+              </div>
+              <div style="display: flex; gap: var(--s-75); flex-wrap: wrap;">
+                <button id="reroll-btn" type="button" class="btn btn-secondary button-sm" hidden>Free structure reroll</button>
+                <a id="download-btn" href="/images/front-after.jpg" download="yardcurb-redesign.jpg" class="btn btn-secondary button-sm">Download image</a>
+                <button id="print-plan-btn" type="button" class="btn btn-secondary button-sm">Print plant plan</button>
+              </div>
+            </div>
+
+            <!-- Skeleton Loader (shown while generating) -->
+            <div id="studio-skeleton" hidden style="display: none; flex-direction: column; gap: var(--s-200);">
+              <div class="skeleton" style="width: 100%; aspect-ratio: 4 / 3;"></div>
+              <div class="plan-grid">
+                <div class="skeleton" style="height: 180px;"></div>
+                <div class="skeleton" style="height: 180px;"></div>
+              </div>
+            </div>
+
+            <!-- Live Result View -->
+            <div id="studio-result-wrap" style="display: flex; flex-direction: column; gap: var(--s-300);">
+              <div class="ba-slider" data-ba-slider id="studio-slider">
+                <img id="studio-after-img" src="/images/front-after.jpg" alt="Generated outdoor redesign preview" class="ba-img">
+                <div class="ba-before-wrap" data-ba-before>
+                  <img id="studio-before-img" src="/images/front-before.jpg" alt="Original uploaded property photo" class="ba-img">
+                </div>
+                <div class="ba-handle" data-ba-handle aria-hidden="true">
+                  <div class="ba-knob">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </div>
+                <span class="ba-tag ba-tag-before caption-3">Original</span>
+                <span class="ba-tag ba-tag-after caption-3" id="studio-after-tag">YardCurb render</span>
+                <input type="range" min="0" max="100" value="48" class="ba-range" data-ba-range aria-label="Compare original photo with generated redesign">
+              </div>
+
+              <!-- Actionable Climate Plant & Budget Plan -->
+              <div class="plan-panel" id="plan-panel">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-100);">
+                  <div>
+                    <span class="caption-3 mono-data text-accent" id="plan-zone">USDA ZONE 8A · SOUTH CENTRAL</span>
+                    <h4 class="heading-6">Actionable planting and budget guide</h4>
+                  </div>
+                  <div style="display: flex; gap: var(--s-200); flex-wrap: wrap;">
+                    <div>
+                      <span class="caption-5 text-muted">Est. DIY materials</span>
+                      <div class="body-4 mono-data" id="plan-diy-total">$1,360 to $2,400</div>
+                    </div>
+                    <div>
+                      <span class="caption-5 text-muted">Est. Pro install</span>
+                      <div class="body-4 mono-data" id="plan-pro-total">$4,800 to $8,600</div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="body-6 text-secondary" id="plan-summary">Tailored for your local hardiness zone. Focuses on hardy perennial structure and clean stone border lines while keeping the existing home architecture intact.</p>
+
+                <div class="plan-grid">
+                  <div class="plan-box">
+                    <h5 class="title-4">Recommended climate plants</h5>
+                    <ul class="plan-list" id="plan-plants"></ul>
+                  </div>
+                  <div class="plan-box">
+                    <h5 class="title-4">Materials and cost breakdown</h5>
+                    <ul class="plan-list" id="plan-materials"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Mandatory Tagline Reveal Section (B11) -->
+    <section class="tagline-section">
+      <div class="container">
+        <p id="tagline-reveal" class="heading-2 tagline-text" data-tagline-reveal>
+          Most outdoor AI apps warp your roof, lock you into an annual renewal, and leave you guessing what to buy. YardCurb preserves your home, charges once, and names every plant.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Benefits & Direct Comparison -->
+    <section id="compare" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="caption-3 mono-data text-accent">BUILT FOR REAL PROJECTS</span>
+          <h2 class="heading-3">Three problems we fixed from existing AI yard tools</h2>
+          <p class="body-3 text-secondary">Every feature in YardCurb addresses the top complaints homeowners and agents report on review sites.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: var(--s-500);">
+          <article class="card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </span>
+            <h3 class="heading-6">Architecture stays locked</h3>
+            <p class="body-6 text-secondary">Standard image generators punch fake windows into brick walls or bend fence lines. Our prompt pipeline locks your roofline, openings, and driveway geometry first.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+              </svg>
+            </span>
+            <h3 class="heading-6">Pay once, never auto renewed</h3>
+            <p class="body-6 text-secondary">Remodeling a yard is a project, not a lifetime membership. Buy 15, 45, or 150 credits once. Your balance stays in your account until you use it.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <h3 class="heading-6">Zone matched plant and cost spec</h3>
+            <p class="body-6 text-secondary">Pretty renders fail when tropical palms are drawn in a cold winter climate. Every render ships with species suited to your ZIP code plus DIY and contractor cost ranges.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table body-5">
+            <thead>
+              <tr>
+                <th class="caption-3">Feature</th>
+                <th class="caption-3 text-accent">YardCurb</th>
+                <th class="caption-3">Typical subscription yard apps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="body-4">Billing structure</td>
+                <td class="text-accent body-4">One time credit packs ($9 to $49), never expire</td>
+                <td class="text-secondary">$15 to $37 per month or surprise annual auto renewals</td>
+              </tr>
+              <tr>
+                <td class="body-4">Failed or warped render</td>
+                <td class="text-accent body-4">1 free reroll included on every generation</td>
+                <td class="text-secondary">Glitched renders still burn paid credits</td>
+              </tr>
+              <tr>
+                <td class="body-4">Actionable shopping spec</td>
+                <td class="text-accent body-4">Climate zone plant names plus DIY and pro budgets</td>
+                <td class="text-secondary">Concept image only, no materials or species list</td>
+              </tr>
+              <tr>
+                <td class="body-4">Free preview friction</td>
+                <td class="text-accent body-4">2 free renders without entering a credit card</td>
+                <td class="text-secondary">Paywall immediately after uploading your photo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works -->
+    <section id="how-it-works" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="caption-3 mono-data text-accent">THREE CLEAR STEPS</span>
+          <h2 class="heading-3">From phone photo to contractor ready brief</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="caption-3 mono-data text-accent">01</span>
+            <h3 class="heading-6">Snap a daytime photo</h3>
+            <p class="body-6 text-secondary">Stand back far enough to capture your roofline, walkway, or fence perimeter. Straight on afternoon daylight gives the sharpest architectural lock.</p>
+          </article>
+          <article class="card">
+            <span class="caption-3 mono-data text-accent">02</span>
+            <h3 class="heading-6">Choose style and ZIP code</h3>
+            <p class="body-6 text-secondary">Toggle your target area, visual style, and elements like fire pits, pergolas, or dark exterior trim. Add your ZIP code or city for climate plant matching.</p>
+          </article>
+          <article class="card">
+            <span class="caption-3 mono-data text-accent">03</span>
+            <h3 class="heading-6">Download and price your job</h3>
+            <p class="body-6 text-secondary">Compare before and after side by side, download the clean render, and print the plant and budget sheet to bring to your nursery or landscaper.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. One Time Pricing Packs -->
+    <section id="pricing" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="caption-3 mono-data text-accent">HONEST ONE TIME PRICING</span>
+          <h2 class="heading-3">Pay once for the project you have today</h2>
+          <p class="body-3 text-secondary">No subscriptions. No auto renewals. Unused packs are refundable within 14 days.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="caption-3 text-muted">HOMEOWNER PACK</span>
+              <div style="display: flex; align-items: baseline; gap: var(--s-75); margin-top: var(--s-75);">
+                <span class="heading-2 mono-data">$9</span>
+                <span class="caption-2 text-muted">one time · $0.60 per render</span>
+              </div>
+            </div>
+            <p class="body-6 text-secondary">Ideal for testing front yard or backyard ideas for a single home.</p>
+            <ul class="price-list body-5">
+              <li><span class="text-accent">✓</span> 15 structure locked HD renders</li>
+              <li><span class="text-accent">✓</span> 1 free reroll per render</li>
+              <li><span class="text-accent">✓</span> Climate plant and DIY budget sheet</li>
+              <li><span class="text-accent">✓</span> Credits never expire</li>
+            </ul>
+            <button type="button" class="btn btn-secondary button-md checkout-btn" data-pack="homeowner" style="margin-top: auto;">Buy 15 credits for $9</button>
+          </article>
+
+          <article class="card card-featured">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="caption-3 text-accent">FULL OUTDOOR PACK</span>
+              <span class="credit-pill caption-4">Most popular</span>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: var(--s-75);">
+              <span class="heading-2 mono-data">$19</span>
+              <span class="caption-2 text-muted">one time · $0.42 per render</span>
+            </div>
+            <p class="body-6 text-secondary">Compare multiple angles, paint colors, and backyard layouts before hiring a crew.</p>
+            <ul class="price-list body-5">
+              <li><span class="text-accent">✓</span> 45 structure locked HD renders</li>
+              <li><span class="text-accent">✓</span> 1 free reroll per render</li>
+              <li><span class="text-accent">✓</span> Full plant, lighting, and material budgets</li>
+              <li><span class="text-accent">✓</span> Printable PDF project brief</li>
+            </ul>
+            <button type="button" class="btn btn-primary button-md checkout-btn" data-pack="makeover" style="margin-top: auto;">Buy 45 credits for $19</button>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="caption-3 text-muted">PRO CONTRACTOR PACK</span>
+              <div style="display: flex; align-items: baseline; gap: var(--s-75); margin-top: var(--s-75);">
+                <span class="heading-2 mono-data">$49</span>
+                <span class="caption-2 text-muted">one time · $0.33 per render</span>
+              </div>
+            </div>
+            <p class="body-6 text-secondary">Built for landscape contractors, Airbnb hosts, and listing agents pitching clients.</p>
+            <ul class="price-list body-5">
+              <li><span class="text-accent">✓</span> 150 structure locked HD renders</li>
+              <li><span class="text-accent">✓</span> Commercial client presentation rights</li>
+              <li><span class="text-accent">✓</span> Clean unwatermarked downloads</li>
+              <li><span class="text-accent">✓</span> Credits never expire</li>
+            </ul>
+            <button type="button" class="btn btn-secondary button-md checkout-btn" data-pack="pro" style="margin-top: auto;">Buy 150 credits for $49</button>
+          </article>
+        </div>
+        <div id="pricing-alert" class="inline-alert body-5" style="margin-top: var(--s-300);" hidden></div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Section -->
+    <section id="faq" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="caption-3 mono-data text-accent">QUESTIONS AND ANSWERS</span>
+          <h2 class="heading-3">Clear answers before you upload</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="title-3">Will I be signed up for an automatic monthly or annual renewal?</summary>
+            <div class="faq-answer body-5">Never. YardCurb only sells one time credit packs. Your card is charged once at checkout and your remaining credits never expire.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">What if the AI accidentally changes my windows, roof, or fence?</summary>
+            <div class="faq-answer body-5">Our editing pipeline is built around structure preservation so architecture stays intact. If an awkward photo angle still causes a glitch, click Free structure reroll once per image at zero credit cost.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">Does YardCurb work for both yard landscaping and exterior house paint?</summary>
+            <div class="faq-answer body-5">Yes. Select Front yard, Backyard, House exterior, or Patio and deck in the studio. You can visualize siding paint, dark trim, cedar garage doors, stone walkways, fire pits, pergolas, and xeriscape gardens.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">How accurate are the climate plant lists and DIY budgets?</summary>
+            <div class="faq-answer body-5">Plant recommendations are matched to your USDA hardiness zone or international city climate so you avoid non hardy species. Budget figures reflect typical US retail material and contractor install ranges for planning purposes.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">Are my uploaded house photos private?</summary>
+            <div class="faq-answer body-5">Yes. Your photos are processed only to generate your requested renders and are never published to a public gallery or sold to third parties.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">Can landscape contractors or real estate agents use renders with clients?</summary>
+            <div class="faq-answer body-5">Yes. The Pro Contractor pack ($49 for 150 renders) includes full commercial rights for client proposals, mood boards, and marketing presentations.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final CTA -->
+    <section class="section reveal-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="heading-2">See what your yard can look like before you spend a dollar on materials</h2>
+          <p class="body-3">Start with 2 free structure locked renders right now. No card required, no subscription waiting at the end.</p>
+          <a href="#studio" class="btn btn-primary button-md">Try 2 free renders</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand-link" style="margin-bottom: var(--s-100);">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11.5L12 4l9 7.5"/><path d="M6 10v9h12v-9"/>
+              </svg>
+            </span>
+            <span class="title-3">YardCurb</span>
+          </a>
+          <p class="body-6 text-secondary" style="max-width: 300px;">Structure locked AI yard, patio, and exterior visualizer with climate matched plant and budget sheets.</p>
+        </div>
+
+        <div>
+          <h3 class="caption-3 text-muted">POPULAR TOOLS</h3>
+          <ul class="footer-links body-6">
+            <li><a href="/tools/curb-appeal-ai.html">Curb appeal generator</a></li>
+            <li><a href="/tools/exterior-paint-visualizer.html">Exterior paint visualizer</a></li>
+            <li><a href="/tools/backyard-fire-pit-design.html">Backyard fire pit design</a></li>
+            <li><a href="/tools/front-yard-xeriscape.html">Front yard xeriscape AI</a></li>
+            <li><a href="/tools/">Browse all 28 tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="caption-3 text-muted">LANGUAGES</h3>
+          <ul class="footer-links body-6">
+            <li><a href="/de/garten-planer-ki.html">Deutsch · Garten Planer KI</a></li>
+            <li><a href="/fr/amenagement-jardin-ia.html">Français · Aménagement Jardin IA</a></li>
+            <li><a href="/ja/niwa-design-ai.html">日本語 · 庭デザイン AI</a></li>
+            <li><a href="/vs/neighborbrite-alternative.html">Compare alternatives</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="caption-3 text-muted">LEGAL</h3>
+          <ul class="footer-links body-6">
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/terms.html">Terms of service</a></li>
+            <li><a href="/llms.txt">AI search summary</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom caption-4">
+        <span>© 2026 YardCurb. All rights reserved.</span>
+        <span>One time packs · Zero recurring billing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Email Sign In Modal -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="auth-modal-title" class="heading-5">Sign in to save credits</h2>
+        <button id="auth-close-btn" type="button" class="btn btn-secondary button-xsm">Close</button>
+      </div>
+      <p class="body-6 text-secondary">Enter your email to claim 2 free renders and keep any purchased one time credit packs linked to your account.</p>
+      <form id="auth-form" style="display: flex; flex-direction: column; gap: var(--s-200);" novalidate>
+        <div class="control-group">
+          <label class="title-4" for="auth-email">Email address</label>
+          <input id="auth-email" type="email" class="text-input body-5" placeholder="you@example.com" required>
+        </div>
+        <div id="auth-error" class="inline-alert is-error body-6" hidden></div>
+        <button type="submit" class="btn btn-primary button-md">Continue with email</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js?v=1"></script>
+</body>
+</html>

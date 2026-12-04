@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yardcurb.app/sitemap.xml

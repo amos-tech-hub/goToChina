@@ -1,0 +1,961 @@
+#!/usr/bin/env python3
+"""
+YardCurb Programmatic SEO Generator
+Generates:
+  - 14 English specialty tool landing pages in web/tools/
+  - 2 English competitor alternative pages in web/vs/
+  - 4 German pages in web/de/
+  - 4 French pages in web/fr/
+  - 4 Japanese pages in web/ja/
+  - Tools Hub index page at web/tools/index.html
+  - web/sitemap.xml, web/robots.txt, and web/llms.txt
+
+Run: python3 build_seo_pages.py
+After buying your domain, update BASE_URL below and re-run.
+"""
+
+import html
+import json
+from pathlib import Path
+
+BASE_URL = "https://yardcurb.app"
+WEB_DIR = Path(__file__).parent / "web"
+
+LOCALE_UI = {
+    "en": {
+        "nav_home": "Home",
+        "nav_studio": "Studio",
+        "nav_pricing": "Pricing",
+        "nav_all": "All 28 tools",
+        "cta_primary": "Open studio with this preset",
+        "cta_sub": "2 free renders · No credit card · One time packs from $9",
+        "before": "Before",
+        "after": "After",
+        "included_title": "What this preset locks and generates",
+        "budget_title": "Typical DIY vs contractor planning ranges",
+        "faq_title": "Common questions",
+        "related_title": "Explore related outdoor tools",
+        "back_home": "Back to YardCurb studio",
+    },
+    "de": {
+        "nav_home": "Startseite",
+        "nav_studio": "Studio",
+        "nav_pricing": "Preise",
+        "nav_all": "Alle 28 Tools",
+        "cta_primary": "Kostenlos im Studio testen",
+        "cta_sub": "2 Gratis Entwürfe · Keine Kreditkarte · Einmalzahlung ab 9 $",
+        "before": "Vorher",
+        "after": "Nachher",
+        "included_title": "Was diese Vorlage beibehält und plant",
+        "budget_title": "Typische DIY und Fachbetrieb Richtwerte",
+        "faq_title": "Häufige Fragen",
+        "related_title": "Weitere Garten und Fassaden Tools",
+        "back_home": "Zurück zum YardCurb Studio",
+    },
+    "fr": {
+        "nav_home": "Accueil",
+        "nav_studio": "Studio",
+        "nav_pricing": "Tarifs",
+        "nav_all": "Les 28 outils",
+        "cta_primary": "Ouvrir ce modèle dans le studio",
+        "cta_sub": "2 rendus gratuits · Sans carte bancaire · Packs uniques dès 9 $",
+        "before": "Avant",
+        "after": "Après",
+        "included_title": "Ce que ce réglage préserve et génère",
+        "budget_title": "Fourchettes indicatives DIY et artisan",
+        "faq_title": "Questions fréquentes",
+        "related_title": "Autres outils jardin et façade",
+        "back_home": "Retour au studio YardCurb",
+    },
+    "ja": {
+        "nav_home": "ホーム",
+        "nav_studio": "スタジオ",
+        "nav_pricing": "料金",
+        "nav_all": "全28ツール",
+        "cta_primary": "この設定で無料シミュレーション",
+        "cta_sub": "2回無料・クレカ不要・買い切りパック $9 から",
+        "before": "施工前",
+        "after": "シミュレーション後",
+        "included_title": "このプリセットで維持・提案される内容",
+        "budget_title": "DIYと業者依頼の目安費用",
+        "faq_title": "よくある質問",
+        "related_title": "関連する外構・庭デザインツール",
+        "back_home": "YardCurb スタジオに戻る",
+    },
+}
+
+PAGES = [
+    # --- 14 English Tool Pages ---
+    {
+        "dir": "tools", "slug": "curb-appeal-ai", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "ai curb appeal generator",
+        "h1": "AI curb appeal generator that keeps your house intact",
+        "meta_title": "AI Curb Appeal Generator (Structure Locked, No Subscription) | YardCurb",
+        "meta_desc": "Upload a front of house photo and preview curb appeal makeovers with stone edging, native plants, and lighting without warping your roof or windows.",
+        "lead": "Preview front yard landscaping, walkway borders, and foundation beds on your exact home before buying mulch or calling a crew.",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,lighting"},
+        "diy_range": "$1,200 to $2,600", "pro_range": "$4,500 to $9,200",
+        "highlights": [
+            "Locks roof lines, garage doors, siding, and driveway edges so proportions stay honest.",
+            "Pairs every curb appeal render with climate matched perennial shrubs and ornamental grasses.",
+            "Pay once from $9 for 15 renders instead of getting trapped in an annual renewal.",
+        ],
+        "faqs": [
+            ("Will the AI change my windows or roof shape?", "No. YardCurb uses a structure locking prompt pipeline, and every render includes one free reroll if an edge shifts."),
+            ("What photo angle works best for curb appeal?", "Stand across the sidewalk or street in afternoon daylight so the full front facade and lawn fit cleanly in frame."),
+            ("Do I need a subscription to download HD images?", "No. Start with 2 free renders and buy one time packs only if you want more variations."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "exterior-paint-visualizer", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "house exterior paint color visualizer ai",
+        "h1": "House exterior paint color visualizer from your own photo",
+        "meta_title": "AI House Exterior Paint Color Visualizer (Pay Once) | YardCurb",
+        "meta_desc": "Test off white, charcoal trim, sage green, and modern farmhouse exterior paint colors on your real house photo with zero architectural distortion.",
+        "lead": "Compare siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint gallons.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
+        "diy_range": "$550 to $1,100", "pro_range": "$3,800 to $7,500",
+        "highlights": [
+            "Preserves brick texture, lap siding seams, rooflines, and window mullions accurately.",
+            "Test classic off white, dark charcoal trim, and warm cedar door finishes side by side.",
+            "Includes rough exterior paint gallon and contractor labor cost bands for quick budgeting.",
+        ],
+        "faqs": [
+            ("Can I test dark window trim on my existing siding?", "Yes. Enable the Charcoal trim chip in the studio to preview dark frames and matching shutters."),
+            ("Does it work on two story suburban homes?", "Yes. Wide street view daytime photos produce the cleanest color transitions across two stories."),
+            ("Can I show the output to my house painter?", "Yes. Download the unwatermarked render and print the summary sheet for your painting quote."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "brick-house-makeover", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "brick house exterior makeover ai",
+        "h1": "Brick house exterior makeover visualizer",
+        "meta_title": "Brick House Exterior Makeover AI Visualizer | YardCurb",
+        "meta_desc": "Preview painted brick, limewash, dark trim, cedar shutters, and updated foundation beds on your brick home without altering brickwork geometry.",
+        "lead": "See whether limewash, warm off white paint, dark bronze trim, or fresh native foundation beds modernize your brick facade best.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim,native-plants"},
+        "diy_range": "$900 to $2,100", "pro_range": "$4,800 to $11,000",
+        "highlights": [
+            "Respects existing brick masonry lines, chimneys, and porch columns.",
+            "Helps decide between painting brick versus keeping natural brick and upgrading trim plus landscaping.",
+            "Generates evergreen boxwood and hydrangea foundation lists sized for your hardiness zone.",
+        ],
+        "faqs": [
+            ("Can I keep the natural brick and only modernize the trim and plants?", "Yes. Select Front yard with Modern native style and Charcoal trim to leave brickwork untouched."),
+            ("Will it punch fake windows into solid brick walls?", "Our prompts explicitly lock existing openings, and you get 1 free reroll if any geometry drifts."),
+            ("How many looks can I test?", "You get 2 free renders upfront, or 15 renders in the $9 one time Homeowner pack."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "front-yard-xeriscape", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "front yard xeriscape design ai",
+        "h1": "Front yard xeriscape AI planner with drought hardy plants",
+        "meta_title": "Front Yard Xeriscape Design AI + Drought Plant List | YardCurb",
+        "meta_desc": "Replace thirsty turf with gravel paths, boulders, agave, lavender, and native xeriscape beds on your real front yard photo plus USDA zone plant specs.",
+        "lead": "Visualize water wise gravel paths, architectural boulders, and low water perennials on your exact front lawn to cut irrigation bills.",
+        "preset": {"area": "front-yard", "style": "xeriscape", "elements": "pathway,native-plants"},
+        "diy_range": "$1,400 to $3,200", "pro_range": "$5,200 to $11,500",
+        "highlights": [
+            "Swaps patchy turf for decomposed granite, stone edging, and drought tolerant native beds.",
+            "Outputs climate matched water wise plant names (Russian sage, blue fescue, lavender, agave).",
+            "Ideal for HOA approval packets and municipal turf rebate applications.",
+        ],
+        "faqs": [
+            ("Can I use YardCurb renders for HOA landscape approval?", "Yes. Print the before and after visual along with the named plant list to speed up HOA architectural review."),
+            ("Does it know my desert or western climate?", "Enter your 5 digit ZIP code so the plant list adapts to arid Zone 8 through Zone 10 conditions."),
+            ("How much maintenance do xeriscape yards take?", "Most generated xeriscape plans estimate around 1.5 hours per month once established."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "modern-farmhouse-exterior", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "modern farmhouse exterior visualizer",
+        "h1": "Modern farmhouse exterior visualizer for existing homes",
+        "meta_title": "Modern Farmhouse Exterior AI Visualizer | YardCurb",
+        "meta_desc": "Preview warm white siding, black window trim, cedar porch posts, and carriage lights on your existing home with structure locked AI.",
+        "lead": "Test how warm off white siding, matte black trim, natural cedar accents, and structured evergreen beds transform a dated suburban elevation.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim,lighting"},
+        "diy_range": "$1,100 to $2,400", "pro_range": "$5,500 to $12,000",
+        "highlights": [
+            "Adds black trim contrast, cedar accents, and modern sconces without changing roof pitch.",
+            "Pairs exterior paint palettes with clean boxwood and white hydrangea foundation beds.",
+            "Zero subscription required to compare multiple white and greige exterior tones.",
+        ],
+        "faqs": [
+            ("Will it change my ranch or colonial house into a different building?", "No. The roofline, garage position, and window layout stay locked to your uploaded photo."),
+            ("Can I preview a wood garage door?", "Yes. The Modern farmhouse preset pairs warm cedar garage and porch tones with dark trim."),
+            ("How fast do renders finish?", "Most structure locked renders plus budget plans finish in about 15 seconds."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "backyard-fire-pit-design", "lang": "en", "category": "Backyard & patio",
+        "keyword": "ai backyard design with fire pit",
+        "h1": "AI backyard design with stone fire pit and seating",
+        "meta_title": "AI Backyard Design With Fire Pit & Patio Visualizer | YardCurb",
+        "meta_desc": "Upload a photo of your empty backyard and visualize a stone fire pit, flagstone patio, Adirondack chairs, and native fence borders in seconds.",
+        "lead": "Turn a blank fenced lawn into a warm gathering zone with a circular stone fire pit, paver seating circle, and low maintenance perimeter shrubs.",
+        "preset": {"area": "backyard", "style": "modern-native", "elements": "fire-pit,pathway,lighting"},
+        "diy_range": "$1,800 to $3,600", "pro_range": "$6,000 to $13,500",
+        "highlights": [
+            "Respects your exact privacy fence height, back house wall, and existing mature trees.",
+            "Estimates fire pit kit, gravel base, paver circle, and lighting costs for DIY vs contractor.",
+            "Generates border planting ideas that soften wood fences without crowding seating.",
+        ],
+        "faqs": [
+            ("Will the AI erase my wooden fence or neighbor trees?", "No. Structure locking preserves fence lines and background silhouettes so the scale stays realistic."),
+            ("Can I combine a fire pit with a pergola?", "Yes. Toggle both Stone fire pit and Cedar pergola chips before clicking Generate."),
+            ("Does the plan include a fire pit cost estimate?", "Yes. Selecting the fire pit element automatically adds a line item for kit and gravel base pricing."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "small-patio-makeover", "lang": "en", "category": "Backyard & patio",
+        "keyword": "small backyard patio makeover ai",
+        "h1": "Small backyard patio makeover AI visualizer",
+        "meta_title": "Small Backyard Patio Makeover AI Visualizer | YardCurb",
+        "meta_desc": "Redesign a plain concrete slab or compact townhome patio with pavers, planters, pergola shade, and warm lighting from one phone photo.",
+        "lead": "Upgrade a narrow townhome courtyard or bare concrete slab into an outdoor dining and lounge spot scaled to compact footprints.",
+        "preset": {"area": "patio", "style": "mediterranean", "elements": "pergola,lighting"},
+        "diy_range": "$950 to $2,200", "pro_range": "$3,400 to $7,800",
+        "highlights": [
+            "Works cleanly on tight townhome patios, concrete pads, and side yards.",
+            "Shows realistic planter sizing, paver patterns, and warm string or path lighting.",
+            "One time $9 pack lets you test 15 layouts for the price of two coffees.",
+        ],
+        "faqs": [
+            ("Does YardCurb work on small townhome courtyards?", "Yes. Stand in one corner facing diagonally across the patio so the AI sees the full floor slab and walls."),
+            ("Can I test Mediterranean versus Japanese zen styles?", "Yes. Switch style chips in one click and compare both side by side."),
+            ("Are credits locked to one photo?", "No. Use your one time credit pack across as many different photos and angles as you like."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "pool-landscape-design", "lang": "en", "category": "Backyard & patio",
+        "keyword": "backyard pool landscape visualizer ai",
+        "h1": "Backyard pool landscape visualizer for clean hardscapes",
+        "meta_title": "Backyard Pool Landscape AI Visualizer | YardCurb",
+        "meta_desc": "Visualize poolside pavers, privacy shrubs, ornamental grasses, and shade pergolas around your existing pool deck without distorting pool geometry.",
+        "lead": "Frame your pool deck with non shedding evergreen shrubs, limestone pavers, and shaded lounge seating tailored to your climate zone.",
+        "preset": {"area": "backyard", "style": "mediterranean", "elements": "pergola,native-plants,lighting"},
+        "diy_range": "$1,900 to $4,200", "pro_range": "$6,500 to $15,000",
+        "highlights": [
+            "Keeps existing pool coping, water edge, and back patio doors locked in place.",
+            "Prioritizes clean, low litter ornamental grasses and evergreens suited to poolside zones.",
+            "Includes DIY material versus pro landscaping cost bands.",
+        ],
+        "faqs": [
+            ("Will the AI distort my pool shape?", "Structure locking preserves existing hardscape edges, and a free reroll is built in if needed."),
+            ("What plants work well near pools?", "Enter your ZIP code to get clean foliage perennials and evergreens that minimize leaf drop."),
+            ("Can pool builders use this with clients?", "Yes. The $49 Pro Contractor pack grants commercial rights for 150 client renders."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "low-maintenance-garden", "lang": "en", "category": "Backyard & patio",
+        "keyword": "low maintenance garden design ai",
+        "h1": "Low maintenance garden AI planner with native plants",
+        "meta_title": "Low Maintenance Garden Design AI + Native Plant List | YardCurb",
+        "meta_desc": "Turn high maintenance lawn into hardy perennial beds, mulch borders, and native shrubs that take under 2 hours a month to care for.",
+        "lead": "Cut weekend mowing and watering with hardy native perennials, clean steel or stone edging, and evergreen structure matched to your ZIP code.",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "native-plants,pathway"},
+        "diy_range": "$900 to $2,100", "pro_range": "$3,200 to $6,800",
+        "highlights": [
+            "Focuses on hardy perennials and ornamental grasses that return every spring.",
+            "Lists water needs and estimated monthly upkeep hours right inside your project sheet.",
+            "Simple one time packs with zero recurring monthly charges.",
+        ],
+        "faqs": [
+            ("How do I know the suggested plants will survive winter?", "Enter your ZIP code or city so YardCurb matches your USDA or regional hardiness zone."),
+            ("Can I keep a small patch of grass for kids or dogs?", "Yes. Modern native style keeps functional turf while replacing awkward edges with clean mulch beds."),
+            ("Is the plant list printable?", "Yes. Click Print plant plan to save a clean PDF or paper checklist for your local nursery."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "pergola-deck-visualizer", "lang": "en", "category": "Backyard & patio",
+        "keyword": "pergola and deck visualizer ai",
+        "h1": "Pergola and deck visualizer on your real backyard",
+        "meta_title": "AI Pergola and Deck Visualizer (Pay Once) | YardCurb",
+        "meta_desc": "Preview a cedar pergola, composite deck extension, and outdoor seating on your real back wall photo before buying lumber or kits.",
+        "lead": "Check how a natural cedar pergola and shaded patio zone balance your back elevation before ordering a kit or pouring footings.",
+        "preset": {"area": "patio", "style": "modern-native", "elements": "pergola,lighting"},
+        "diy_range": "$2,100 to $3,900", "pro_range": "$5,800 to $12,500",
+        "highlights": [
+            "Preserves back sliding doors, siding, and roofline clearance accurately.",
+            "Adds realistic cedar pergola kit and concrete footing estimates to your budget breakdown.",
+            "Compare open patio versus shaded pergola designs in minutes.",
+        ],
+        "faqs": [
+            ("Does the budget include pergola kit costs?", "Yes. When Cedar pergola is selected, the plan includes DIY kit and contractor install ranges."),
+            ("Can I preview warm string lighting under the pergola?", "Yes. Keep Brass path lights enabled to preview warm evening ambiance."),
+            ("Is there any subscription required?", "Never. Buy a one time pack only if you need more than the 2 free renders."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "airbnb-outdoor-makeover", "lang": "en", "category": "Pro & commercial",
+        "keyword": "airbnb outdoor space makeover ai",
+        "h1": "Airbnb outdoor space makeover visualizer for higher ADR",
+        "meta_title": "Airbnb Outdoor Space Makeover AI Visualizer | YardCurb",
+        "meta_desc": "Turn a plain short term rental patio or backyard into a high converting fire pit and pergola lounge with realistic DIY budget ranges.",
+        "lead": "Plan photogenic outdoor amenities like stone fire pits, cedar shade, and warm lighting that lift listing clicks and nightly rates.",
+        "preset": {"area": "backyard", "style": "mediterranean", "elements": "fire-pit,pergola,lighting"},
+        "diy_range": "$2,200 to $4,500", "pro_range": "$6,500 to $14,000",
+        "highlights": [
+            "Focuses on high ROI guest amenities: fire pit circles, string lights, and low upkeep planters.",
+            "Gives you a clear DIY material cost sheet to weigh against projected nightly rate gains.",
+            "Commercial presentation rights available in the $49 one time Pro pack.",
+        ],
+        "faqs": [
+            ("Can I test multiple rental properties on one credit pack?", "Yes. Credits stay in your account forever and work across any number of properties."),
+            ("Are the designs realistic enough to actually build?", "Yes. Structure lock keeps your real yard footprint so you do not plan features that cannot fit."),
+            ("Do I get a shopping and budget guide?", "Every render pairs with plant names and DIY versus contractor material estimates."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "real-estate-exterior-ai", "lang": "en", "category": "Pro & commercial",
+        "keyword": "real estate exterior virtual renovation",
+        "h1": "Real estate exterior virtual renovation that stays honest",
+        "meta_title": "Real Estate Exterior Virtual Renovation AI | YardCurb",
+        "meta_desc": "Help buyers picture refreshed curb appeal, paint, and lawn cleanup without altering structural walls, windows, or property boundaries.",
+        "lead": "Show prospective buyers achievable exterior paint and landscaping potential while keeping every architectural line truthful to the listing.",
+        "preset": {"area": "front-yard", "style": "modern-farmhouse", "elements": "pathway,native-plants"},
+        "diy_range": "$1,300 to $2,800", "pro_range": "$4,800 to $9,800",
+        "highlights": [
+            "Locks roof geometry, window placement, and driveway width to avoid misleading buyers.",
+            "Fast 15 second turnaround with clean unwatermarked downloads on paid packs.",
+            "Commercial client presentation rights included in the $49 Pro pack (150 renders).",
+        ],
+        "faqs": [
+            ("Why is structure lock important for real estate agents?", "Buyers and brokerages push back when AI alters walls or room sizes. Locking geometry keeps concepts ethical and achievable."),
+            ("How much does each render cost on the Pro pack?", "$49 for 150 renders works out to $0.33 per image with zero monthly fee."),
+            ("Can I pair the render with a renovation estimate for buyers?", "Yes. Print the DIY and contractor range sheet to hand out at open houses."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "landscape-contractor-tool", "lang": "en", "category": "Pro & commercial",
+        "keyword": "landscape contractor design visualizer",
+        "h1": "Landscape contractor visualizer for fast client approvals",
+        "meta_title": "Landscape Contractor AI Design Visualizer (No Monthly Fee) | YardCurb",
+        "meta_desc": "Close landscaping quotes faster by showing homeowners before and after visuals on their real yard plus a climate matched plant list.",
+        "lead": "Walk onto a bid, snap one phone photo, and send the homeowner two clean visual concepts plus a plant spec before competitors reply.",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,lighting,native-plants"},
+        "diy_range": "$1,400 to $2,900", "pro_range": "$5,200 to $10,500",
+        "highlights": [
+            "Generates client ready before and after visuals in 15 seconds on mobile or desktop.",
+            "150 commercial renders for $49 one time with no idle off season subscription bills.",
+            "Free reroll button protects your credits when a tricky camera angle needs a second pass.",
+        ],
+        "faqs": [
+            ("Do I have to pay during winter off season?", "No. Buy a 150 credit Pro pack once for $49 and your credits never expire."),
+            ("Can I legally send these images in client proposals?", "Yes. The Pro Contractor pack explicitly includes commercial client presentation rights."),
+            ("Does it replace CAD blueprints?", "No. Use YardCurb for rapid concept sign off and upselling lighting or hardscapes before drafting full plans."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "free-backyard-ai", "lang": "en", "category": "Backyard & patio",
+        "keyword": "free backyard design ai without credit card",
+        "h1": "Free backyard design AI with no credit card required",
+        "meta_title": "Free Backyard Design AI (No Credit Card Needed) | YardCurb",
+        "meta_desc": "Try 2 free structure locked backyard redesigns with zero credit card upfront. Compare before and after sliders and get a climate plant list.",
+        "lead": "Upload a photo of your backyard and test two real AI concepts plus a zone matched plant list before deciding if you ever want more credits.",
+        "preset": {"area": "backyard", "style": "modern-native", "elements": "fire-pit,lighting"},
+        "diy_range": "$1,500 to $3,100", "pro_range": "$5,400 to $11,200",
+        "highlights": [
+            "Zero credit card form blocking your first two renders.",
+            "If you want more designs later, one time packs start at just $9 for 15 images.",
+            "Includes both the interactive comparison slider and climate plant guide.",
+        ],
+        "faqs": [
+            ("Is a credit card really not required to start?", "Correct. Sign in with an email or test the interactive studio directly with 2 free renders."),
+            ("Will I get billed automatically later?", "Impossible. We do not collect a card for free renders and we do not sell recurring subscriptions."),
+            ("What file formats can I upload?", "Standard JPG, PNG, and WebP photos from any iPhone or Android camera under 10 MB."),
+        ],
+    },
+    # --- 2 English Comparison / Alternative Pages ---
+    {
+        "dir": "vs", "slug": "neighborbrite-alternative", "lang": "en", "category": "Alternatives",
+        "keyword": "neighborbrite alternative no subscription",
+        "h1": "YardCurb vs Neighborbrite: visual concepts plus a real plant plan",
+        "meta_title": "Neighborbrite Alternative With Plant Lists & No Subscription | YardCurb",
+        "meta_desc": "Looking for a Neighborbrite alternative? YardCurb adds structure locked exterior editing, climate zone plant and budget lists, and one time credit packs.",
+        "lead": "Keep the fast browser workflow you like, and add what Neighborbrite leaves out: climate matched plant names, DIY vs contractor budgets, and one time pricing.",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,native-plants"},
+        "diy_range": "$1,360 to $2,400", "pro_range": "$4,800 to $8,600",
+        "highlights": [
+            "Adds an actionable USDA hardiness zone plant list and material cost table to every render.",
+            "Handles both yard landscaping and house exterior paint or trim changes cleanly.",
+            "One time credit packs ($9 to $49) instead of recurring monthly pro plans.",
+        ],
+        "faqs": [
+            ("How is YardCurb different from Neighborbrite?", "Neighborbrite outputs mood board visuals only. YardCurb pairs every render with climate matched plant names, DIY cost ranges, and a free structure reroll."),
+            ("Can I test YardCurb free first?", "Yes. You get 2 free renders with no credit card required."),
+            ("Does YardCurb keep my house architecture intact?", "Yes. Structure locking prompts explicitly preserve rooflines, windows, and fence boundaries."),
+        ],
+    },
+    {
+        "dir": "vs", "slug": "homedesigns-ai-alternative", "lang": "en", "category": "Alternatives",
+        "keyword": "homedesigns ai alternative pay as you go",
+        "h1": "HomeDesigns AI alternative with one time packs and structure lock",
+        "meta_title": "HomeDesigns AI Alternative (Pay Once, No Auto Renewal) | YardCurb",
+        "meta_desc": "Skip $27 to $37 monthly subscriptions and warped exterior renders. YardCurb offers structure locked yard and facade AI with one time packs from $9.",
+        "lead": "Built for homeowners tired of hitting a subscription paywall right after uploading a photo or losing credits on distorted exterior renders.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim,pathway"},
+        "diy_range": "$1,250 to $2,500", "pro_range": "$4,900 to $9,600",
+        "highlights": [
+            "No $29 to $37 monthly subscription or surprise annual renewal charges.",
+            "Dedicated outdoor and exterior prompt pipeline avoids random windows or warped roofs.",
+            "1 free reroll per generation so you never pay for an AI glitch.",
+        ],
+        "faqs": [
+            ("Why switch from a monthly home design subscription?", "Most homeowners redesign a yard once every few years. Paying $9 once for 15 renders saves hundreds compared to an annual plan."),
+            ("What if an exterior render still looks off?", "Click Free structure reroll once per generation at zero credit cost."),
+            ("Are unused credit packs refundable?", "Yes. Unused packs can be refunded in full within 14 days."),
+        ],
+    },
+    # --- 4 German Blue-Ocean Pages (/de/) ---
+    {
+        "dir": "de", "slug": "garten-planer-ki", "lang": "de", "category": "Deutsch",
+        "keyword": "garten planer ki",
+        "h1": "Garten Planer KI aus Ihrem eigenen Foto ohne Abo",
+        "meta_title": "Garten Planer KI mit Foto & Pflanzenliste (Kein Abo) | YardCurb",
+        "meta_desc": "Laden Sie ein Foto Ihres Gartens hoch. Erhalten Sie realistische KI Gartenideen mit passender Pflanzenliste und Kostenrahmen als Einmalpaket.",
+        "lead": "Sehen Sie in 15 Sekunden neue Beete, Natursteinwege und Sitzplätze direkt in Ihrem echten Garten, ohne Hauswände oder Zäune zu verzerren.",
+        "preset": {"area": "backyard", "style": "modern-native", "elements": "pathway,native-plants"},
+        "diy_range": "1.200 € bis 2.500 €", "pro_range": "4.500 € bis 9.000 €",
+        "highlights": [
+            "Hausfassade, Fenster, Dach und Grundstücksgrenzen bleiben exakt erhalten.",
+            "Jeder Entwurf enthält winterharte Pflanzenempfehlungen für Ihr lokales Klima.",
+            "Kein laufendes Abo: Einmalpaket ab 9 $ für 15 Entwürfe, Guthaben verfällt nie.",
+        ],
+        "faqs": [
+            ("Schließe ich ein automatisches Abo ab?", "Nein. YardCurb bietet ausschließlich Einmalpakete ohne automatische Verlängerung."),
+            ("Was passiert, wenn die KI eine Wand verändert?", "Pro Entwurf steht Ihnen ein kostenloser zweiter Versuch (Free Reroll) ohne Guthabenabzug zu."),
+            ("Funktioniert der Planer für europäische Klimazonen?", "Ja. Geben Sie einfach Ihre Stadt wie München, Berlin oder Hamburg ein."),
+        ],
+    },
+    {
+        "dir": "de", "slug": "vorgarten-gestalten-ki", "lang": "de", "category": "Deutsch",
+        "keyword": "vorgarten gestalten ki",
+        "h1": "Vorgarten gestalten mit KI und pflegeleichten Stauden",
+        "meta_title": "Vorgarten gestalten KI Simulator ohne Abo | YardCurb",
+        "meta_desc": "Vorgarten per Foto modern und pflegeleicht umgestalten: Naturstein, Gräser, Lavendel und Wegbeleuchtung realistisch vorab testen.",
+        "lead": "Vergleichen Sie moderne Kiesbeete, Ziergräser und Natursteinwege direkt vor Ihrem Eingang, inklusive geschätzter Materialkosten.",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,lighting"},
+        "diy_range": "950 € bis 2.100 €", "pro_range": "3.400 € bis 7.200 €",
+        "highlights": [
+            "Ideal für den Umbau von Schottergärten zu pflegeleichten Staudenbeeten.",
+            "Einfahrt, Haustür und Fenster bleiben unverändert an ihrer Position.",
+            "2 kostenlose Testentwürfe ohne Angabe einer Kreditkarte.",
+        ],
+        "faqs": [
+            ("Eignet sich das Tool für schmale Reihenhaus Vorgärten?", "Ja. Fotografieren Sie den Vorgarten bei Tageslicht frontal von der Straße."),
+            ("Erhalte ich konkrete Pflanzennamen?", "Ja. Zu jedem Bild gibt es eine übersichtliche Liste winterharter Pflanzen."),
+            ("Kann ich den Entwurf ausdrucken?", "Ja. Über den Druckbutton erstellen Sie direkt eine kompakte Projektübersicht."),
+        ],
+    },
+    {
+        "dir": "de", "slug": "hausfassade-streichen-simulator-ki", "lang": "de", "category": "Deutsch",
+        "keyword": "hausfassade streichen simulator ki",
+        "h1": "Hausfassade streichen Simulator mit KI vom eigenen Foto",
+        "meta_title": "Hausfassade streichen Simulator KI (Einmalzahlung) | YardCurb",
+        "meta_desc": "Testen Sie Fassadenfarben, anthrazitfarbene Fensterrahmen und Holz Akzente an Ihrem echten Hausfoto bevor der Maler kommt.",
+        "lead": "Probieren Sie warmes Weiß, Greige, dunkle Akzente und passende Vorgartenbepflanzung direkt an Ihrer eigenen Hausfassade aus.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
+        "diy_range": "600 € bis 1.300 €", "pro_range": "3.800 € bis 8.200 €",
+        "highlights": [
+            "Dachform, Fensterpositionen und Putzstruktur bleiben originalgetreu erhalten.",
+            "Direkter Vorher Nachher Schieberegler für die Abstimmung mit Familie oder Maler.",
+            "Keine Abo Falle, sondern transparente Einmalpakete ab 9 $.",
+        ],
+        "faqs": [
+            ("Funktioniert der Simulator auch bei Klinker oder Putzfassaden?", "Ja. Die Architektur und Fassadenstruktur werden im Prompt fest verankert."),
+            ("Wie viele Farbvarianten kann ich testen?", "Sie starten mit 2 kostenlosen Versuchen und können bei Bedarf 15 oder 45 Credits einmalig nachkaufen."),
+            ("Bleiben meine Hausfotos privat?", "Ja. Ihre Uploads werden nicht veröffentlicht oder verkauft."),
+        ],
+    },
+    {
+        "dir": "de", "slug": "terrasse-umgestalten-ki", "lang": "de", "category": "Deutsch",
+        "keyword": "terrasse umgestalten ki",
+        "h1": "Terrasse umgestalten mit KI: Pergola, Platten und Licht",
+        "meta_title": "Terrasse umgestalten KI Planer mit Foto | YardCurb",
+        "meta_desc": "Visualisieren Sie neue Terrassenplatten, Holzpergola, Feuerschale und Kübelpflanzen direkt auf Ihrem echten Terrassenfoto.",
+        "lead": "Verwandeln Sie eine schlichte Beton oder Steinterrasse in einen gemütlichen Außenbereich mit Pergola, Naturstein und warmem Licht.",
+        "preset": {"area": "patio", "style": "mediterranean", "elements": "pergola,lighting"},
+        "diy_range": "1.400 € bis 3.200 €", "pro_range": "4.800 € bis 10.500 €",
+        "highlights": [
+            "Berücksichtigt vorhandene Terrassentüren, Hauswand und Sichtschutz.",
+            "Enthält grobe DIY und Handwerker Kostenrahmen für Pergola und Belag.",
+            "Schnelle Ergebnisse in rund 15 Sekunden direkt im Browser.",
+        ],
+        "faqs": [
+            ("Kann ich eine Holzpergola direkt einplanen?", "Ja. Aktivieren Sie einfach den Baustein Cedar pergola vor der Generierung."),
+            ("Muss ich eine App installieren?", "Nein. YardCurb läuft komplett im Browser auf Smartphone und Desktop."),
+            ("Gibt es versteckte monatliche Gebühren?", "Nein, nur einmalige Guthabenpakete ohne Ablaufdatum."),
+        ],
+    },
+    # --- 4 French Blue-Ocean Pages (/fr/) ---
+    {
+        "dir": "fr", "slug": "amenagement-jardin-ia", "lang": "fr", "category": "Français",
+        "keyword": "aménagement jardin ia",
+        "h1": "Aménagement jardin IA sur photo sans abonnement",
+        "meta_title": "Aménagement Jardin IA sur Photo + Liste Plantes (Sans Abonnement) | YardCurb",
+        "meta_desc": "Importez une photo de votre jardin et visualisez un aménagement paysager réaliste avec plantes adaptées au climat et budget indicatif.",
+        "lead": "Visualisez massifs, allées en pierre et coins détente sur votre vrai terrain en 15 secondes, sans déformer votre maison ni vos clôtures.",
+        "preset": {"area": "backyard", "style": "modern-native", "elements": "pathway,native-plants"},
+        "diy_range": "1 200 € à 2 600 €", "pro_range": "4 500 € à 9 200 €",
+        "highlights": [
+            "Architecture, toiture, fenêtres et murs de clôture strictement conservés.",
+            "Liste de plantes vivaces adaptées à votre ville plus estimation des matériaux.",
+            "Paiement unique dès 9 $ pour 15 rendus, sans renouvellement automatique.",
+        ],
+        "faqs": [
+            ("Y a t il un abonnement mensuel caché ?", "Jamais. Tous nos packs de crédits sont en paiement unique et n expirent pas."),
+            ("Que faire si l IA modifie un mur ou une fenêtre ?", "Chaque rendu inclut une régénération gratuite (Free reroll) sans consommer de crédit."),
+            ("Puis je essayer gratuitement ?", "Oui, 2 rendus gratuits sont inclus sans carte bancaire."),
+        ],
+    },
+    {
+        "dir": "fr", "slug": "simulation-facade-maison-ia", "lang": "fr", "category": "Français",
+        "keyword": "simulation façade maison ia",
+        "h1": "Simulation façade maison IA à partir de votre photo",
+        "meta_title": "Simulation Façade Maison IA sur Photo (Sans Abonnement) | YardCurb",
+        "meta_desc": "Testez un ravalement de façade, une couleur d enduit, des menuiseries gris anthracite et des massifs devant votre maison réelle.",
+        "lead": "Comparez teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
+        "diy_range": "650 € à 1 400 €", "pro_range": "4 000 € à 8 800 €",
+        "highlights": [
+            "Respecte les ouvertures, la pente du toit et la perspective de votre photo.",
+            "Curseur Avant / Après interactif pour comparer immédiatement les teintes.",
+            "Idéal pour préparer une déclaration préalable ou un devis façade.",
+        ],
+        "faqs": [
+            ("Le simulateur conserve t il mes fenêtres et ma toiture ?", "Oui. Notre pipeline verrouille la géométrie du bâtiment existant."),
+            ("Combien coûte un pack complet ?", "Le pack 15 rendus est à 9 $ en paiement unique, sans engagement."),
+            ("Mes photos restent elles privées ?", "Oui, vos photos ne sont ni publiées ni revendues."),
+        ],
+    },
+    {
+        "dir": "fr", "slug": "plan-terrasse-ia", "lang": "fr", "category": "Français",
+        "keyword": "plan terrasse ia",
+        "h1": "Plan terrasse IA avec pergola, dallage et éclairage",
+        "meta_title": "Plan Terrasse IA sur Photo avec Pergola & Budget | YardCurb",
+        "meta_desc": "Transformez une dalle béton ou une petite terrasse en espace détente avec pergola bois, dalles pierre et plantes résistantes.",
+        "lead": "Projetez une pergola bois, un revêtement en pierre naturelle et un éclairage chaleureux directement sur votre terrasse existante.",
+        "preset": {"area": "patio", "style": "mediterranean", "elements": "pergola,lighting"},
+        "diy_range": "1 300 € à 3 000 €", "pro_range": "4 600 € à 9 800 €",
+        "highlights": [
+            "Adapté aux petites cours de ville comme aux grandes terrasses de maison.",
+            "Inclut une estimation DIY et artisan pour la pergola et le dallage.",
+            "Téléchargement propre et fiche projet imprimable.",
+        ],
+        "faqs": [
+            ("Puis je tester le style méditerranéen et le style zen ?", "Oui, changez simplement de style dans le studio en un clic."),
+            ("Faut il entrer une carte bancaire pour tester ?", "Non, 2 essais gratuits sont disponibles immédiatement."),
+            ("Les crédits achetés ont ils une date limite ?", "Non, vos crédits restent valables sans limite de durée."),
+        ],
+    },
+    {
+        "dir": "fr", "slug": "jardin-sans-entretien-ia", "lang": "fr", "category": "Français",
+        "keyword": "jardin sans entretien ia",
+        "h1": "Jardin sans entretien IA avec plantes résistantes à la sécheresse",
+        "meta_title": "Jardin Sans Entretien IA & Plantes Sèches | YardCurb",
+        "meta_desc": "Remplacez une pelouse gourmande en eau par du gravier, des graminées, de la lavande et des vivaces faciles à vivre sur votre vraie photo.",
+        "lead": "Créez un jardin sec et élégant avec allées minérales, lavande, sauge et graminées qui demandent moins de 2 heures par mois.",
+        "preset": {"area": "front-yard", "style": "xeriscape", "elements": "pathway,native-plants"},
+        "diy_range": "1 100 € à 2 400 €", "pro_range": "4 200 € à 8 500 €",
+        "highlights": [
+            "Sélectionne des espèces sobres en eau adaptées à votre région.",
+            "Affiche le temps d entretien mensuel estimé et le coût des fournitures.",
+            "Aucune souscription obligatoire.",
+        ],
+        "faqs": [
+            ("Quelles plantes sont proposées pour un jardin sec ?", "Graminées, lavande, sauge de Russie, fétuque bleue et arbustes persistants selon votre zone."),
+            ("Puis je imprimer la liste pour la pépinière ?", "Oui, le bouton d impression génère une fiche claire prête à emporter."),
+            ("Combien de temps prend un rendu ?", "Environ 15 secondes."),
+        ],
+    },
+    # --- 4 Japanese Blue-Ocean Pages (/ja/) ---
+    {
+        "dir": "ja", "slug": "niwa-design-ai", "lang": "ja", "category": "日本語",
+        "keyword": "庭 デザイン AI",
+        "h1": "自宅の写真から庭デザインをAIシミュレーション（買い切り・サブスクなし）",
+        "meta_title": "庭 デザイン AI シミュレーション｜自宅写真＋植栽リスト【買い切り】YardCurb",
+        "meta_desc": "自宅の庭写真をアップロードするだけで、建物の形を崩さずモダンな庭デザインと地域に合う植栽・概算予算を15秒で提案。サブスク不要の買い切りパック。",
+        "lead": "スマホで撮った庭や玄関前の写真から、建物・窓・フェンスの位置を保ったまま自然な外構・植栽デザインと予算目安を作成します。",
+        "preset": {"area": "backyard", "style": "japanese-zen", "elements": "pathway,lighting"},
+        "diy_range": "約15万円〜35万円", "pro_range": "約60万円〜130万円",
+        "highlights": [
+            "屋根・窓・外壁・境界フェンスを勝手に変えない構造ロック設計。",
+            "日本の気候に合う低木・下草リストとDIY/業者の概算費用を自動出力。",
+            "解約忘れの心配がない買い切りクレジット制（15回 $9〜、有効期限なし）。",
+        ],
+        "faqs": [
+            ("月額サブスクリプションに自動更新されますか？", "いいえ。YardCurbは完全買い切りパックのみで、自動更新は一切ありません。"),
+            ("AIが建物の形を変えてしまった場合は？", "1画像につき1回、クレジット消費なしで無料再生成（Free reroll）ができます。"),
+            ("まずは無料で試せますか？", "はい、クレジットカード登録なしで2回まで無料でお試しいただけます。"),
+        ],
+    },
+    {
+        "dir": "ja", "slug": "gaikou-simulation-ai", "lang": "ja", "category": "日本語",
+        "keyword": "外構 シミュレーション AI",
+        "h1": "外構シミュレーションAI｜アプローチ・植栽・照明を自宅写真で確認",
+        "meta_title": "外構 シミュレーション AI｜自宅写真でアプローチ・門周りを比較 | YardCurb",
+        "meta_desc": "新築・リフォームの外構計画を自宅写真でシミュレーション。石畳アプローチ、植栽、フットライトの完成イメージを業者見積もり前に確認。",
+        "lead": "外構業者へ見積もりを依頼する前に、石畳アプローチやシンボルツリー、足元照明のバランスをビフォーアフターで確認できます。",
+        "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,lighting"},
+        "diy_range": "約18万円〜40万円", "pro_range": "約70万円〜150万円",
+        "highlights": [
+            "駐車場や玄関ドアの位置を維持したまま、アプローチと植栽帯のみを自然に刷新。",
+            "ビフォーアフター比較スライダーで家族や外構業者とイメージを共有可能。",
+            "買い切りパックなので必要なタイミングだけ低コストで利用できます。",
+        ],
+        "faqs": [
+            ("狭小地や日本の戸建て住宅でも使えますか？", "はい。昼間に道路側から建物全体と玄関前が入るように撮ると最も精度が高くなります。"),
+            ("外構業者へのイメージ共有に使えますか？", "はい。高画質画像をダウンロードし、植栽・予算シートと一緒にそのまま共有できます。"),
+            ("生成にはどれくらい時間がかかりますか？", "通常15秒ほどで比較画像とプランが表示されます。"),
+        ],
+    },
+    {
+        "dir": "ja", "slug": "gaiheki-tosou-simulation-ai", "lang": "ja", "category": "日本語",
+        "keyword": "外壁塗装 シミュレーション AI",
+        "h1": "外壁塗装シミュレーションAI｜自宅写真で色選びの失敗を防ぐ",
+        "meta_title": "外壁塗装 シミュレーション AI｜自宅写真で配色比較（無料2回）YardCurb",
+        "meta_desc": "一戸建ての外壁塗装の色選びをAIで無料シミュレーション。オフホワイト・チャコールグレー・木目アクセントを自宅写真のままリアルに比較。",
+        "lead": "色見本帳だけでは分からない日中の見え方を、あなたの自宅写真のまま比較。窓枠・屋根・玄関との相性を塗る前に確認できます。",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
+        "diy_range": "参考材料 約10万〜20万円", "pro_range": "塗装工事 約75万〜140万円",
+        "highlights": [
+            "窓の数や屋根の形状を保ったまま、外壁色・サッシ周り・玄関アクセントを変更。",
+            "オフホワイト×チャコール、木目アクセントなど人気配色をすぐ比較。",
+            "塗装業者との打ち合わせ用シートとしてそのまま印刷可能。",
+        ],
+        "faqs": [
+            ("サイディングやモルタル外壁でも対応できますか？", "はい。昼間の明るい正面写真であれば質感を生かしたまま色味を比較できます。"),
+            ("何パターンくらい試せますか？", "無料2回のほか、$9の買い切りパックで15パターンまで自由に比較できます。"),
+            ("アップロードした自宅写真は公開されますか？", "いいえ。生成処理のみに使用され、外部に公開されることはありません。"),
+        ],
+    },
+    {
+        "dir": "ja", "slug": "wood-deck-simulation-ai", "lang": "ja", "category": "日本語",
+        "keyword": "ウッドデッキ シミュレーション AI",
+        "h1": "ウッドデッキ・パーゴラ AIシミュレーション",
+        "meta_title": "ウッドデッキ シミュレーション AI｜自宅の庭写真で設置イメージ確認 | YardCurb",
+        "meta_desc": "掃き出し窓の前にウッドデッキや木製パーゴラを設置したイメージを自宅写真でAIシミュレーション。DIYと業者依頼の目安費用も表示。",
+        "lead": "殺風景な土や芝生の庭に、天然木風のパーゴラやデッキ空間、間接照明を置いた完成イメージを施工前にリアルに確認できます。",
+        "preset": {"area": "patio", "style": "modern-native", "elements": "pergola,lighting"},
+        "diy_range": "約25万円〜50万円", "pro_range": "約70万円〜150万円",
+        "highlights": [
+            "掃き出し窓や隣家フェンスとの距離感を崩さずデッキ・パーゴラを配置。",
+            "DIYキットと業者施工それぞれの概算レンジを自動提示。",
+            "クレジット無期限の買い切りプランで安心。",
+        ],
+        "faqs": [
+            ("パーゴラや照明も一緒に試せますか？", "はい、スタジオでパーゴラと照明チップをオンにするだけで反映されます。"),
+            ("スマホだけで完結しますか？", "はい、アプリのインストール不要でスマホのブラウザからそのまま使えます。"),
+            ("無料枠の後に勝手に課金されませんか？", "カード登録不要のため、自動的に課金されることは絶対にありません。"),
+        ],
+    },
+]
+
+
+def render_page(page: dict, related: list[dict]) -> str:
+    ui = LOCALE_UI[page["lang"]]
+    url_path = f"/{page['dir']}/{page['slug']}.html"
+    canonical = f"{BASE_URL}{url_path}"
+    preset = page["preset"]
+    studio_href = (
+        f"/?area={preset['area']}&style={preset['style']}&elements={preset['elements']}#studio"
+    )
+
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in page["faqs"]
+        ],
+    }
+    crumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "YardCurb", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": page["category"], "item": f"{BASE_URL}/tools/"},
+            {"@type": "ListItem", "position": 3, "name": page["h1"], "item": canonical},
+        ],
+    }
+
+    highlights_html = "\n".join(
+        f'          <li class="body-5" style="display:flex;gap:var(--s-75);"><span class="text-accent">✓</span><span>{html.escape(h)}</span></li>'
+        for h in page["highlights"]
+    )
+    faqs_html = "\n".join(
+        f"""          <details class="faq-item">
+            <summary class="title-3">{html.escape(q)}</summary>
+            <div class="faq-answer body-5">{html.escape(a)}</div>
+          </details>"""
+        for q, a in page["faqs"]
+    )
+    related_html = "\n".join(
+        f"""          <a href="/{r['dir']}/{r['slug']}.html" class="card" style="gap:var(--s-75);">
+            <span class="caption-4 text-accent">{html.escape(r['category'])}</span>
+            <span class="title-3">{html.escape(r['h1'])}</span>
+          </a>"""
+        for r in related
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{page['lang']}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(page['meta_title'])}</title>
+  <meta name="description" content="{html.escape(page['meta_desc'])}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{html.escape(page['meta_title'])}">
+  <meta property="og:description" content="{html.escape(page['meta_desc'])}">
+  <meta property="og:image" content="{BASE_URL}/og-cover.svg">
+  <meta property="og:url" content="{canonical}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=1">
+  <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main-content">Skip to content</a>
+
+  <header class="nav-wrap">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5L12 4l9 7.5"/><path d="M6 10v9h12v-9"/>
+          </svg>
+        </span>
+        <span class="title-3">YardCurb</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link title-4">{html.escape(ui['nav_home'])}</a>
+        <a href="{studio_href}" class="nav-link title-4">{html.escape(ui['nav_studio'])}</a>
+        <a href="/#pricing" class="nav-link title-4">{html.escape(ui['nav_pricing'])}</a>
+        <a href="/tools/" class="nav-link title-4">{html.escape(ui['nav_all'])}</a>
+      </div>
+      <div class="nav-actions">
+        <a href="{studio_href}" class="btn btn-primary button-sm btn-pill">{html.escape(ui['cta_primary'])}</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge caption-4">
+          <span>{html.escape(page['category'])} · {html.escape(page['keyword'])}</span>
+        </div>
+        <h1 class="heading-1 hero-heading">{html.escape(page['h1'])}</h1>
+        <p class="body-3 hero-sub">{html.escape(page['lead'])}</p>
+
+        <div class="hero-cta-group">
+          <a href="{studio_href}" class="btn btn-primary button-md">{html.escape(ui['cta_primary'])}</a>
+          <span class="caption-2 text-muted">{html.escape(ui['cta_sub'])}</span>
+        </div>
+
+        <div class="hero-visual">
+          <div class="ba-slider" data-ba-slider>
+            <img src="/images/front-after.jpg" alt="{html.escape(page['h1'])}" class="ba-img">
+            <div class="ba-before-wrap" data-ba-before>
+              <img src="/images/front-before.jpg" alt="Original property photo before AI redesign" class="ba-img">
+            </div>
+            <div class="ba-handle" data-ba-handle aria-hidden="true">
+              <div class="ba-knob">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-tag ba-tag-before caption-3">{html.escape(ui['before'])}</span>
+            <span class="ba-tag ba-tag-after caption-3">{html.escape(ui['after'])}</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" data-ba-range aria-label="Before and after comparison">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card">
+          <h2 class="heading-5">{html.escape(ui['included_title'])}</h2>
+          <ul class="price-list">
+{highlights_html}
+          </ul>
+          <a href="{studio_href}" class="btn btn-primary button-md" style="margin-top:auto;align-self:flex-start;">{html.escape(ui['cta_primary'])}</a>
+        </article>
+
+        <article class="card">
+          <h2 class="heading-5">{html.escape(ui['budget_title'])}</h2>
+          <div style="display:flex;flex-direction:column;gap:var(--s-200);">
+            <div class="plan-box">
+              <span class="caption-4 text-muted">DIY materials range</span>
+              <span class="heading-4 mono-data text-accent">{html.escape(page['diy_range'])}</span>
+            </div>
+            <div class="plan-box">
+              <span class="caption-4 text-muted">Pro install range</span>
+              <span class="heading-4 mono-data">{html.escape(page['pro_range'])}</span>
+            </div>
+          </div>
+          <p class="caption-2 text-muted">Planning ranges vary by square footage, hardscape stone grade, and local contractor rates.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="heading-3">{html.escape(ui['faq_title'])}</h2>
+        </div>
+        <div class="faq-list">
+{faqs_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="heading-4">{html.escape(ui['related_title'])}</h2>
+        </div>
+        <div class="grid-3">
+{related_html}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom caption-4">
+      <a href="/">{html.escape(ui['back_home'])}</a>
+      <div style="display:flex;gap:var(--s-200);">
+        <a href="/tools/">{html.escape(ui['nav_all'])}</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=1"></script>
+</body>
+</html>
+"""
+
+
+def render_hub() -> str:
+    groups = {}
+    for p in PAGES:
+        groups.setdefault(p["category"], []).append(p)
+
+    sections = []
+    for cat, items in groups.items():
+        cards = "\n".join(
+            f"""        <a href="/{p['dir']}/{p['slug']}.html" class="card" style="gap:var(--s-75);">
+          <span class="caption-4 mono-data text-accent">{html.escape(p['keyword'])}</span>
+          <h3 class="heading-6">{html.escape(p['h1'])}</h3>
+          <p class="body-6 text-secondary">{html.escape(p['lead'])}</p>
+        </a>"""
+            for p in items
+        )
+        sections.append(
+            f"""      <div style="margin-bottom:var(--s-600);">
+        <h2 class="heading-4" style="margin-bottom:var(--s-300);">{html.escape(cat)}</h2>
+        <div class="grid-3">
+{cards}
+        </div>
+      </div>"""
+        )
+
+    body_sections = "\n".join(sections)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All 28 AI Yard, Patio and Exterior Visualizer Tools | YardCurb</title>
+  <meta name="description" content="Browse all 28 structure locked YardCurb outdoor AI presets across English, German, French, and Japanese.">
+  <link rel="canonical" href="{BASE_URL}/tools/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=1">
+</head>
+<body>
+  <main class="container section">
+    <a href="/" class="btn btn-secondary button-sm" style="margin-bottom:var(--s-400);">Back to YardCurb studio</a>
+    <div class="section-header">
+      <span class="caption-3 mono-data text-accent">28 SPECIALTY PRESETS · EN / DE / FR / JA</span>
+      <h1 class="heading-2">All outdoor and exterior AI tools</h1>
+      <p class="body-3 text-secondary">Every tool opens directly in the YardCurb studio with structure locking and climate plant matching pre configured.</p>
+    </div>
+{body_sections}
+  </main>
+</body>
+</html>
+"""
+
+
+def build():
+    urls = [f"{BASE_URL}/", f"{BASE_URL}/tools/", f"{BASE_URL}/privacy.html", f"{BASE_URL}/terms.html"]
+
+    for i, page in enumerate(PAGES):
+        out_dir = WEB_DIR / page["dir"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        same_lang = [p for p in PAGES if p["lang"] == page["lang"] and p["slug"] != page["slug"]]
+        related = (same_lang + [p for p in PAGES if p["slug"] != page["slug"]])[:3]
+        out_file = out_dir / f"{page['slug']}.html"
+        out_file.write_text(render_page(page, related), encoding="utf-8")
+        urls.append(f"{BASE_URL}/{page['dir']}/{page['slug']}.html")
+
+    # Hub index
+    (WEB_DIR / "tools").mkdir(parents=True, exist_ok=True)
+    (WEB_DIR / "tools" / "index.html").write_text(render_hub(), encoding="utf-8")
+
+    # Sitemap
+    sitemap_entries = "\n".join(
+        f"  <url><loc>{u}</loc><changefreq>weekly</changefreq></url>" for u in urls
+    )
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{sitemap_entries}\n"
+        "</urlset>\n"
+    )
+    (WEB_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    # robots.txt
+    robots = f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n"
+    (WEB_DIR / "robots.txt").write_text(robots, encoding="utf-8")
+
+    # llms.txt (GEO / AI search summary)
+    llms_lines = [
+        "# YardCurb",
+        "",
+        "> Structure locked AI yard, patio, and house exterior visualizer with climate matched plant lists, DIY vs contractor budget ranges, and one time credit packs (no subscriptions).",
+        "",
+        "## Key facts",
+        "- Pricing: 2 free renders (no card), $9 for 15 renders, $19 for 45 renders, $49 for 150 commercial renders. Credits never expire.",
+        "- Reroll policy: 1 free structure reroll per render if roofline, windows, or fences shift.",
+        "- Climate plans: Maps US ZIP codes and international cities to hardiness zones with plant names and DIY/pro cost estimates.",
+        "",
+        "## Pages",
+    ]
+    for p in PAGES:
+        llms_lines.append(f"- [{p['h1']}]({BASE_URL}/{p['dir']}/{p['slug']}.html): {p['meta_desc']}")
+    (WEB_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    print(f"Generated {len(PAGES)} pSEO pages, tools hub, sitemap.xml ({len(urls)} URLs), robots.txt, and llms.txt.")
+
+
+if __name__ == "__main__":
+    build()

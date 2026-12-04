@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yardcurb",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SITE_NAME": "YardCurb",
+    "SITE_URL": "https://yardcurb.app",
+    "FREE_CREDITS": "2",
+    "FAL_MODEL": "fal-ai/flux-pro/kontext",
+    "GEMINI_MODEL": "gemini-2.5-flash"
+  }
+  // Uncomment after running:
+  //   npx wrangler d1 create yardcurb-db
+  //   npx wrangler r2 bucket create yardcurb-media
+  //
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "yardcurb-db",
+  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA",
+  //     "bucket_name": "yardcurb-media"
+  //   }
+  // ]
+}

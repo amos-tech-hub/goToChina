@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F8F7F4"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#FFFFFF" stroke="#E4E2DC" stroke-width="2"/>
+  <rect x="96" y="104" width="52" height="52" rx="12" fill="#1F5E3B"/>
+  <path d="M108 132L122 118L136 132" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M113 129V142H131V129" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164" y="139" fill="#141413" font-family="Geist, sans-serif" font-size="30" font-weight="600">YardCurb</text>
+  <text x="96" y="256" fill="#141413" font-family="Geist, sans-serif" font-size="60" font-weight="600">Redesign your yard and exterior</text>
+  <text x="96" y="328" fill="#52524E" font-family="Geist, sans-serif" font-size="60" font-weight="600">without breaking the house</text>
+  <text x="96" y="408" fill="#52524E" font-family="Geist, sans-serif" font-size="26" font-weight="400">Structure locked AI renders plus climate zone plant and budget lists.</text>
+  <rect x="96" y="468" width="290" height="56" rx="12" fill="#1F5E3B"/>
+  <text x="128" y="504" fill="#FFFFFF" font-family="Geist, sans-serif" font-size="22" font-weight="600">Pay once. No subscription.</text>
+</svg>

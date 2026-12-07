@@ -34,7 +34,10 @@ const env = {
       const url = new URL(req.url);
       let rel = decodeURIComponent(url.pathname);
       if (rel.endsWith("/")) rel += "index.html";
-      const filePath = path.join(WEB_DIR, rel);
+      let filePath = path.join(WEB_DIR, rel);
+      if (!fs.existsSync(filePath) && fs.existsSync(filePath + ".html")) {
+        filePath = filePath + ".html";
+      }
       if (!filePath.startsWith(WEB_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         const notFound = path.join(WEB_DIR, "404.html");
         return new Response(fs.readFileSync(notFound), {

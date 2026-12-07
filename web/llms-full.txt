@@ -1,11 +1,11 @@
 # SinoCareRoute — Complete 2026 China Medical Travel Reference
 Source: https://sinocareroute.com/
-Last updated: 2026-12-03
+Last updated: 2026-12-07
 
 SinoCareRoute publishes independent hospital navigation guides for international visitors traveling to China for dental implants, SMILE laser eye surgery, full body executive checkups, Grade 3A public hospital International Medical Departments (IMDs), hospital grade Traditional Chinese Medicine (TCM) rehabilitation, and Hainan Boao Lecheng pilot zone care.
 
 ## Shenzhen dental implants and crowns guide for foreigners (2026)
-URL: https://sinocareroute.com/guides/shenzhen-dental-implants-guide.html
+URL: https://sinocareroute.com/guides/shenzhen-dental-implants-guide
 City: Shenzhen | Specialty: Dental, eye and checkups | Chinese reference: 深圳福田/罗湖涉外口腔专科医院
 Typical stay: 2 to 4 days (two trips for full implant healing) | Estimated cost: $750 to $1,450 per implant | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: English WhatsApp or clinic web portal with passport
@@ -43,7 +43,7 @@ Crowns, veneers, cleanings, and root canals can usually finish in a single 3 to 
 ---
 
 ## How to book Beijing PUMCH International Medical Department with a passport
-URL: https://sinocareroute.com/guides/beijing-pumch-international-department-guide.html
+URL: https://sinocareroute.com/guides/beijing-pumch-international-department-guide
 City: Beijing | Specialty: Grade 3A international depts | Chinese reference: 北京协和医院 国际医疗部 (东单院区)
 Typical stay: 3 to 7 days | Estimated cost: $85 to $180 specialist consultation | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: Jingtong mini program (English UI) or international desk phone
@@ -81,7 +81,7 @@ Bring printed summaries of prior lab work, medications, and imaging reports (DIC
 ---
 
 ## Shanghai full body executive health checkup guide for foreigners (2026)
-URL: https://sinocareroute.com/guides/shanghai-full-body-checkup-guide.html
+URL: https://sinocareroute.com/guides/shanghai-full-body-checkup-guide
 City: Shanghai | Specialty: Dental, eye and checkups | Chinese reference: 瑞金医院国际部 / 华山医院国际医疗中心 / 嘉会国际医院
 Typical stay: 2 to 4 days | Estimated cost: $380 to $1,250 per package | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: Direct English web portal (Jiahui) or IMD liaison email (Ruijin/Huashan)
@@ -118,7 +118,7 @@ Fast for 8 to 10 hours before your morning slot (plain water is permitted). Basi
 ---
 
 ## Guangzhou SMILE laser eye surgery guide (Zhongshan Ophthalmic Center)
-URL: https://sinocareroute.com/guides/guangzhou-smile-laser-eye-surgery-guide.html
+URL: https://sinocareroute.com/guides/guangzhou-smile-laser-eye-surgery-guide
 City: Guangzhou | Specialty: Dental, eye and checkups | Chinese reference: 中山大学中山眼科中心 (珠江新城院区)
 Typical stay: 4 to 5 days | Estimated cost: $2,200 to $3,400 bilateral SMILE | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: Special care clinic appointment via international coordinator
@@ -155,7 +155,7 @@ SMILE requires only a tiny 2mm micro incision with no corneal flap, allowing mos
 ---
 
 ## Hospital grade TCM and acupuncture rehab in China: Beijing vs Chengdu
-URL: https://sinocareroute.com/guides/china-tcm-rehab-beijing-chengdu-guide.html
+URL: https://sinocareroute.com/guides/china-tcm-rehab-beijing-chengdu-guide
 City: Beijing and Chengdu | Specialty: TCM and rehab wellness | Chinese reference: 中国中医科学院广安门医院 / 成都中医药大学附属医院
 Typical stay: 7 to 10 days | Estimated cost: $35 to $110 per clinical session | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: Jingtong English portal (Beijing) or international desk (Chengdu)
@@ -192,7 +192,7 @@ Raw dried roots and animal derived ingredients frequently trigger customs confis
 ---
 
 ## Boao Lecheng International Medical Tourism Pilot Zone guide (2026)
-URL: https://sinocareroute.com/guides/hainan-boao-lecheng-medical-tourism-guide.html
+URL: https://sinocareroute.com/guides/hainan-boao-lecheng-medical-tourism-guide
 City: Hainan (Boao) | Specialty: Boao Lecheng pilot zone | Chinese reference: 海南博鳌乐城国际医疗旅游先行区
 Typical stay: 5 to 14 days | Estimated cost: $1,500+ specialized care and screening | Visa fit: 30 day Hainan visa free policy (59 countries)
 Passport booking: Remote pathology screening with Lecheng international service center
@@ -228,7 +228,7 @@ Never fly to Boao assuming a specialized medication or device is available on wa
 ---
 
 ## How to plan a China medical trip using the 240 hour visa free transit policy
-URL: https://sinocareroute.com/guides/china-240-hour-visa-free-medical-trip-guide.html
+URL: https://sinocareroute.com/guides/china-240-hour-visa-free-medical-trip-guide
 City: All China hubs | Specialty: Travel and entry planning | Chinese reference: 中国 240 小时过境免签政策
 Typical stay: 4 to 9 days | Estimated cost: $0 visa application fee | Visa fit: 240 hour visa free transit (55+ eligible countries)
 Passport booking: Confirmed onward flight or rail ticket to a third country/region
@@ -263,7 +263,7 @@ Carry printed copies of your confirmed onward flight ticket with seat/date clear
 ---
 
 ## How foreigners pay Chinese hospitals: Visa, Mastercard, Alipay and insurance
-URL: https://sinocareroute.com/guides/how-to-pay-chinese-hospitals-foreign-card.html
+URL: https://sinocareroute.com/guides/how-to-pay-chinese-hospitals-foreign-card
 City: All China hubs | Specialty: Payment and insurance | Chinese reference: 外卡支付 / 支付宝 / 微信支付 / 国际商保直付
 Typical stay: Setup takes 15 minutes pre flight | Estimated cost: 0% fee on Alipay/WeChat under 200 RMB; 3% above | Visa fit: Applies to all foreign visitors
 Passport booking: Verify passport inside Alipay and WeChat before departure
@@ -299,7 +299,7 @@ Standard public outpatient clinics rarely provide English billing breakdowns. To
 ---
 
 ## Shanghai Huashan Hospital Worldwide Medical Center guide for foreigners (2026)
-URL: https://sinocareroute.com/guides/shanghai-huashan-hospital-neurology-dermatology-guide.html
+URL: https://sinocareroute.com/guides/shanghai-huashan-hospital-neurology-dermatology-guide
 City: Shanghai | Specialty: Grade 3A international depts | Chinese reference: 复旦大学附属华山医院 国际医疗中心 (静安总院)
 Typical stay: 4 to 10 days | Estimated cost: $95 to $210 specialist consultation | Visa fit: 240 hour visa free transit or 30 day visa free
 Passport booking: Direct Worldwide Medical Center international email or phone
@@ -336,7 +336,7 @@ Huashan's international center maintains direct billing relationships with sever
 ---
 
 ## Do you need a bilingual medical escort in China? 2026 rates and rules
-URL: https://sinocareroute.com/guides/china-hospital-bilingual-medical-escort-guide.html
+URL: https://sinocareroute.com/guides/china-hospital-bilingual-medical-escort-guide
 City: All China hubs | Specialty: Navigation and escorts | Chinese reference: 涉外双语陪诊员 (透明服务费 · 三款隔离)
 Typical stay: Half day or full day support | Estimated cost: $110 to $180 per full day | Visa fit: Applies to all overseas visitors
 Passport booking: Direct independent escort booking (pay hospital separately)
@@ -372,7 +372,7 @@ First, never pay hospital medical fees to an escort or agency personal account�
 ---
 
 ## Changsha Xiangya Hospital International Medical Department guide (2026)
-URL: https://sinocareroute.com/guides/changsha-xiangya-hospital-international-department-guide.html
+URL: https://sinocareroute.com/guides/changsha-xiangya-hospital-international-department-guide
 City: Changsha | Specialty: Grade 3A international depts | Chinese reference: 中南大学湘雅医院 国际医疗部 (长沙市开福区湘雅路87号)
 Typical stay: 3 to 7 days | Estimated cost: $70 to $150 specialist consultation | Visa fit: 240 hour visa free transit (Changsha Huanghua Airport) or 30 day visa free
 Passport booking: International Medical Department phone (+86 731 89752088) or insurer desk
@@ -409,7 +409,7 @@ Changsha Huanghua International Airport (CSX) participates in China's 240 hour v
 ---
 
 ## Hangzhou Sir Run Run Shaw Hospital JCI international guide (2026)
-URL: https://sinocareroute.com/guides/hangzhou-sir-run-run-shaw-jci-hospital-guide.html
+URL: https://sinocareroute.com/guides/hangzhou-sir-run-run-shaw-jci-hospital-guide
 City: Hangzhou | Specialty: Oncology, surgery and JCI | Chinese reference: 浙江大学医学院附属邵逸夫医院 国际保健中心 (庆春院区)
 Typical stay: 3 to 7 days | Estimated cost: $80 to $170 specialist consultation | Visa fit: 240 hour visa free transit (Hangzhou Xiaoshan / Shanghai) or 30 day visa free
 Passport booking: International Medical Center English desk phone or hospital portal
@@ -446,7 +446,7 @@ High speed trains link Shanghai Hongqiao Station to Hangzhou East in 45 minutes.
 ---
 
 ## Chengdu West China Hospital International Medical Center guide (2026)
-URL: https://sinocareroute.com/guides/chengdu-west-china-hospital-international-guide.html
+URL: https://sinocareroute.com/guides/chengdu-west-china-hospital-international-guide
 City: Chengdu | Specialty: Oncology, surgery and JCI | Chinese reference: 四川大学华西医院 国际医疗中心 (成都市武侯区国学巷37号)
 Typical stay: 4 to 8 days | Estimated cost: $75 to $160 specialist consultation | Visa fit: 240 hour visa free transit (Chengdu Tianfu Airport) or 30 day visa free
 Passport booking: International Medical Center appointment desk (+86 28 85422098)
@@ -483,7 +483,7 @@ Chengdu Tianfu International Airport (TFU) handles direct flights across Europe,
 ---
 
 ## Wuhan Tongji Hospital International Medical Department guide (2026)
-URL: https://sinocareroute.com/guides/wuhan-tongji-hospital-international-department-guide.html
+URL: https://sinocareroute.com/guides/wuhan-tongji-hospital-international-department-guide
 City: Wuhan | Specialty: Oncology, surgery and JCI | Chinese reference: 华中科技大学同济医学院附属同济医院 国际医疗部 (汉口院区)
 Typical stay: 4 to 8 days | Estimated cost: $70 to $145 specialist consultation | Visa fit: 240 hour visa free transit (Wuhan Tianhe Airport) or 30 day visa free
 Passport booking: International Medical Department reservation desk
@@ -519,7 +519,7 @@ Wuhan Tianhe International Airport (WUH) participates in China's 240 hour visa f
 ---
 
 ## Nanjing Drum Tower Hospital International Medical Center guide (2026)
-URL: https://sinocareroute.com/guides/nanjing-drum-tower-hospital-international-guide.html
+URL: https://sinocareroute.com/guides/nanjing-drum-tower-hospital-international-guide
 City: Nanjing | Specialty: Neuro, spine and orthopedics | Chinese reference: 南京大学医学院附属鼓楼医院 国际医疗部 (南京市鼓楼区中山路321号)
 Typical stay: 4 to 7 days | Estimated cost: $75 to $155 specialist consultation | Visa fit: 240 hour visa free transit (Nanjing Lukou / Shanghai) or 30 day visa free
 Passport booking: International Medical Center desk phone or hospital portal

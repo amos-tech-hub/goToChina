@@ -569,6 +569,11 @@ export default {
       MEDIA: rawEnv.MEDIA || rawEnv.yardcurb_media,
     };
     const url = new URL(request.url);
+    // Consolidate www.yardcurb.app -> https://yardcurb.app with a permanent 301 redirect
+    if (url.hostname === "www.yardcurb.app") {
+      url.hostname = "yardcurb.app";
+      return Response.redirect(url.toString(), 301);
+    }
     const { pathname } = url;
 
     // 1. Public runtime config

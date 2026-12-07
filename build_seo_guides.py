@@ -749,7 +749,7 @@ def esc(text: str) -> str:
 
 
 def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
-    canonical = f"{BASE_URL}/guides/{guide['slug']}.html"
+    canonical = f"{BASE_URL}/guides/{guide['slug']}"
     img_rel, img_alt, location_addr = GUIDE_MEDIA[guide["slug"]]
     og_image = f"{BASE_URL}/{img_rel.lstrip('../')}"
     sw_url = (
@@ -797,7 +797,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "City playbooks", "item": f"{BASE_URL}/guides/index.html"},
+            {"@type": "ListItem", "position": 2, "name": "City playbooks", "item": f"{BASE_URL}/guides/"},
             {"@type": "ListItem", "position": 3, "name": guide["title"], "item": canonical},
         ],
     }
@@ -866,7 +866,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
     )
 
     related_html = "\n".join(
-        f"""          <a href="./{g['slug']}.html" class="card" style="gap:8px;">
+        f"""          <a href="/guides/{g['slug']}" class="card" style="gap:8px;">
             <span class="caption-3 text-accent">{esc(g['city'])}</span>
             <h3 class="title-3">{esc(g['title'])}</h3>
             <span class="caption-4 text-muted">Read playbook</span>
@@ -913,18 +913,18 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
 
   <header class="nav-wrapper">
     <nav class="nav-bar" aria-label="Primary navigation">
-      <a href="../index.html" class="nav-brand">
+      <a href="/" class="nav-brand">
         <img src="../favicon.svg" alt="SinoCareRoute mark" width="28" height="28">
         <span class="title-3">SinoCareRoute</span>
       </a>
       <div class="nav-links">
-        <a href="../index.html#guides" class="nav-link title-4">Hospital directory</a>
-        <a href="./index.html" class="nav-link title-4" aria-current="page">City playbooks</a>
-        <a href="../index.html#planner" class="nav-link title-4">Route planner</a>
-        <a href="../index.html#faq" class="nav-link title-4">FAQ</a>
+        <a href="/#guides" class="nav-link title-4">Hospital directory</a>
+        <a href="/guides/" class="nav-link title-4" aria-current="page">City playbooks</a>
+        <a href="/#planner" class="nav-link title-4">Route planner</a>
+        <a href="/#faq" class="nav-link title-4">FAQ</a>
       </div>
       <div class="nav-actions">
-        <a href="../index.html#custom-route" class="btn btn-primary button-sm">Get custom route</a>
+        <a href="/#custom-route" class="btn btn-primary button-sm">Get custom route</a>
       </div>
     </nav>
   </header>
@@ -933,9 +933,9 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
     <div class="container" style="max-width:860px;display:flex;flex-direction:column;gap:40px;">
       <!-- Breadcrumbs -->
       <nav aria-label="Breadcrumb" class="caption-2 text-muted" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <a href="../index.html" class="footer-link">Home</a>
+        <a href="/" class="footer-link">Home</a>
         <span>/</span>
-        <a href="./index.html" class="footer-link">City playbooks</a>
+        <a href="/guides/" class="footer-link">City playbooks</a>
         <span>/</span>
         <span style="color:var(--ink-primary);">{esc(guide['city'])}</span>
       </nav>
@@ -1079,7 +1079,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
         <h2 class="heading-4">Request a custom route or bilingual escort in {esc(guide['city'])}</h2>
         <p class="body-3 text-secondary">Share your preferred dates and specialty. We match you with independent bilingual escorts or accredited clinics at zero markup on hospital bills.</p>
         <div>
-          <a href="../index.html#custom-route" class="btn btn-primary button-md">Request custom route</a>
+          <a href="/#custom-route" class="btn btn-primary button-md">Request custom route</a>
         </div>
       </section>
 
@@ -1101,10 +1101,10 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
           <p class="caption-2 text-secondary">Informational medical travel guides for international visitors to China. Not a hospital or clinical provider. Affiliate disclosure: outbound hotel, eSIM, and travel insurance links may earn a commission at no extra cost to you.</p>
         </div>
         <div class="footer-links caption-1">
-          <a href="../index.html" class="footer-link">Home</a>
-          <a href="./index.html" class="footer-link">All playbooks</a>
-          <a href="../privacy.html" class="footer-link">Privacy policy</a>
-          <a href="../terms.html" class="footer-link">Terms and disclaimer</a>
+          <a href="/" class="footer-link">Home</a>
+          <a href="/guides/" class="footer-link">All playbooks</a>
+          <a href="/privacy" class="footer-link">Privacy policy</a>
+          <a href="/terms" class="footer-link">Terms and disclaimer</a>
         </div>
       </div>
     </div>
@@ -1116,7 +1116,7 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
 
 def render_guides_hub(all_guides: list[dict]) -> str:
     cards_html = "\n".join(
-        f"""        <a href="./{g['slug']}.html" class="card" style="justify-content:space-between;padding:16px;">
+        f"""        <a href="/guides/{g['slug']}" class="card" style="justify-content:space-between;padding:16px;">
           <div style="display:flex;flex-direction:column;gap:12px;">
             <figure class="hospital-media" style="margin:0;">
               <img src="{esc(GUIDE_MEDIA[g['slug']][0])}" alt="{esc(GUIDE_MEDIA[g['slug']][1])}" loading="lazy" decoding="async">
@@ -1139,8 +1139,8 @@ def render_guides_hub(all_guides: list[dict]) -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>China Medical Travel City &amp; Specialty Playbooks (2026) | SinoCareRoute</title>
-  <meta name="description" content="Browse 8 detailed 2026 playbooks covering Shenzhen dental implants, Beijing PUMCH booking, Shanghai health checkups, Guangzhou SMILE eye surgery, TCM rehab, Boao Lecheng, 240 hour visa free transit, and hospital payments.">
-  <link rel="canonical" href="{BASE_URL}/guides/index.html">
+  <meta name="description" content="Browse 15 detailed 2026 playbooks covering Shenzhen dental implants, Beijing PUMCH booking, Shanghai health checkups, Hangzhou JCI hospital, Chengdu West China, Changsha Xiangya, Wuhan Tongji, Nanjing Drum Tower, Guangzhou SMILE eye surgery, TCM rehab, and Boao Lecheng.">
+  <link rel="canonical" href="{BASE_URL}/guides/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1154,18 +1154,18 @@ def render_guides_hub(all_guides: list[dict]) -> str:
 
   <header class="nav-wrapper">
     <nav class="nav-bar" aria-label="Primary navigation">
-      <a href="../index.html" class="nav-brand">
+      <a href="/" class="nav-brand">
         <img src="../favicon.svg" alt="SinoCareRoute mark" width="28" height="28">
         <span class="title-3">SinoCareRoute</span>
       </a>
       <div class="nav-links">
-        <a href="../index.html#guides" class="nav-link title-4">Hospital directory</a>
-        <a href="./index.html" class="nav-link title-4" aria-current="page">City playbooks</a>
-        <a href="../index.html#planner" class="nav-link title-4">Route planner</a>
-        <a href="../index.html#faq" class="nav-link title-4">FAQ</a>
+        <a href="/#guides" class="nav-link title-4">Hospital directory</a>
+        <a href="/guides/" class="nav-link title-4" aria-current="page">City playbooks</a>
+        <a href="/#planner" class="nav-link title-4">Route planner</a>
+        <a href="/#faq" class="nav-link title-4">FAQ</a>
       </div>
       <div class="nav-actions">
-        <a href="../index.html#custom-route" class="btn btn-primary button-sm">Get custom route</a>
+        <a href="/#custom-route" class="btn btn-primary button-sm">Get custom route</a>
       </div>
     </nav>
   </header>
@@ -1191,9 +1191,9 @@ def render_guides_hub(all_guides: list[dict]) -> str:
       <div class="footer-grid">
         <span class="title-3">SinoCareRoute</span>
         <div class="footer-links caption-1">
-          <a href="../index.html" class="footer-link">Home</a>
-          <a href="../privacy.html" class="footer-link">Privacy policy</a>
-          <a href="../terms.html" class="footer-link">Terms and disclaimer</a>
+          <a href="/" class="footer-link">Home</a>
+          <a href="/privacy" class="footer-link">Privacy policy</a>
+          <a href="/terms" class="footer-link">Terms and disclaimer</a>
         </div>
       </div>
     </div>
@@ -1206,13 +1206,13 @@ def render_guides_hub(all_guides: list[dict]) -> str:
 def write_sitemap_and_robots(all_guides: list[dict]):
     entries = [
         (f"{BASE_URL}/", "weekly", "1.0"),
-        (f"{BASE_URL}/guides/index.html", "weekly", "0.9"),
+        (f"{BASE_URL}/guides/", "weekly", "0.9"),
     ] + [
-        (f"{BASE_URL}/guides/{g['slug']}.html", "monthly", "0.8")
+        (f"{BASE_URL}/guides/{g['slug']}", "monthly", "0.8")
         for g in all_guides
     ] + [
-        (f"{BASE_URL}/privacy.html", "yearly", "0.3"),
-        (f"{BASE_URL}/terms.html", "yearly", "0.3"),
+        (f"{BASE_URL}/privacy", "yearly", "0.3"),
+        (f"{BASE_URL}/terms", "yearly", "0.3"),
     ]
 
     sitemap_entries = "\n".join(
@@ -1271,14 +1271,14 @@ def write_llms_files(all_guides: list[dict]):
         "",
         "## Core Pages",
         f"- [Home & Interactive Hospital Directory]({BASE_URL}/): Filter verified Chinese hospitals by specialty and city, generate day by day routes, and request bilingual escorts.",
-        f"- [All City & Specialty Playbooks]({BASE_URL}/guides/index.html): Complete hub of 8 long form 2026 guides.",
+        f"- [All City & Specialty Playbooks]({BASE_URL}/guides/): Complete hub of 15 long form 2026 guides.",
         f"- [Full Citation Knowledge Base]({BASE_URL}/llms-full.txt): Complete plain text Markdown reference of all costs, booking channels, and FAQs.",
         "",
         "## City & Specialty Playbooks",
     ]
     for g in all_guides:
         index_lines.append(
-            f"- [{g['title']}]({BASE_URL}/guides/{g['slug']}.html): {g['city']} | {g['cost']} | {g['stay']}."
+            f"- [{g['title']}]({BASE_URL}/guides/{g['slug']}): {g['city']} | {g['cost']} | {g['stay']}."
         )
 
     (WEB_DIR / "llms.txt").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
@@ -1287,14 +1287,14 @@ def write_llms_files(all_guides: list[dict]):
     full_lines = [
         "# SinoCareRoute — Complete 2026 China Medical Travel Reference",
         f"Source: {BASE_URL}/",
-        "Last updated: 2026-12-03",
+        "Last updated: 2026-12-07",
         "",
         "SinoCareRoute publishes independent hospital navigation guides for international visitors traveling to China for dental implants, SMILE laser eye surgery, full body executive checkups, Grade 3A public hospital International Medical Departments (IMDs), hospital grade Traditional Chinese Medicine (TCM) rehabilitation, and Hainan Boao Lecheng pilot zone care.",
         "",
     ]
     for g in all_guides:
         full_lines.append(f"## {g['title']}")
-        full_lines.append(f"URL: {BASE_URL}/guides/{g['slug']}.html")
+        full_lines.append(f"URL: {BASE_URL}/guides/{g['slug']}")
         full_lines.append(f"City: {g['city']} | Specialty: {g['track']} | Chinese reference: {g['chinese_names']}")
         full_lines.append(f"Typical stay: {g['stay']} | Estimated cost: {g['cost']} | Visa fit: {g['visa']}")
         full_lines.append(f"Passport booking: {g['booking']}")

@@ -26,32 +26,32 @@ LASTMOD = date.today().isoformat()
 # Multilingual hreflang clusters linking equivalent EN / DE / FR / JA pages
 HREFLANG_CLUSTERS = {
     "front-yard": {
-        "en": "/tools/curb-appeal-ai.html",
-        "de": "/de/vorgarten-gestalten-ki.html",
-        "fr": "/fr/amenagement-jardin-ia.html",
-        "ja": "/ja/gaikou-simulation-ai.html",
+        "en": "/tools/curb-appeal-ai",
+        "de": "/de/vorgarten-gestalten-ki",
+        "fr": "/fr/amenagement-jardin-ia",
+        "ja": "/ja/gaikou-simulation-ai",
     },
     "exterior-paint": {
-        "en": "/tools/exterior-paint-visualizer.html",
-        "de": "/de/hausfassade-streichen-simulator-ki.html",
-        "fr": "/fr/simulation-facade-maison-ia.html",
-        "ja": "/ja/gaiheki-tosou-simulation-ai.html",
+        "en": "/tools/exterior-paint-visualizer",
+        "de": "/de/hausfassade-streichen-simulator-ki",
+        "fr": "/fr/simulation-facade-maison-ia",
+        "ja": "/ja/gaiheki-tosou-simulation-ai",
     },
     "backyard": {
-        "en": "/tools/backyard-fire-pit-design.html",
-        "de": "/de/garten-planer-ki.html",
-        "fr": "/fr/amenagement-jardin-ia.html",
-        "ja": "/ja/niwa-design-ai.html",
+        "en": "/tools/backyard-fire-pit-design",
+        "de": "/de/garten-planer-ki",
+        "fr": "/fr/amenagement-jardin-ia",
+        "ja": "/ja/niwa-design-ai",
     },
     "patio": {
-        "en": "/tools/small-patio-makeover.html",
-        "de": "/de/terrasse-umgestalten-ki.html",
-        "fr": "/fr/plan-terrasse-ia.html",
-        "ja": "/ja/wood-deck-simulation-ai.html",
+        "en": "/tools/small-patio-makeover",
+        "de": "/de/terrasse-umgestalten-ki",
+        "fr": "/fr/plan-terrasse-ia",
+        "ja": "/ja/wood-deck-simulation-ai",
     },
     "low-maintenance": {
-        "en": "/tools/low-maintenance-garden.html",
-        "fr": "/fr/jardin-sans-entretien-ia.html",
+        "en": "/tools/low-maintenance-garden",
+        "fr": "/fr/jardin-sans-entretien-ia",
     },
 }
 
@@ -719,7 +719,7 @@ PAGES = [
 
 def render_page(page: dict, related: list[dict]) -> str:
     ui = LOCALE_UI[page["lang"]]
-    url_path = f"/{page['dir']}/{page['slug']}.html"
+    url_path = f"/{page['dir']}/{page['slug']}"
     canonical = f"{BASE_URL}{url_path}"
     preset = page["preset"]
     studio_href = (
@@ -799,7 +799,7 @@ def render_page(page: dict, related: list[dict]) -> str:
         for q, a in page["faqs"]
     )
     related_html = "\n".join(
-        f"""          <a href="/{r['dir']}/{r['slug']}.html" class="card" style="gap:var(--s-75);">
+        f"""          <a href="/{r['dir']}/{r['slug']}" class="card" style="gap:var(--s-75);">
             <span class="caption-4 text-accent">{html.escape(r['category'])}</span>
             <span class="title-3">{html.escape(r['h1'])}</span>
           </a>"""
@@ -851,12 +851,12 @@ def render_page(page: dict, related: list[dict]) -> str:
       </a>
       <div class="nav-links">
         <a href="/" class="nav-link title-4">{html.escape(ui['nav_home'])}</a>
-        <a href="{studio_href}" class="nav-link title-4">{html.escape(ui['nav_studio'])}</a>
+        <a href="{studio_href}" rel="nofollow" class="nav-link title-4">{html.escape(ui['nav_studio'])}</a>
         <a href="/#pricing" class="nav-link title-4">{html.escape(ui['nav_pricing'])}</a>
         <a href="/tools/" class="nav-link title-4">{html.escape(ui['nav_all'])}</a>
       </div>
       <div class="nav-actions">
-        <a href="{studio_href}" class="btn btn-primary button-sm btn-pill">{html.escape(ui['cta_primary'])}</a>
+        <a href="{studio_href}" rel="nofollow" class="btn btn-primary button-sm btn-pill">{html.escape(ui['cta_primary'])}</a>
       </div>
     </nav>
   </header>
@@ -871,7 +871,7 @@ def render_page(page: dict, related: list[dict]) -> str:
         <p class="body-3 hero-sub">{html.escape(page['lead'])}</p>
 
         <div class="hero-cta-group">
-          <a href="{studio_href}" class="btn btn-primary button-md">{html.escape(ui['cta_primary'])}</a>
+          <a href="{studio_href}" rel="nofollow" class="btn btn-primary button-md">{html.escape(ui['cta_primary'])}</a>
           <span class="caption-2 text-muted">{html.escape(ui['cta_sub'])}</span>
         </div>
 
@@ -903,7 +903,7 @@ def render_page(page: dict, related: list[dict]) -> str:
           <ul class="price-list">
 {highlights_html}
           </ul>
-          <a href="{studio_href}" class="btn btn-primary button-md" style="margin-top:auto;align-self:flex-start;">{html.escape(ui['cta_primary'])}</a>
+          <a href="{studio_href}" rel="nofollow" class="btn btn-primary button-md" style="margin-top:auto;align-self:flex-start;">{html.escape(ui['cta_primary'])}</a>
         </article>
 
         <article class="card">
@@ -952,8 +952,8 @@ def render_page(page: dict, related: list[dict]) -> str:
       <div style="display:flex;gap:var(--s-200);flex-wrap:wrap;">
         <a href="mailto:support@yardcurb.app">support@yardcurb.app</a>
         <a href="/tools/">{html.escape(ui['nav_all'])}</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </div>
     </div>
   </footer>
@@ -972,7 +972,7 @@ def render_hub() -> str:
     sections = []
     for cat, items in groups.items():
         cards = "\n".join(
-            f"""        <a href="/{p['dir']}/{p['slug']}.html" class="card" style="gap:var(--s-75);">
+            f"""        <a href="/{p['dir']}/{p['slug']}" class="card" style="gap:var(--s-75);">
           <span class="caption-4 mono-data text-accent">{html.escape(p['keyword'])}</span>
           <h3 class="heading-6">{html.escape(p['h1'])}</h3>
           <p class="body-6 text-secondary">{html.escape(p['lead'])}</p>
@@ -1041,9 +1041,9 @@ def build():
         (f"{BASE_URL}/tools/", "0.9", "weekly"),
     ]
     for p in PAGES:
-        sitemap_rows.append((f"{BASE_URL}/{p['dir']}/{p['slug']}.html", "0.85", "weekly"))
-    sitemap_rows.append((f"{BASE_URL}/privacy.html", "0.3", "monthly"))
-    sitemap_rows.append((f"{BASE_URL}/terms.html", "0.3", "monthly"))
+        sitemap_rows.append((f"{BASE_URL}/{p['dir']}/{p['slug']}", "0.85", "weekly"))
+    sitemap_rows.append((f"{BASE_URL}/privacy", "0.3", "monthly"))
+    sitemap_rows.append((f"{BASE_URL}/terms", "0.3", "monthly"))
 
     sitemap_entries = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
@@ -1103,7 +1103,7 @@ def build():
         "## Specialty Tool Pages (EN / DE / FR / JA)",
     ]
     for p in PAGES:
-        llms_lines.append(f"- [{p['h1']}]({BASE_URL}/{p['dir']}/{p['slug']}.html): {p['meta_desc']}")
+        llms_lines.append(f"- [{p['h1']}]({BASE_URL}/{p['dir']}/{p['slug']}): {p['meta_desc']}")
     (WEB_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
     # llms-full.txt (comprehensive GEO citation corpus for ChatGPT Search, Perplexity, Claude, AI Overviews)
@@ -1145,7 +1145,7 @@ def build():
     ]
     for p in PAGES:
         full_lines.append(f"### {p['h1']} ({p['lang'].upper()})")
-        full_lines.append(f"- URL: {BASE_URL}/{p['dir']}/{p['slug']}.html")
+        full_lines.append(f"- URL: {BASE_URL}/{p['dir']}/{p['slug']}")
         full_lines.append(f"- Target query: {p['keyword']}")
         full_lines.append(f"- Summary: {p['lead']}")
         full_lines.append(f"- Typical DIY range: {p['diy_range']} | Pro install range: {p['pro_range']}")

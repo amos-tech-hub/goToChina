@@ -537,10 +537,10 @@ export const ROUTE_TEMPLATES = {
     affiliates: [
       {
         category: "Stay near the hospital",
-        title: "Hotels and airport transfers near Shenzhen Futian and Shanghai Jingan clinics",
-        detail: "Compare refundable rooms and English airport pickups on Klook.",
-        cta: "Check Klook stays",
-        url: "https://klook.tpo.li/57s2PZEy",
+        title: "Hotels near Shenzhen Futian and Shanghai Jingan clinics",
+        detail: "Compare refundable rooms with English front desks on Trip.com.",
+        cta: "Check Trip.com hotels",
+        url: "https://www.trip.com/t/AL6lwznJTX2",
         tag: "Affiliate partner",
       },
       {
@@ -595,10 +595,10 @@ export const ROUTE_TEMPLATES = {
     affiliates: [
       {
         category: "Stay near the hospital",
-        title: "Walkable hotels and transfers near PUMCH (Wangfujing) and Huashan (Jingan)",
-        detail: "Minimize taxi time for early morning fasting lab appointments via Klook.",
-        cta: "Browse Klook hotels",
-        url: "https://klook.tpo.li/57s2PZEy",
+        title: "Walkable hotels near PUMCH (Wangfujing), Huashan (Jingan), and Xiangya",
+        detail: "Minimize taxi time for early morning fasting lab appointments via Trip.com.",
+        cta: "Browse Trip.com hotels",
+        url: "https://www.trip.com/t/AL6lwznJTX2",
         tag: "Affiliate partner",
       },
       {
@@ -653,10 +653,10 @@ export const ROUTE_TEMPLATES = {
     affiliates: [
       {
         category: "Recovery stays",
-        title: "Quiet hotels and rail transfers near Chengdu and Beijing TCM hospitals",
-        detail: "Select calm rooms close to hospital metro lines for daily morning sessions on Klook.",
-        cta: "Explore Klook stays",
-        url: "https://klook.tpo.li/57s2PZEy",
+        title: "Quiet hotels near Chengdu and Beijing TCM hospitals",
+        detail: "Select calm rooms close to hospital metro lines for daily morning sessions on Trip.com.",
+        cta: "Explore Trip.com stays",
+        url: "https://www.trip.com/t/AL6lwznJTX2",
         tag: "Affiliate partner",
       },
       {
@@ -711,10 +711,10 @@ export const ROUTE_TEMPLATES = {
     affiliates: [
       {
         category: "Boao resort stays",
-        title: "Quiet resorts and Haikou airport transfers to Boao Lecheng",
-        detail: "Compare coastal recovery stays within 10 minutes of partner hospitals on Klook.",
-        cta: "Check Klook Boao stays",
-        url: "https://klook.tpo.li/57s2PZEy",
+        title: "Coastal recovery resorts and Haikou flights to Boao Lecheng",
+        detail: "Compare quiet stays within 10 minutes of partner hospitals on Trip.com.",
+        cta: "Check Trip.com Boao stays",
+        url: "https://www.trip.com/t/AL6lwznJTX2",
         tag: "Affiliate partner",
       },
       {

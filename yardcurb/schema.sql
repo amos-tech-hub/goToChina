@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
   credits INTEGER NOT NULL DEFAULT 2,
+  creem_customer_id TEXT,
+  creem_credit_account_id TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

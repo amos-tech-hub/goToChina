@@ -464,6 +464,77 @@ async function generatePlanWithGemini(env, { afterImageUrl, area, style, element
   return buildFallbackPlan({ area, style, elements, locationInput });
 }
 
+function getCreemBaseUrl(env) {
+  const key = String(env.CREEM_API_KEY || "");
+  if (env.CREEM_ENVIRONMENT === "test_mode" || key.startsWith("creem_test_")) {
+    return "https://test-api.creem.io/v1";
+  }
+  return "https://api.creem.io/v1";
+}
+
+/**
+ * Creem Content Moderation API (mandatory for Gen-AI platforms on Creem MoR).
+ * Screens every generation & image-to-image reroll prompt before calling fal.ai.
+ * Returns { allowed: boolean, moderationId: string | null, decision: string }.
+ */
+async function screenPromptWithCreem(env, { prompt, externalId }) {
+  if (!env.CREEM_API_KEY) {
+    return { allowed: true, moderationId: null, decision: "skipped_no_key" };
+  }
+  const baseUrl = getCreemBaseUrl(env);
+  const resp = await fetch(`${baseUrl}/moderation/prompt`, {
+    method: "POST",
+    headers: {
+      "x-api-key": env.CREEM_API_KEY,
+      "Content-Type": "application/json",
+    },
+    signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({
+      prompt,
+      external_id: externalId || undefined,
+    }),
+  });
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => "");
+    throw new Error(`Creem moderation error ${resp.status}: ${errText.slice(0, 140)}`);
+  }
+  const data = await resp.json();
+  const decision = String(data?.decision || "").toLowerCase();
+  return {
+    allowed: decision === "allow",
+    moderationId: data?.id || null,
+    decision,
+  };
+}
+
+/**
+ * Debits 1 AI generation credit from the user's Creem Customer Credits wallet,
+ * linking the required moderation_id for Creem Gen-AI audit compliance.
+ */
+async function debitCreemCreditAccount(env, { creditAccountId, moderationId, amount = "1" }) {
+  if (!env.CREEM_API_KEY || !creditAccountId || !moderationId) {
+    return { debited: false };
+  }
+  const baseUrl = getCreemBaseUrl(env);
+  const resp = await fetch(`${baseUrl}/customer-credits/accounts/${encodeURIComponent(creditAccountId)}/debit`, {
+    method: "POST",
+    headers: {
+      "x-api-key": env.CREEM_API_KEY,
+      "Content-Type": "application/json",
+    },
+    signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({
+      amount: String(amount),
+      moderation_id: moderationId,
+    }),
+  });
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => "");
+    throw new Error(`Creem credit debit error ${resp.status}: ${errText.slice(0, 140)}`);
+  }
+  return { debited: true, data: await resp.json().catch(() => ({})) };
+}
+
 async function generateImageWithFal(env, { imageDataUrl, prompt }) {
   const model = env.FAL_MODEL || "fal-ai/flux-pro/kontext";
   const resp = await fetch(`https://fal.run/${model}`, {
@@ -583,7 +654,8 @@ export default {
         siteUrl: env.SITE_URL || url.origin,
         liveImageApi: Boolean(env.FAL_KEY),
         livePlanApi: Boolean(env.GEMINI_API_KEY),
-        livePayments: Boolean(env.DODO_PAYMENTS_API_KEY || env.CREEM_API_KEY || env.CHECKOUT_URL_HOMEOWNER),
+        livePayments: Boolean(env.CREEM_API_KEY || env.CHECKOUT_URL_HOMEOWNER || env.DODO_PAYMENTS_API_KEY),
+        creemModerationActive: Boolean(env.CREEM_API_KEY),
         hasDatabase: Boolean(env.DB),
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
         freeCredits: parseInt(env.FREE_CREDITS || "2", 10),
@@ -754,6 +826,34 @@ export default {
         const prompt = buildStructureLockPrompt({ area, style, elements, customNotes, paintPaletteId });
         const paintSpec = paintPaletteId && PAINT_PALETTES[paintPaletteId] ? PAINT_PALETTES[paintPaletteId] : null;
         const generationId = crypto.randomUUID();
+
+        // Mandatory Creem Content Moderation screening before any image generation
+        const moderation = await screenPromptWithCreem(env, { prompt, externalId: generationId });
+        if (!moderation.allowed) {
+          if (deductedUserId && env.DB) {
+            await env.DB.prepare("UPDATE users SET credits = credits + 1, updated_at = datetime('now') WHERE id = ?")
+              .bind(deductedUserId)
+              .run();
+            deductedUserId = null;
+          }
+          return json({ ok: false, error: "Request did not pass content safety moderation. Your credit was not deducted." }, 400);
+        }
+
+        // If user has a Creem Customer Credits generation wallet, debit 1 credit with moderation_id
+        if (env.DB && session && moderation.moderationId) {
+          const uWallet = await env.DB.prepare("SELECT creem_credit_account_id FROM users WHERE id = ?")
+            .bind(session.uid)
+            .first()
+            .catch(() => null);
+          if (uWallet?.creem_credit_account_id) {
+            await debitCreemCreditAccount(env, {
+              creditAccountId: uWallet.creem_credit_account_id,
+              moderationId: moderation.moderationId,
+              amount: "1",
+            });
+          }
+        }
+
         let afterUrl = DEMO_AFTER_BY_AREA[area] || "/images/front-after.jpg";
         let mode = "demo";
 
@@ -891,6 +991,12 @@ export default {
           buildStructureLockPrompt({ area, style, elements, customNotes }) +
           " Extra emphasis on keeping roof edges, windows, and fence geometry 100% locked.";
 
+        // Mandatory Creem Content Moderation screening on reroll (image-to-image) endpoint as well
+        const moderation = await screenPromptWithCreem(env, { prompt, externalId: `${generationId}_reroll` });
+        if (!moderation.allowed) {
+          return json({ ok: false, error: "Reroll did not pass content safety moderation." }, 400);
+        }
+
         let afterUrl = DEMO_AFTER_BY_AREA[area] || "/images/front-after.jpg";
         if (env.FAL_KEY && imageDataUrl.startsWith("data:image/")) {
           afterUrl = await generateImageWithFal(env, { imageDataUrl, prompt });
@@ -920,57 +1026,10 @@ export default {
         const session = await decodeSession(env, getCookie(request, "yc_session"));
         const email = session?.email || String(body.email || "").trim().toLowerCase();
 
-        // Option A: Dodo Payments Checkout Sessions API (live_mode or test_mode)
-        const dodoProductId = env[`DODO_PRODUCT_${pack.id.toUpperCase()}`];
-        if (env.DODO_PAYMENTS_API_KEY && dodoProductId) {
-          const dodoBase =
-            env.DODO_PAYMENTS_ENVIRONMENT === "live_mode"
-              ? "https://live.dodopayments.com"
-              : "https://test.dodopayments.com";
-          const resp = await fetch(`${dodoBase}/checkouts`, {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              product_cart: [{ product_id: dodoProductId, quantity: 1 }],
-              customer: email ? { email } : undefined,
-              return_url: `${env.SITE_URL || url.origin}/?payment=success&pack=${pack.id}`,
-              metadata: {
-                user_id: session?.uid || "",
-                email: email || "",
-                pack_id: pack.id,
-              },
-            }),
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data.checkout_url) {
-              return json({ ok: true, checkoutUrl: data.checkout_url });
-            }
-          }
-          const errText = await resp.text().catch(() => "");
-          return json({ ok: false, error: `Dodo checkout error (${resp.status}): ${errText.slice(0, 140)}` }, 502);
-        }
-
-        // Option B: Pre-configured direct checkout URLs in env
-        const directUrlMap = {
-          homeowner: env.CHECKOUT_URL_HOMEOWNER,
-          makeover: env.CHECKOUT_URL_MAKEOVER,
-          pro: env.CHECKOUT_URL_PRO,
-        };
-        if (directUrlMap[pack.id]) {
-          const checkoutUrl = new URL(directUrlMap[pack.id]);
-          if (email) checkoutUrl.searchParams.set("checkout[email]", email);
-          if (session?.uid) checkoutUrl.searchParams.set("checkout[custom][user_id]", session.uid);
-          checkoutUrl.searchParams.set("checkout[custom][pack_id]", pack.id);
-          return json({ ok: true, checkoutUrl: checkoutUrl.toString() });
-        }
-
-        // Option C: Creem API checkout creation
+        // Option A (Primary): Creem API checkout creation (supports test_mode & live_mode)
         if (env.CREEM_API_KEY && env[`CREEM_PRODUCT_${pack.id.toUpperCase()}`]) {
-          const resp = await fetch("https://api.creem.io/v1/checkouts", {
+          const baseUrl = getCreemBaseUrl(env);
+          const resp = await fetch(`${baseUrl}/checkouts`, {
             method: "POST",
             headers: {
               "x-api-key": env.CREEM_API_KEY,
@@ -990,12 +1049,28 @@ export default {
               return json({ ok: true, checkoutUrl: data.checkout_url });
             }
           }
+          const errText = await resp.text().catch(() => "");
+          return json({ ok: false, error: `Creem checkout error (${resp.status}): ${errText.slice(0, 140)}` }, 502);
+        }
+
+        // Option B: Pre-configured direct checkout URLs in env
+        const directUrlMap = {
+          homeowner: env.CHECKOUT_URL_HOMEOWNER,
+          makeover: env.CHECKOUT_URL_MAKEOVER,
+          pro: env.CHECKOUT_URL_PRO,
+        };
+        if (directUrlMap[pack.id]) {
+          const checkoutUrl = new URL(directUrlMap[pack.id]);
+          if (email) checkoutUrl.searchParams.set("checkout[email]", email);
+          if (session?.uid) checkoutUrl.searchParams.set("checkout[custom][user_id]", session.uid);
+          checkoutUrl.searchParams.set("checkout[custom][pack_id]", pack.id);
+          return json({ ok: true, checkoutUrl: checkoutUrl.toString() });
         }
 
         return json({
           ok: false,
           code: "CHECKOUT_NOT_CONFIGURED",
-          error: "Payment checkout is ready to connect. Set DODO_PAYMENTS_API_KEY + DODO_PRODUCT_* in Cloudflare secrets.",
+          error: "Payment checkout is ready to connect. Set CREEM_API_KEY + CREEM_PRODUCT_* in Cloudflare secrets.",
         }, 503);
       } catch {
         return json({ ok: false, error: "Could not start checkout." }, 500);

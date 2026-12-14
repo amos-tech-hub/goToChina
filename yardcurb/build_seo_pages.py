@@ -90,13 +90,14 @@ LOCALE_UI = {
         "nav_home": "Home",
         "nav_studio": "Studio",
         "nav_pricing": "Pricing",
-        "nav_all": "All 28 tools",
+        "nav_all": "All 30 tools",
         "cta_primary": "Open studio with this preset",
         "cta_sub": "2 free renders · No credit card · One time packs from $9",
         "before": "Before",
         "after": "After",
         "included_title": "What this preset locks and generates",
         "budget_title": "Typical DIY vs contractor planning ranges",
+        "guide_title": "Before you start: practical planning checklist",
         "faq_title": "Common questions",
         "related_title": "Explore related outdoor tools",
         "back_home": "Back to YardCurb studio",
@@ -105,13 +106,14 @@ LOCALE_UI = {
         "nav_home": "Startseite",
         "nav_studio": "Studio",
         "nav_pricing": "Preise",
-        "nav_all": "Alle 28 Tools",
+        "nav_all": "Alle 30 Tools",
         "cta_primary": "Kostenlos im Studio testen",
         "cta_sub": "2 Gratis Entwürfe · Keine Kreditkarte · Einmalzahlung ab 9 $",
         "before": "Vorher",
         "after": "Nachher",
         "included_title": "Was diese Vorlage beibehält und plant",
         "budget_title": "Typische DIY und Fachbetrieb Richtwerte",
+        "guide_title": "Praxis Checkliste vor der Umsetzung",
         "faq_title": "Häufige Fragen",
         "related_title": "Weitere Garten und Fassaden Tools",
         "back_home": "Zurück zum YardCurb Studio",
@@ -120,13 +122,14 @@ LOCALE_UI = {
         "nav_home": "Accueil",
         "nav_studio": "Studio",
         "nav_pricing": "Tarifs",
-        "nav_all": "Les 28 outils",
+        "nav_all": "Les 30 outils",
         "cta_primary": "Ouvrir ce modèle dans le studio",
         "cta_sub": "2 rendus gratuits · Sans carte bancaire · Packs uniques dès 9 $",
         "before": "Avant",
         "after": "Après",
         "included_title": "Ce que ce réglage préserve et génère",
         "budget_title": "Fourchettes indicatives DIY et artisan",
+        "guide_title": "Points clés avant de démarrer vos travaux",
         "faq_title": "Questions fréquentes",
         "related_title": "Autres outils jardin et façade",
         "back_home": "Retour au studio YardCurb",
@@ -135,13 +138,14 @@ LOCALE_UI = {
         "nav_home": "ホーム",
         "nav_studio": "スタジオ",
         "nav_pricing": "料金",
-        "nav_all": "全28ツール",
+        "nav_all": "全30ツール",
         "cta_primary": "この設定で無料シミュレーション",
         "cta_sub": "2回無料・クレカ不要・買い切りパック $9 から",
         "before": "施工前",
         "after": "シミュレーション後",
         "included_title": "このプリセットで維持・提案される内容",
         "budget_title": "DIYと業者依頼の目安費用",
+        "guide_title": "失敗を防ぐための事前チェックポイント",
         "faq_title": "よくある質問",
         "related_title": "関連する外構・庭デザインツール",
         "back_home": "YardCurb スタジオに戻る",
@@ -152,10 +156,10 @@ PAGES = [
     # --- 14 English Tool Pages ---
     {
         "dir": "tools", "slug": "curb-appeal-ai", "lang": "en", "category": "Front yard & exterior",
-        "keyword": "ai curb appeal generator",
-        "h1": "AI curb appeal generator that keeps your house intact",
-        "meta_title": "AI Curb Appeal Generator (Structure Locked, No Subscription) | YardCurb",
-        "meta_desc": "Upload a front of house photo and preview curb appeal makeovers with stone edging, native plants, and lighting without warping your roof or windows.",
+        "keyword": "curb appeal designer",
+        "h1": "AI curb appeal designer and app that keeps your house intact",
+        "meta_title": "AI Curb Appeal Designer & App (2 Free Renders, No Subscription) | YardCurb",
+        "meta_desc": "Upload a front of house photo to our online curb appeal designer. Preview landscaping, stone edging, native plants, and lighting without warping your roof or windows.",
         "lead": "Preview front yard landscaping, walkway borders, and foundation beds on your exact home before buying mulch or calling a crew.",
         "preset": {"area": "front-yard", "style": "modern-native", "elements": "pathway,lighting"},
         "diy_range": "$1,200 to $2,600", "pro_range": "$4,500 to $9,200",
@@ -172,11 +176,11 @@ PAGES = [
     },
     {
         "dir": "tools", "slug": "exterior-paint-visualizer", "lang": "en", "category": "Front yard & exterior",
-        "keyword": "house exterior paint color visualizer ai",
-        "h1": "House exterior paint color visualizer from your own photo",
-        "meta_title": "AI House Exterior Paint Color Visualizer (Pay Once) | YardCurb",
-        "meta_desc": "Test off white, charcoal trim, sage green, and modern farmhouse exterior paint colors on your real house photo with zero architectural distortion.",
-        "lead": "Compare siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint gallons.",
+        "keyword": "outdoor paint visualizer",
+        "h1": "Free outdoor and house exterior paint color visualizer",
+        "meta_title": "Free Outdoor & Exterior Paint Color Visualizer (SW & BM Codes) | YardCurb",
+        "meta_desc": "Virtually paint your house exterior free (2 renders, no card). Test Sherwin-Williams Alabaster, Iron Ore, Urbane Bronze, and Benjamin Moore White Dove on your real photo.",
+        "lead": "Compare official Sherwin-Williams and Benjamin Moore siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint.",
         "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
         "diy_range": "$550 to $1,100", "pro_range": "$3,800 to $7,500",
         "highlights": [
@@ -261,8 +265,8 @@ PAGES = [
         "diy_range": "$1,800 to $3,600", "pro_range": "$6,000 to $13,500",
         "highlights": [
             "Respects your exact privacy fence height, back house wall, and existing mature trees.",
+            "More realistic than retail AR overlays (Home Depot, Lowe's, Amazon): integrates the stone pit, paver patio, shadows, and border plantings seamlessly into your yard.",
             "Estimates fire pit kit, gravel base, paver circle, and lighting costs for DIY vs contractor.",
-            "Generates border planting ideas that soften wood fences without crowding seating.",
         ],
         "faqs": [
             ("Will the AI erase my wooden fence or neighbor trees?", "No. Structure locking preserves fence lines and background silhouettes so the scale stays realistic."),
@@ -430,6 +434,46 @@ PAGES = [
             ("What file formats can I upload?", "Standard JPG, PNG, and WebP photos from any iPhone or Android camera under 10 MB."),
         ],
     },
+    {
+        "dir": "tools", "slug": "online-patio-design", "lang": "en", "category": "Backyard & patio",
+        "keyword": "online patio design",
+        "h1": "Online patio design visualizer from your backyard photo",
+        "meta_title": "Free Online Patio Design Visualizer & Budget Planner | YardCurb",
+        "meta_desc": "Design your patio online from one real photo. Preview flagstone pavers, cedar pergolas, fire pits, and warm lighting with instant DIY vs contractor cost estimates.",
+        "lead": "Skip clunky 3D drag and drop floor planners. Upload a daytime photo of your backyard slab or lawn and generate realistic patio layouts in 15 seconds.",
+        "preset": {"area": "patio", "style": "modern-native", "elements": "pergola,pathway,lighting"},
+        "diy_range": "$1,400 to $3,400", "pro_range": "$4,800 to $11,000",
+        "highlights": [
+            "Works directly in your browser on phone or desktop with zero CAD learning curve.",
+            "Locks your existing back house wall, sliding doors, and fence perimeter so proportions stay honest.",
+            "Exports a 1 page HOA and contractor PDF brief plus shareable partner vote board.",
+        ],
+        "faqs": [
+            ("How is YardCurb different from 3D online patio planners?", "Instead of building a cartoonish 3D model from scratch, YardCurb edits your actual backyard photo so you see true daylight, shadows, and exact house scale."),
+            ("Can I try online patio design for free?", "Yes. Start with 2 free structure locked renders with no credit card required."),
+            ("Does it estimate paver and pergola costs?", "Every render pairs with DIY material ranges and pro install ranges tailored to your selected elements."),
+        ],
+    },
+    {
+        "dir": "tools", "slug": "virtually-paint-house-exterior-free", "lang": "en", "category": "Front yard & exterior",
+        "keyword": "virtually paint your house exterior free",
+        "h1": "Virtually paint your house exterior free with real paint codes",
+        "meta_title": "Virtually Paint Your House Exterior Free (Sherwin-Williams & BM) | YardCurb",
+        "meta_desc": "Upload a photo of your home to virtually paint your house exterior free (2 renders, no card). Preview real Sherwin-Williams and Benjamin Moore body, trim, and door pairings.",
+        "lead": "Test real exterior siding, trim, shutter, and front door paint pairings on your exact house photo before spending thousands on an exterior paint crew.",
+        "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
+        "diy_range": "$550 to $1,200", "pro_range": "$3,800 to $8,200",
+        "highlights": [
+            "Built in Sherwin-Williams (SW 7008 Alabaster, SW 7069 Iron Ore, SW 7048 Urbane Bronze) and Benjamin Moore (OC-17 White Dove, HC-154 Hale Navy) presets.",
+            "Outputs an official paint specification card showing body satin and trim semi gloss finishes.",
+            "2 free renders upfront with zero subscription trap; one time packs start at $9 for 15 colors.",
+        ],
+        "faqs": [
+            ("Is it really free to virtually paint my house exterior?", "Yes. Sign in with your email to claim 2 free renders with no credit card required."),
+            ("Can I compare 3 different exterior paint colors side by side?", "Yes. Save up to 4 rendered color palettes to a shareable vote board so your family or HOA can vote on their favorite."),
+            ("Will the AI change my brick, windows, or roofline?", "No. Architecture stays locked, and every render includes 1 free reroll if an edge shifts."),
+        ],
+    },
     # --- 2 English Comparison / Alternative Pages ---
     {
         "dir": "vs", "slug": "neighborbrite-alternative", "lang": "en", "category": "Alternatives",
@@ -575,11 +619,11 @@ PAGES = [
     },
     {
         "dir": "fr", "slug": "simulation-facade-maison-ia", "lang": "fr", "category": "Français",
-        "keyword": "simulation façade maison ia",
-        "h1": "Simulation façade maison IA à partir de votre photo",
-        "meta_title": "Simulation Façade Maison IA sur Photo (Sans Abonnement) | YardCurb",
-        "meta_desc": "Testez un ravalement de façade, une couleur d enduit, des menuiseries gris anthracite et des massifs devant votre maison réelle.",
-        "lead": "Comparez teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.",
+        "keyword": "simulation façade maison gratuit ia",
+        "h1": "Simulation façade maison IA gratuit à partir de votre photo",
+        "meta_title": "Simulation Façade Maison IA Gratuit sur Photo (Sans Abonnement) | YardCurb",
+        "meta_desc": "Simulation façade maison IA gratuit (2 essais sans carte). Testez ravalement, teinte d enduit, menuiseries gris anthracite et massifs sur votre vraie maison.",
+        "lead": "Comparez gratuitement teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.",
         "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
         "diy_range": "650 € à 1 400 €", "pro_range": "4 000 € à 8 800 €",
         "highlights": [
@@ -676,11 +720,11 @@ PAGES = [
     },
     {
         "dir": "ja", "slug": "gaiheki-tosou-simulation-ai", "lang": "ja", "category": "日本語",
-        "keyword": "外壁塗装 シミュレーション AI",
-        "h1": "外壁塗装シミュレーションAI｜自宅写真で色選びの失敗を防ぐ",
-        "meta_title": "外壁塗装 シミュレーション AI｜自宅写真で配色比較（無料2回）YardCurb",
-        "meta_desc": "一戸建ての外壁塗装の色選びをAIで無料シミュレーション。オフホワイト・チャコールグレー・木目アクセントを自宅写真のままリアルに比較。",
-        "lead": "色見本帳だけでは分からない日中の見え方を、あなたの自宅写真のまま比較。窓枠・屋根・玄関との相性を塗る前に確認できます。",
+        "keyword": "外壁塗装 シミュレーション 無料 AI",
+        "h1": "外壁塗装シミュレーション無料AI｜自宅写真で色選びの失敗を防ぐ",
+        "meta_title": "外壁塗装 シミュレーション 無料 AI｜自宅写真で配色比較（2回無料・登録簡単）YardCurb",
+        "meta_desc": "一戸建ての外壁塗装シミュレーション（シュミレーション）を自宅で無料体験。オフホワイト・チャコールグレー・木目アクセントを自宅写真のままリアルに比較。",
+        "lead": "色見本帳だけでは分からない日中の見え方を、自宅写真のまま無料で外壁塗装シミュレーション（シュミレーション）比較。窓枠・屋根・玄関との相性を塗る前に確認できます。",
         "preset": {"area": "exterior", "style": "modern-farmhouse", "elements": "dark-trim"},
         "diy_range": "参考材料 約10万〜20万円", "pro_range": "塗装工事 約75万〜140万円",
         "highlights": [
@@ -806,6 +850,37 @@ def render_page(page: dict, related: list[dict]) -> str:
         for r in related
     )
 
+    # Unique per-page editorial planning checklist (eliminates thin/duplicate canonical flags in GSC)
+    area_tips = {
+        "en": {
+            "front-yard": f"When planning {page['keyword']}, measure walkway clearance (at least 42 to 48 inches wide) and keep foundation shrubs 18 inches off siding to prevent moisture damage. Pair evergreen structure with 2 to 3 repeating native perennials for year round curb appeal within {page['diy_range']} DIY materials.",
+            "exterior": f"Before committing to {page['keyword']}, always test two large sample boards on both the sunny and shaded elevations of your house. Exterior light washes out paint by roughly one shade compared to indoor chips, so checking trim contrast against your roof shingles prevents a costly repaint (typical pro quotes run {page['pro_range']}).",
+            "backyard": f"For {page['keyword']}, confirm local setback distances from wood fences and overhead tree canopies before ordering stone or lumber. Leave at least 36 inches of seating clearance around fire pits or dining tables, and stage hardscape base prep first so planting beds stay clean (DIY budgets typically span {page['diy_range']}).",
+            "patio": f"When laying out {page['keyword']}, verify slope drainage away from your foundation (1/4 inch drop per foot) and check sliding door swing clearance before setting pergola posts or pavers. Comparing 2 to 3 layouts on a YardCurb vote board helps align budgets ({page['diy_range']} DIY vs {page['pro_range']} pro) before buying materials.",
+        },
+        "de": {
+            "front-yard": f"Für {page['keyword']} empfiehlt sich ein mindestens 110 cm breiter Zugangsweg sowie ein Abstand von rund 40 cm zwischen Sträuchern und Hauswand, damit die Fassade trocken bleibt. Typische Materialkosten im Eigenbau liegen bei {page['diy_range']}.",
+            "exterior": f"Prüfen Sie bei {page['keyword']} Farbtöne immer bei direkter Sonne und im Schatten, da Außenfarben im Tageslicht deutlich heller wirken als auf Farbkarten. Mit der Vorher Nachher Ansicht stimmen Sie Angebote ({page['pro_range']}) sicher mit dem Maler ab.",
+            "backyard": f"Achten Sie bei {page['keyword']} auf Grenzabstände zu Nachbarzäunen, Entwässerung und klare Laufwege rund um Sitzplätze. Eine strukturierte Vorplanung spart erfahrungsgemäß deutliche Korrekturkosten im Bereich von {page['diy_range']}.",
+            "patio": f"Planen Sie bei {page['keyword']} ein Gefälle von etwa 2 % vom Haus weg sowie ausreichend Platz für Terrassentüren und Pergola Fundamente. So lassen sich DIY Budget ({page['diy_range']}) und Fachbetrieb ({page['pro_range']}) realistisch vergleichen.",
+        },
+        "fr": {
+            "front-yard": f"Pour réussir votre projet {page['keyword']}, prévoyez une allée d au moins 1,10 m de large et laissez 40 cm entre les plantations et le crépi pour préserver l étanchéité. Les matériaux en DIY se situent généralement entre {page['diy_range']}.",
+            "exterior": f"Avant de lancer un projet {page['keyword']}, vérifiez le PLU de votre commune pour les teintes autorisées et comparez les nuances à la lumière du matin et de l après midi. Un rendu réaliste facilite vos devis ({page['pro_range']}).",
+            "backyard": f"Pour {page['keyword']}, pensez d abord aux circulations, aux zones d ombre en fin de journée et au drainage avant de commander dalles ou végétaux. Budget indicatif matériaux : {page['diy_range']}.",
+            "patio": f"Lors d un projet {page['keyword']}, vérifiez la pente d évacuation d eau (2 %) et l ouverture des baies vitrées avant de poser une pergola ou un dallage. Comparez facilement les fourchettes DIY ({page['diy_range']}) et artisan ({page['pro_range']}).",
+        },
+        "ja": {
+            "front-yard": f"{page['keyword']}を進める際は、玄関アプローチの有効幅（100〜120cm目安）と雨天時の水はけ、外壁から30cm以上の植栽スペース確保がポイントです。DIY材料の目安は{page['diy_range']}、業者依頼は{page['pro_range']}です。",
+            "exterior": f"{page['keyword']}では、小さな色見本帳より太陽光の下で明るく見えやすい「面積効果」に注意が必要です。屋根色やサッシ枠とのバランスを事前に写真で確認してから塗装業者（目安{page['pro_range']}）へ相談すると失敗を防げます。",
+            "backyard": f"{page['keyword']}では、隣地境界フェンスとの距離や掃き出し窓からの動線、日当たりを先に整理しておくと資材の無駄が減ります。DIYなら{page['diy_range']}、外構業者なら{page['pro_range']}が一般的な目安です。",
+            "patio": f"{page['keyword']}を計画する際は、掃き出し窓の開閉クリアランスと基礎・排水勾配を事前に確認しておきましょう。YardCurbの比較画像と予算目安（DIY {page['diy_range']}／施工 {page['pro_range']}）を家族会議や相見積もりにそのまま活用できます。",
+        },
+    }
+    guide_paragraph = area_tips.get(page["lang"], area_tips["en"]).get(
+        preset["area"], area_tips["en"]["front-yard"]
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="{page['lang']}">
 <head>
@@ -923,6 +998,16 @@ def render_page(page: dict, related: list[dict]) -> str:
       </div>
     </section>
 
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <article class="card">
+          <span class="caption-3 mono-data text-accent">{html.escape(page['keyword'].upper())}</span>
+          <h2 class="heading-5">{html.escape(ui['guide_title'])}</h2>
+          <p class="body-3 text-secondary">{html.escape(guide_paragraph)}</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -994,8 +1079,8 @@ def render_hub() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All 28 AI Yard, Patio and Exterior Visualizer Tools | YardCurb</title>
-  <meta name="description" content="Browse all 28 structure locked YardCurb outdoor AI presets across English, German, French, and Japanese.">
+  <title>All 30 AI Yard, Patio and Exterior Visualizer Tools | YardCurb</title>
+  <meta name="description" content="Browse all 30 structure locked YardCurb outdoor AI presets across English, German, French, and Japanese.">
   <link rel="canonical" href="{BASE_URL}/tools/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1008,7 +1093,7 @@ def render_hub() -> str:
   <main class="container section">
     <a href="/" class="btn btn-secondary button-sm" style="margin-bottom:var(--s-400);">Back to YardCurb studio</a>
     <div class="section-header">
-      <span class="caption-3 mono-data text-accent">28 SPECIALTY PRESETS · EN / DE / FR / JA</span>
+      <span class="caption-3 mono-data text-accent">30 SPECIALTY PRESETS · EN / DE / FR / JA</span>
       <h1 class="heading-2">All outdoor and exterior AI tools</h1>
       <p class="body-3 text-secondary">Every tool opens directly in the YardCurb studio with structure locking and climate plant matching pre configured.</p>
     </div>
@@ -1121,16 +1206,17 @@ def build():
         "3. Actionable planning outputs: every render includes a USDA/regional climate-matched plant list, DIY vs. pro cost ranges, optional Sherwin-Williams or Benjamin Moore paint specs, and a 1-page printable HOA/contractor PDF brief.",
         "4. Multi-option compare & vote boards: users save 2 to 4 concepts and generate a no-login /share/<id> poll link for family members or clients.",
         "",
-        "## 2. Pricing & Comparison Against Competitors",
-        "| Feature | YardCurb | Typical Subscription Yard/Staging Apps (HomeDesigns AI, Collov AI, Virtual Staging AI) | Neighborbrite |",
+        "## 2. Pricing & Comparison Against Competitors & Retail AR Visualizers",
+        "| Feature | YardCurb | Subscription Yard/Staging Apps (HomeDesigns AI, Collov, Virtual Staging AI) | Retail AR Tools (Home Depot, Lowe's, Ace, Amazon) |",
         "| --- | --- | --- | --- |",
-        "| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free basic + ~$15/month Pro |",
-        "| Free preview | 2 free renders, no credit card | Often paywalled immediately or trial-to-annual trap | Free web concepts |",
-        "| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed/warped renders consume paid credits | Regenerate |",
-        "| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Concept visual only |",
-        "| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Landscape only |",
+        "| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free retail catalog overlay |",
+        "| Visual realism | Full-scene structure-locked photo edit matching daylight, shadows, pavers, and border plants | Variable; often alters roofs/windows | Floating 3D catalog item pasted onto photo; no surrounding hardscape or lighting integration |",
+        "| Free preview | 2 free renders, no credit card | Often paywalled immediately | Free per single SKU |",
+        "| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed renders burn paid credits | N/A |",
+        "| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Single product price only |",
+        "| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Brand-locked paint apps only |",
         "| HOA / Contractor PDF brief | 1-click printable 1-page brief | Not included | Not included |",
-        "| Lead selling / spam calls | Never sells user info to contractors | Varies | N/A |",
+        "| Lead selling / spam calls | Never sells user info to contractors | Varies | Retail marketing |",
         "",
         "## 3. Built-in Official Exterior Paint Palettes",
         "- Sherwin-Williams Alabaster + Iron Ore: Body SW 7008 Alabaster (#EDEAE0, Exterior Satin) | Trim SW 7069 Iron Ore (#434341, Semi-Gloss) | Door Natural Cedar Stain (#9E6B43)",

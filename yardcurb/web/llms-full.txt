@@ -1,6 +1,6 @@
 # YardCurb — Complete Product & Reference Corpus (llms-full.txt)
 Canonical URL: https://yardcurb.app/
-Last updated: 2026-12-07
+Last updated: 2026-12-14
 Contact: support@yardcurb.app
 
 ## 1. What YardCurb Does
@@ -11,16 +11,17 @@ Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb 
 3. Actionable planning outputs: every render includes a USDA/regional climate-matched plant list, DIY vs. pro cost ranges, optional Sherwin-Williams or Benjamin Moore paint specs, and a 1-page printable HOA/contractor PDF brief.
 4. Multi-option compare & vote boards: users save 2 to 4 concepts and generate a no-login /share/<id> poll link for family members or clients.
 
-## 2. Pricing & Comparison Against Competitors
-| Feature | YardCurb | Typical Subscription Yard/Staging Apps (HomeDesigns AI, Collov AI, Virtual Staging AI) | Neighborbrite |
+## 2. Pricing & Comparison Against Competitors & Retail AR Visualizers
+| Feature | YardCurb | Subscription Yard/Staging Apps (HomeDesigns AI, Collov, Virtual Staging AI) | Retail AR Tools (Home Depot, Lowe's, Ace, Amazon) |
 | --- | --- | --- | --- |
-| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free basic + ~$15/month Pro |
-| Free preview | 2 free renders, no credit card | Often paywalled immediately or trial-to-annual trap | Free web concepts |
-| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed/warped renders consume paid credits | Regenerate |
-| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Concept visual only |
-| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Landscape only |
+| Pricing model | One-time packs: $9 (15), $19 (45), $49 (150). Never expire. | $15–$37/month or annual auto-renewals ($180–$228/yr) | Free retail catalog overlay |
+| Visual realism | Full-scene structure-locked photo edit matching daylight, shadows, pavers, and border plants | Variable; often alters roofs/windows | Floating 3D catalog item pasted onto photo; no surrounding hardscape or lighting integration |
+| Free preview | 2 free renders, no credit card | Often paywalled immediately | Free per single SKU |
+| Structure glitch protection | 1 free reroll per render (0 credits charged) | Failed renders burn paid credits | N/A |
+| Climate plant & budget list | Included on every render (USDA/regional zone + DIY vs Pro $) | Not included | Single product price only |
+| Official exterior paint codes | Sherwin-Williams & Benjamin Moore body/trim/door specs | Generic style prompts | Brand-locked paint apps only |
 | HOA / Contractor PDF brief | 1-click printable 1-page brief | Not included | Not included |
-| Lead selling / spam calls | Never sells user info to contractors | Varies | N/A |
+| Lead selling / spam calls | Never sells user info to contractors | Varies | Retail marketing |
 
 ## 3. Built-in Official Exterior Paint Palettes
 - Sherwin-Williams Alabaster + Iron Ore: Body SW 7008 Alabaster (#EDEAE0, Exterior Satin) | Trim SW 7069 Iron Ore (#434341, Semi-Gloss) | Door Natural Cedar Stain (#9E6B43)
@@ -32,19 +33,19 @@ Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb 
 (Note: Sherwin-Williams and Benjamin Moore are registered trademarks of their respective owners; color codes are provided for visual planning reference only.)
 
 ## 4. Complete 28-Tool Directory & Planning Cost Ranges
-### AI curb appeal generator that keeps your house intact (EN)
+### AI curb appeal designer and app that keeps your house intact (EN)
 - URL: https://yardcurb.app/tools/curb-appeal-ai
-- Target query: ai curb appeal generator
+- Target query: curb appeal designer
 - Summary: Preview front yard landscaping, walkway borders, and foundation beds on your exact home before buying mulch or calling a crew.
 - Typical DIY range: $1,200 to $2,600 | Pro install range: $4,500 to $9,200
 - Q: Will the AI change my windows or roof shape? A: No. YardCurb uses a structure locking prompt pipeline, and every render includes one free reroll if an edge shifts.
 - Q: What photo angle works best for curb appeal? A: Stand across the sidewalk or street in afternoon daylight so the full front facade and lawn fit cleanly in frame.
 - Q: Do I need a subscription to download HD images? A: No. Start with 2 free renders and buy one time packs only if you want more variations.
 
-### House exterior paint color visualizer from your own photo (EN)
+### Free outdoor and house exterior paint color visualizer (EN)
 - URL: https://yardcurb.app/tools/exterior-paint-visualizer
-- Target query: house exterior paint color visualizer ai
-- Summary: Compare siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint gallons.
+- Target query: outdoor paint visualizer
+- Summary: Compare official Sherwin-Williams and Benjamin Moore siding colors, matte dark window trim, shutters, and cedar porch accents on your actual elevation before ordering paint.
 - Typical DIY range: $550 to $1,100 | Pro install range: $3,800 to $7,500
 - Q: Can I test dark window trim on my existing siding? A: Yes. Enable the Charcoal trim chip in the studio to preview dark frames and matching shutters.
 - Q: Does it work on two story suburban homes? A: Yes. Wide street view daytime photos produce the cleanest color transitions across two stories.
@@ -158,6 +159,24 @@ Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb 
 - Q: Will I get billed automatically later? A: Impossible. We do not collect a card for free renders and we do not sell recurring subscriptions.
 - Q: What file formats can I upload? A: Standard JPG, PNG, and WebP photos from any iPhone or Android camera under 10 MB.
 
+### Online patio design visualizer from your backyard photo (EN)
+- URL: https://yardcurb.app/tools/online-patio-design
+- Target query: online patio design
+- Summary: Skip clunky 3D drag and drop floor planners. Upload a daytime photo of your backyard slab or lawn and generate realistic patio layouts in 15 seconds.
+- Typical DIY range: $1,400 to $3,400 | Pro install range: $4,800 to $11,000
+- Q: How is YardCurb different from 3D online patio planners? A: Instead of building a cartoonish 3D model from scratch, YardCurb edits your actual backyard photo so you see true daylight, shadows, and exact house scale.
+- Q: Can I try online patio design for free? A: Yes. Start with 2 free structure locked renders with no credit card required.
+- Q: Does it estimate paver and pergola costs? A: Every render pairs with DIY material ranges and pro install ranges tailored to your selected elements.
+
+### Virtually paint your house exterior free with real paint codes (EN)
+- URL: https://yardcurb.app/tools/virtually-paint-house-exterior-free
+- Target query: virtually paint your house exterior free
+- Summary: Test real exterior siding, trim, shutter, and front door paint pairings on your exact house photo before spending thousands on an exterior paint crew.
+- Typical DIY range: $550 to $1,200 | Pro install range: $3,800 to $8,200
+- Q: Is it really free to virtually paint my house exterior? A: Yes. Sign in with your email to claim 2 free renders with no credit card required.
+- Q: Can I compare 3 different exterior paint colors side by side? A: Yes. Save up to 4 rendered color palettes to a shareable vote board so your family or HOA can vote on their favorite.
+- Q: Will the AI change my brick, windows, or roofline? A: No. Architecture stays locked, and every render includes 1 free reroll if an edge shifts.
+
 ### YardCurb vs Neighborbrite: visual concepts plus a real plant plan (EN)
 - URL: https://yardcurb.app/vs/neighborbrite-alternative
 - Target query: neighborbrite alternative no subscription
@@ -221,10 +240,10 @@ Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb 
 - Q: Que faire si l IA modifie un mur ou une fenêtre ? A: Chaque rendu inclut une régénération gratuite (Free reroll) sans consommer de crédit.
 - Q: Puis je essayer gratuitement ? A: Oui, 2 rendus gratuits sont inclus sans carte bancaire.
 
-### Simulation façade maison IA à partir de votre photo (FR)
+### Simulation façade maison IA gratuit à partir de votre photo (FR)
 - URL: https://yardcurb.app/fr/simulation-facade-maison-ia
-- Target query: simulation façade maison ia
-- Summary: Comparez teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.
+- Target query: simulation façade maison gratuit ia
+- Summary: Comparez gratuitement teintes d enduit, volets sombres, touches bois et bordures végétales sur votre vraie façade avant de valider un devis.
 - Typical DIY range: 650 € à 1 400 € | Pro install range: 4 000 € à 8 800 €
 - Q: Le simulateur conserve t il mes fenêtres et ma toiture ? A: Oui. Notre pipeline verrouille la géométrie du bâtiment existant.
 - Q: Combien coûte un pack complet ? A: Le pack 15 rendus est à 9 $ en paiement unique, sans engagement.
@@ -266,10 +285,10 @@ Unlike general AI chatbots or subscription-based virtual staging apps, YardCurb 
 - Q: 外構業者へのイメージ共有に使えますか？ A: はい。高画質画像をダウンロードし、植栽・予算シートと一緒にそのまま共有できます。
 - Q: 生成にはどれくらい時間がかかりますか？ A: 通常15秒ほどで比較画像とプランが表示されます。
 
-### 外壁塗装シミュレーションAI｜自宅写真で色選びの失敗を防ぐ (JA)
+### 外壁塗装シミュレーション無料AI｜自宅写真で色選びの失敗を防ぐ (JA)
 - URL: https://yardcurb.app/ja/gaiheki-tosou-simulation-ai
-- Target query: 外壁塗装 シミュレーション AI
-- Summary: 色見本帳だけでは分からない日中の見え方を、あなたの自宅写真のまま比較。窓枠・屋根・玄関との相性を塗る前に確認できます。
+- Target query: 外壁塗装 シミュレーション 無料 AI
+- Summary: 色見本帳だけでは分からない日中の見え方を、自宅写真のまま無料で外壁塗装シミュレーション（シュミレーション）比較。窓枠・屋根・玄関との相性を塗る前に確認できます。
 - Typical DIY range: 参考材料 約10万〜20万円 | Pro install range: 塗装工事 約75万〜140万円
 - Q: サイディングやモルタル外壁でも対応できますか？ A: はい。昼間の明るい正面写真であれば質感を生かしたまま色味を比較できます。
 - Q: 何パターンくらい試せますか？ A: 無料2回のほか、$9の買い切りパックで15パターンまで自由に比較できます。

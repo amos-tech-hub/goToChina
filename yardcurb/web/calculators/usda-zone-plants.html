@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free USDA Hardiness Zone &amp; Native Plant Lookup by ZIP Code | YardCurb</title>
+  <meta name="description" content="Enter any US ZIP code to find your USDA plant hardiness zone, winter low temperature range, and 6 low maintenance hardy shrubs and perennials for your yard.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://yardcurb.app/calculators/usda-zone-plants">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="USDA Hardiness Zone &amp; Native Plant Lookup by ZIP Code | YardCurb">
+  <meta property="og:description" content="Look up your USDA planting zone by ZIP code and get hardy low maintenance plant picks plus 2 free AI yard renders.">
+  <meta property="og:image" content="https://yardcurb.app/images/front-after.jpg">
+  <meta property="og:url" content="https://yardcurb.app/calculators/usda-zone-plants">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <!-- Google Tag Manager & GA4 -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3VSBWL"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZ3B79L468"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BZ3B79L468');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "YardCurb USDA Hardiness Zone and Native Plant Lookup",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://yardcurb.app/calculators/usda-zone-plants",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5L12 4l9 7.5"/><path d="M6 10v9h12v-9"/>
+          </svg>
+        </span>
+        <span class="title-3">YardCurb</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link title-4">Studio</a>
+        <a href="/calculators/exterior-paint-cost" class="nav-link title-4">Paint calc</a>
+        <a href="/calculators/usda-zone-plants" class="nav-link title-4" aria-current="page">USDA zone</a>
+        <a href="/calculators/patio-paver-cost" class="nav-link title-4">Patio calc</a>
+        <a href="/tools/" class="nav-link title-4">All tools</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/?area=front-yard&style=modern-native#studio" rel="nofollow" class="btn btn-primary button-sm btn-pill">Preview in my yard</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container section" style="padding-top: 120px;">
+    <div class="section-header">
+      <span class="caption-3 mono-data text-accent">FREE USDA PLANT LOOKUP</span>
+      <h1 class="heading-2">Find your USDA hardiness zone and hardy yard plants</h1>
+      <p class="body-3 text-secondary">Enter a 5 digit US ZIP code to see your climate zone, minimum winter temperature, and six low maintenance perennials and shrubs suited to your lot.</p>
+    </div>
+
+    <div class="card" style="max-width: 780px; margin-bottom: var(--s-400);">
+      <div style="display:flex;gap:var(--s-100);flex-wrap:wrap;align-items:flex-end;">
+        <div class="control-group" style="flex:1;min-width:200px;">
+          <label class="title-4" for="zip-input">US 5 digit ZIP code</label>
+          <input id="zip-input" type="text" maxlength="5" value="78704" placeholder="e.g. 78704, 90210, 60614" class="text-input body-5 mono-data">
+        </div>
+        <button id="zip-btn" type="button" class="btn btn-primary button-md">Look up planting zone</button>
+      </div>
+
+      <div class="grid-3" style="margin-top: var(--s-200);">
+        <div class="plan-box">
+          <span class="caption-4 text-muted">USDA Zone</span>
+          <span id="z-zone" class="heading-4 mono-data text-accent">Zone 8b</span>
+        </div>
+        <div class="plan-box">
+          <span class="caption-4 text-muted">Winter low range</span>
+          <span id="z-temp" class="heading-5 mono-data">15°F to 20°F</span>
+        </div>
+        <div class="plan-box">
+          <span class="caption-4 text-muted">Region profile</span>
+          <span id="z-region" class="title-3">South Central</span>
+        </div>
+      </div>
+
+      <div class="plan-box" style="margin-top: var(--s-100);">
+        <h2 class="title-3" style="margin-bottom: var(--s-75);">6 reliable low maintenance plants for this zone</h2>
+        <ul id="z-plants" class="plan-list"></ul>
+      </div>
+
+      <div class="plan-box" style="background: var(--bg-accent-soft); border-color: #C9E2D2;">
+        <span class="title-4">See these plants arranged in your actual yard</span>
+        <p class="body-6 text-secondary">Upload one daytime photo of your front yard or backyard to preview structure locked landscaping beds paired with a printable nursery checklist.</p>
+        <a id="z-cta" href="/?area=front-yard&style=modern-native#studio" rel="nofollow" class="btn btn-primary button-md" style="align-self: flex-start;">Visualize my yard free (2 renders)</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom caption-4">
+      <a href="/">Back to YardCurb studio</a>
+      <div style="display:flex;gap:var(--s-200);flex-wrap:wrap;">
+        <a href="/tools/">All tools</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ZONES = {
+      0: { zone: "Zone 6a", temp: "-10°F to -5°F", region: "New England / Northeast", style: "modern-native", plants: [
+        ["Green Velvet Boxwood", "Evergreen foundation edge · Full sun to part shade · Low water"],
+        ["Little Lime Hydrangea", "Summer to fall blooms · Cold hardy to -25°F · Moderate water"],
+        ["Karl Foerster Feather Reed Grass", "Vertical structure · Deer resistant · Low water"],
+        ["Walker's Low Catmint", "Purple border pollinator · Long bloom · Low water"],
+        ["Inkberry Holly (Shamrock)", "Native broadleaf evergreen · Acidic soil tolerant"],
+        ["Black Eyed Susan (Goldsturm)", "Native perennial color · Heat & cold hardy"],
+      ]},
+      1: { zone: "Zone 6b", temp: "-5°F to 0°F", region: "Mid Atlantic", style: "modern-native", plants: [
+        ["Little Henry Sweetspire", "Native shrub with red fall foliage · Sun or part shade"],
+        ["May Night Salvia", "Deep violet spring spikes · Pollinator favorite · Low water"],
+        ["Green Mountain Boxwood", "Structured upright evergreen · Year round form"],
+        ["Switchgrass (Northwind)", "Native ornamental grass · Upright blue green blades"],
+        ["Oakleaf Hydrangea", "Native four season shrub · Exfoliating bark"],
+        ["Purple Coneflower (Echinacea)", "Native drought tolerant perennial · Low care"],
+      ]},
+      2: { zone: "Zone 7b", temp: "5°F to 10°F", region: "Southeast Piedmont", style: "modern-native", plants: [
+        ["Dwarf Yaupon Holly", "Native evergreen mound · Heat & clay soil tolerant"],
+        ["Distylium (Vintage Jade)", "Disease resistant boxwood alternative · Low water"],
+        ["Pink Muhly Grass", "Native pink autumn plumes · Drought hardy"],
+        ["Endless Summer Hydrangea", "Classic foundation blooms · Morning sun preferred"],
+        ["Encore Azalea", "Reblooming evergreen shrub · Spring and fall color"],
+        ["Autumn Fern", "Shade foundation texture · Copper spring fronds"],
+      ]},
+      3: { zone: "Zone 8b", temp: "15°F to 20°F", region: "Deep South / Coastal", style: "modern-native", plants: [
+        ["Saw Palmetto or Dwarf Palmetto", "Native architectural evergreen · Salt & heat hardy"],
+        ["Sunshine Ligustrum", "Golden foliage accent · Non invasive sterile cultivar"],
+        ["Firebush (Hamelia patens)", "Hummingbird magnet · Thrives in 95°F+ summers"],
+        ["Liriope (Big Blue)", "Tough walkway border grass · Nearly zero upkeep"],
+        ["Southern Wax Myrtle", "Fast native privacy hedge · Drought tolerant"],
+        ["Plumbago (Imperial Blue)", "Sky blue flowers spring through frost"],
+      ]},
+      4: { zone: "Zone 6a", temp: "-10°F to -5°F", region: "Great Lakes / Midwest", style: "modern-native", plants: [
+        ["Little Quick Fire Hydrangea", "Early blooming panicle hydrangea · Cold hardy"],
+        ["Prairie Dropseed", "Fine textured native Midwest grass · Low water"],
+        ["Ninebark (Tiny Wine)", "Burgundy native shrub · Tough clay tolerance"],
+        ["Allium Millenium", "Summer purple globes · Deer & rabbit resistant"],
+        ["Green Velvet Boxwood", "Year round structure · Snow load tolerant"],
+        ["Sedum Autumn Joy", "Succulent perennial · Late season pollinator color"],
+      ]},
+      5: { zone: "Zone 5a", temp: "-20°F to -15°F", region: "Upper Midwest", style: "modern-native", plants: [
+        ["Techny Arborvitae", "Winter burn resistant evergreen screen · Cold hardy"],
+        ["Bobo Panicle Hydrangea", "Compact 3 ft white blooms · Reliable in Zone 4 to 8"],
+        ["Karl Foerster Grass", "Early green vertical grass · Zero winter dieback"],
+        ["Siberian Iris", "Sword foliage + violet blooms · Very hardy"],
+        ["Spirea (Double Play Doozie)", "Reblooming low shrub · Minimal pruning"],
+        ["Nepeta (Cat's Pajamas)", "Compact blue perennial · Long bloom window"],
+      ]},
+      6: { zone: "Zone 6a", temp: "-10°F to -5°F", region: "Central Plains", style: "xeriscape", plants: [
+        ["Russian Sage (Denim 'n Lace)", "Silvery foliage + purple spires · Wind & heat tough"],
+        ["Little Bluestem", "Native prairie grass · Copper fall color"],
+        ["Blue Fescue", "Compact silvery blue tufts · Very low water"],
+        ["Blanket Flower (Gaillardia)", "Continuous summer color · Drought hardy"],
+        ["Gro-Low Fragrant Sumac", "Native groundcover shrub · Erosion control"],
+        ["Purple Coneflower", "Prairie native · Thrives in full sun"],
+      ]},
+      7: { zone: "Zone 8b", temp: "15°F to 20°F", region: "South Central / Texas", style: "xeriscape", plants: [
+        ["Texas Sage (Cenizo)", "Silvery native shrub · Purple blooms after rain"],
+        ["Red Yucca (Hesperaloe)", "Architectural evergreen · Zero irrigation once established"],
+        ["Mexican Feather Grass", "Soft golden movement · Very low water"],
+        ["Autumn Sage (Salvia greggii)", "Native hummingbird blooms spring to fall"],
+        ["Dwarf Yaupon Holly", "Clean clipped native evergreen hedge"],
+        ["Blackfoot Daisy", "White honey scented native border perennial"],
+      ]},
+      8: { zone: "Zone 7a", temp: "0°F to 5°F", region: "Mountain West / Southwest", style: "xeriscape", plants: [
+        ["English Lavender (Munstead)", "Fragrant drought hardy border · Full sun"],
+        ["Blue Oat Grass", "Cold hardy architectural clump · Very low water"],
+        ["Apache Plume", "Native high desert shrub · Feathery seed heads"],
+        ["Agave parryi (Artichoke Agave)", "Cold hardy sculptural succulent to Zone 5b"],
+        ["Rabbitbrush (Dwarf)", "Native golden late summer blooms · Zero watering"],
+        ["Red Valerian / Penstemon", "Native xeric perennial color · Pollinator magnet"],
+      ]},
+      9: { zone: "Zone 9b", temp: "25°F to 30°F", region: "West Coast / California", style: "xeriscape", plants: [
+        ["Cleveland Sage", "California native fragrance · Very low summer water"],
+        ["Blue Chalksticks / Agave", "Modern architectural succulent groundcover"],
+        ["Westringia (Coast Rosemary)", "Clean grey green evergreen hedge · Drought hardy"],
+        ["Deer Grass (Muhlenbergia rigens)", "Iconic California native ornamental grass"],
+        ["French Lavender", "Year round mild climate blooms · Low water"],
+        ["Dwarf Olive (Little Ollie)", "Non fruiting Mediterranean evergreen focal shrub"],
+      ]},
+    };
+
+    function lookup() {
+      const raw = (document.getElementById("zip-input").value || "").replace(/\D/g, "");
+      const prefix = raw.length ? Number(raw[0]) : 7;
+      const data = ZONES[prefix] || ZONES[7];
+      document.getElementById("z-zone").textContent = data.zone;
+      document.getElementById("z-temp").textContent = data.temp;
+      document.getElementById("z-region").textContent = data.region;
+      document.getElementById("z-cta").href = `/?area=front-yard&style=${data.style}#studio`;
+      const ul = document.getElementById("z-plants");
+      ul.textContent = "";
+      data.plants.forEach(([name, desc]) => {
+        const li = document.createElement("li");
+        li.className = "plan-item";
+        const n = document.createElement("span");
+        n.className = "body-4";
+        n.textContent = name;
+        const d = document.createElement("span");
+        d.className = "caption-4 text-secondary";
+        d.textContent = desc;
+        li.append(n, d);
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById("zip-btn").addEventListener("click", lookup);
+    document.getElementById("zip-input").addEventListener("input", () => {
+      if (document.getElementById("zip-input").value.replace(/\D/g, "").length === 5) lookup();
+    });
+    lookup();
+  </script>
+</body>
+</html>

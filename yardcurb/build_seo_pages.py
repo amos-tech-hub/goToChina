@@ -18,6 +18,7 @@ from datetime import date
 import html
 import json
 from pathlib import Path
+from seo_expansion_data import build_expansion_pages
 
 BASE_URL = "https://yardcurb.app"
 WEB_DIR = Path(__file__).parent / "web"
@@ -29,29 +30,34 @@ HREFLANG_CLUSTERS = {
         "en": "/tools/curb-appeal-ai",
         "de": "/de/vorgarten-gestalten-ki",
         "fr": "/fr/amenagement-jardin-ia",
+        "es": "/es/diseno-jardines-ia",
         "ja": "/ja/gaikou-simulation-ai",
     },
     "exterior-paint": {
         "en": "/tools/exterior-paint-visualizer",
         "de": "/de/hausfassade-streichen-simulator-ki",
         "fr": "/fr/simulation-facade-maison-ia",
+        "es": "/es/simulador-pintura-fachada-gratis",
         "ja": "/ja/gaiheki-tosou-simulation-ai",
     },
     "backyard": {
         "en": "/tools/backyard-fire-pit-design",
         "de": "/de/garten-planer-ki",
         "fr": "/fr/amenagement-jardin-ia",
+        "es": "/es/diseno-patio-trasero-ia",
         "ja": "/ja/niwa-design-ai",
     },
     "patio": {
         "en": "/tools/small-patio-makeover",
         "de": "/de/terrasse-umgestalten-ki",
         "fr": "/fr/plan-terrasse-ia",
+        "es": "/es/pergola-terraza-ia",
         "ja": "/ja/wood-deck-simulation-ai",
     },
     "low-maintenance": {
         "en": "/tools/low-maintenance-garden",
         "fr": "/fr/jardin-sans-entretien-ia",
+        "es": "/es/jardin-bajo-mantenimiento-ia",
     },
 }
 
@@ -73,6 +79,11 @@ SLUG_TO_CLUSTER = {
     "wood-deck-simulation-ai": "patio",
     "low-maintenance-garden": "low-maintenance",
     "jardin-sans-entretien-ia": "low-maintenance",
+    "diseno-jardines-ia": "front-yard",
+    "simulador-pintura-fachada-gratis": "exterior-paint",
+    "diseno-patio-trasero-ia": "backyard",
+    "pergola-terraza-ia": "patio",
+    "jardin-bajo-mantenimiento-ia": "low-maintenance",
 }
 
 GTM_SNIPPET = """  <!-- Google Tag Manager & GA4 -->
@@ -138,7 +149,7 @@ LOCALE_UI = {
         "nav_home": "ホーム",
         "nav_studio": "スタジオ",
         "nav_pricing": "料金",
-        "nav_all": "全30ツール",
+        "nav_all": "全70ツール",
         "cta_primary": "この設定で無料シミュレーション",
         "cta_sub": "2回無料・クレカ不要・買い切りパック $9 から",
         "before": "施工前",
@@ -149,6 +160,22 @@ LOCALE_UI = {
         "faq_title": "よくある質問",
         "related_title": "関連する外構・庭デザインツール",
         "back_home": "YardCurb スタジオに戻る",
+    },
+    "es": {
+        "nav_home": "Inicio",
+        "nav_studio": "Estudio",
+        "nav_pricing": "Precios",
+        "nav_all": "Todas las herramientas",
+        "cta_primary": "Abrir en el estudio gratis",
+        "cta_sub": "2 diseños gratis · Sin tarjeta · Pago único desde $9",
+        "before": "Antes",
+        "after": "Después",
+        "included_title": "Qué conserva y genera esta plantilla",
+        "budget_title": "Rangos típicos de presupuesto DIY vs profesional",
+        "guide_title": "Consejos prácticos antes de comenzar",
+        "faq_title": "Preguntas frecuentes",
+        "related_title": "Otras herramientas de jardín y fachada",
+        "back_home": "Volver al estudio YardCurb",
     },
 }
 
@@ -870,6 +897,12 @@ def render_page(page: dict, related: list[dict]) -> str:
             "backyard": f"Pour {page['keyword']}, pensez d abord aux circulations, aux zones d ombre en fin de journée et au drainage avant de commander dalles ou végétaux. Budget indicatif matériaux : {page['diy_range']}.",
             "patio": f"Lors d un projet {page['keyword']}, vérifiez la pente d évacuation d eau (2 %) et l ouverture des baies vitrées avant de poser une pergola ou un dallage. Comparez facilement les fourchettes DIY ({page['diy_range']}) et artisan ({page['pro_range']}).",
         },
+        "es": {
+            "front-yard": f"Al planificar {page['keyword']}, deja un paso libre de al menos 110 cm y separa los arbustos 40 cm de la pared para evitar humedad. El presupuesto típico en materiales DIY es de {page['diy_range']}.",
+            "exterior": f"Antes de decidir en {page['keyword']}, recuerda que la luz solar exterior aclara la pintura aproximadamente un tono respecto al muestrario. Compara tus opciones sobre tu casa real antes de pedir presupuesto ({page['pro_range']}).",
+            "backyard": f"En proyectos de {page['keyword']}, define primero el drenaje, las zonas de sombra y el espacio libre alrededor de mesas o fogones. Materiales DIY estimados: {page['diy_range']}.",
+            "patio": f"Al diseñar {page['keyword']}, confirma una pendiente del 2% hacia afuera de la casa y el espacio libre de puertas antes de instalar pérgolas o adoquines ({page['diy_range']} DIY vs {page['pro_range']} profesional).",
+        },
         "ja": {
             "front-yard": f"{page['keyword']}を進める際は、玄関アプローチの有効幅（100〜120cm目安）と雨天時の水はけ、外壁から30cm以上の植栽スペース確保がポイントです。DIY材料の目安は{page['diy_range']}、業者依頼は{page['pro_range']}です。",
             "exterior": f"{page['keyword']}では、小さな色見本帳より太陽光の下で明るく見えやすい「面積効果」に注意が必要です。屋根色やサッシ枠とのバランスを事前に写真で確認してから塗装業者（目安{page['pro_range']}）へ相談すると失敗を防げます。",
@@ -1051,7 +1084,7 @@ def render_page(page: dict, related: list[dict]) -> str:
 
 def render_hub() -> str:
     groups = {}
-    for p in PAGES:
+    for p in globals().get("PAGES_FOR_HUB", PAGES):
         groups.setdefault(p["category"], []).append(p)
 
     sections = []
@@ -1105,18 +1138,25 @@ def render_hub() -> str:
 
 
 def build():
-    urls = [f"{BASE_URL}/", f"{BASE_URL}/tools/", f"{BASE_URL}/privacy.html", f"{BASE_URL}/terms.html"]
+    all_pages = PAGES + build_expansion_pages()
+    calc_urls = [
+        (f"{BASE_URL}/calculators/exterior-paint-cost", "0.9", "weekly"),
+        (f"{BASE_URL}/calculators/usda-zone-plants", "0.9", "weekly"),
+        (f"{BASE_URL}/calculators/patio-paver-cost", "0.9", "weekly"),
+    ]
 
-    for i, page in enumerate(PAGES):
+    for page in all_pages:
         out_dir = WEB_DIR / page["dir"]
         out_dir.mkdir(parents=True, exist_ok=True)
-        same_lang = [p for p in PAGES if p["lang"] == page["lang"] and p["slug"] != page["slug"]]
-        related = (same_lang + [p for p in PAGES if p["slug"] != page["slug"]])[:3]
+        same_cat = [p for p in all_pages if p["category"] == page["category"] and p["slug"] != page["slug"]]
+        same_lang = [p for p in all_pages if p["lang"] == page["lang"] and p["slug"] != page["slug"]]
+        related = (same_cat + same_lang + [p for p in all_pages if p["slug"] != page["slug"]])[:3]
         out_file = out_dir / f"{page['slug']}.html"
         out_file.write_text(render_page(page, related), encoding="utf-8")
-        urls.append(f"{BASE_URL}/{page['dir']}/{page['slug']}.html")
 
-    # Hub index
+    # Hub index (include all_pages)
+    global PAGES_FOR_HUB
+    PAGES_FOR_HUB = all_pages
     (WEB_DIR / "tools").mkdir(parents=True, exist_ok=True)
     (WEB_DIR / "tools" / "index.html").write_text(render_hub(), encoding="utf-8")
 
@@ -1124,8 +1164,8 @@ def build():
     sitemap_rows = [
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/tools/", "0.9", "weekly"),
-    ]
-    for p in PAGES:
+    ] + calc_urls
+    for p in all_pages:
         sitemap_rows.append((f"{BASE_URL}/{p['dir']}/{p['slug']}", "0.85", "weekly"))
     sitemap_rows.append((f"{BASE_URL}/privacy", "0.3", "monthly"))
     sitemap_rows.append((f"{BASE_URL}/terms", "0.3", "monthly"))
@@ -1185,9 +1225,12 @@ def build():
         "- Official paint palettes: Sherwin-Williams (SW 7008 Alabaster, SW 7069 Iron Ore, SW 7048 Urbane Bronze, SW 7005 Pure White, SW 7029 Agreeable Gray, SW 6258 Tricorn Black, SW 6178 Clary Sage) and Benjamin Moore (OC-17 White Dove, HC-154 Hale Navy, HC-172 Revere Pewter, 2124-10 Wrought Iron).",
         "- Climate plans: Maps US ZIP codes (USDA Plant Hardiness Zone Map) and international cities (EU, UK, Japan, Australia) to hardy plant lists and DIY vs contractor cost estimates.",
         "",
-        "## Specialty Tool Pages (EN / DE / FR / JA)",
+        "## Specialty Tool Pages (EN / DE / FR / ES / JA + 20 US States + 14 Paint Codes)",
+        f"- [Free Exterior Paint Cost & Gallon Calculator]({BASE_URL}/calculators/exterior-paint-cost)",
+        f"- [Free USDA Hardiness Zone & Native Plant Lookup]({BASE_URL}/calculators/usda-zone-plants)",
+        f"- [Free Backyard Patio Paver & Pergola Calculator]({BASE_URL}/calculators/patio-paver-cost)",
     ]
-    for p in PAGES:
+    for p in all_pages:
         llms_lines.append(f"- [{p['h1']}]({BASE_URL}/{p['dir']}/{p['slug']}): {p['meta_desc']}")
     (WEB_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
@@ -1227,9 +1270,9 @@ def build():
         "- Benjamin Moore Revere Pewter + Wrought Iron: Body HC-172 Revere Pewter (#CBC6BA) | Trim 2124-10 Wrought Iron (#44474A)",
         "(Note: Sherwin-Williams and Benjamin Moore are registered trademarks of their respective owners; color codes are provided for visual planning reference only.)",
         "",
-        "## 4. Complete 28-Tool Directory & Planning Cost Ranges",
+        "## 4. Complete 70-Page Tool, State & Paint Directory",
     ]
-    for p in PAGES:
+    for p in all_pages:
         full_lines.append(f"### {p['h1']} ({p['lang'].upper()})")
         full_lines.append(f"- URL: {BASE_URL}/{p['dir']}/{p['slug']}")
         full_lines.append(f"- Target query: {p['keyword']}")
@@ -1240,7 +1283,7 @@ def build():
         full_lines.append("")
     (WEB_DIR / "llms-full.txt").write_text("\n".join(full_lines), encoding="utf-8")
 
-    print(f"Generated {len(PAGES)} pSEO pages, tools hub, sitemap.xml ({len(sitemap_rows)} URLs), robots.txt, llms.txt, and llms-full.txt.")
+    print(f"Generated {len(all_pages)} pSEO pages, tools hub, sitemap.xml ({len(sitemap_rows)} URLs), robots.txt, llms.txt, and llms-full.txt.")
 
 
 if __name__ == "__main__":

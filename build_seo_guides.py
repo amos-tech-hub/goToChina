@@ -722,6 +722,98 @@ GUIDES = [
             ("Can I pay Nanjing Drum Tower Hospital International Center with Visa or Mastercard?", "Yes, international cards as well as Alipay and WeChat Pay with foreign cards are accepted at the International Medical Center."),
         ],
     },
+    {
+        "slug": "boao-lecheng-accredited-hospitals-list-guide",
+        "city": "Hainan (Boao)",
+        "track": "Boao Lecheng pilot zone",
+        "title": "Boao Lecheng accredited hospitals list and international access guide (2026)",
+        "meta_title": "Boao Lecheng Hospitals List & 2026 International Access Guide | SinoCareRoute",
+        "meta_desc": "Compare top hospitals inside Hainan's Boao Lecheng International Medical Tourism Pilot Zone: Ruijin Hainan Hospital, West China Lecheng, and Boao Super Hospital. 30 day visa free entry and costs.",
+        "summary": "A clear breakdown of the flagship public and international hospitals operating inside Hainan's Boao Lecheng Pilot Zone, which specialties each campus leads, and how overseas patients initiate remote record screening.",
+        "stay": "5 to 14 days",
+        "cost": "$1,500+ specialized evaluation and care",
+        "visa": "30 day Hainan visa free policy (59 countries)",
+        "booking": "Remote pathology submission to hospital international desk",
+        "chinese_names": "上海瑞金医院海南医院 / 四川大学华西乐城医院 / 博鳌超级医院",
+        "costs_table": [
+            ("Remote international case review (pathology + imaging)", "$150 to $350", "$600 to $1,500"),
+            ("Ruijin Hainan precision oncology or metabolic workup", "$1,200 to $2,600", "$4,500 to $8,500"),
+            ("West China Lecheng specialist diagnostic consult", "$110 to $210", "$500 to $900"),
+            ("Boao coastal hotel stay near Lecheng (per night)", "$65 to $140", "$220 to $450"),
+        ],
+        "sections": [
+            (
+                "Flagship hospitals inside Boao Lecheng Pilot Zone",
+                "Boao Lecheng is not a single hospital—it is a national medical zone hosting over 30 accredited institutions. Three public academic branches stand out for international visitors: Ruijin Hainan Hospital (operated by Shanghai Ruijin Hospital, leading hematology, oncology, and innovative drug access), West China Lecheng Hospital (operated by Chengdu's West China Hospital, strong in thoracic and multidisciplinary diagnostics), and Boao Super Hospital (shared platform hosting top national academician teams across ophthalmology, ENT, and neurology).",
+            ),
+            (
+                "How overseas visitors qualify for special access therapies",
+                "Under Hainan's special pilot policy, approved hospitals in Boao Lecheng can administer selected US FDA, EU EMA, or Japan PMDA approved drugs and medical devices before nationwide mainland approval. Foreign patients must submit prior pathology, genomic reports, and current prescriptions at least 2 to 3 weeks ahead for formal physician review before booking flights.",
+            ),
+            (
+                "Hainan 30 day visa free entry and Haikou rail connection",
+                "Passport holders from 59 countries (including the US, UK, Canada, Australia, EU nations, Russia, and Gulf states) enter Hainan visa free for up to 30 days. Fly into Haikou Meilan International Airport (HAK) and board the 45 minute high speed train directly to Boao Station, 15 minutes by taxi from the Lecheng medical zone.",
+            ),
+        ],
+        "itinerary": [
+            ("21 days prior", "Submit translated pathology and imaging to Ruijin Hainan or West China Lecheng international desk."),
+            ("Day 1", "Land at Haikou Meilan (HAK) under 30 day Hainan visa free entry and ride high speed rail to Boao."),
+            ("Day 2 to 5", "In person specialist evaluation, confirmatory lab panels, and scheduled clinical therapy inside Lecheng."),
+            ("Day 6 to 8", "Post treatment observation, bilingual discharge summary collection, and coastal recovery."),
+        ],
+        "hotel_title": "Quiet recovery hotels inside Boao Lecheng Pilot Zone",
+        "hotel_url": "https://www.trip.com/t/AL6lwznJTX2",
+        "faqs": [
+            ("Which hospital is best inside Boao Lecheng for foreign patients?", "Ruijin Hainan Hospital and West China Lecheng Hospital are the two strongest public academic anchors for complex oncology, hematology, and multidisciplinary evaluations, while Boao Super Hospital specializes in ophthalmology and ENT academician teams."),
+            ("Can I pay Boao Lecheng hospitals directly with a foreign card or wire?", "Yes. Always pay clinical invoices directly to the hospital's official cashier or corporate account via Visa, Mastercard, or international bank transfer—never through personal intermediary accounts."),
+        ],
+    },
+    {
+        "slug": "chengdu-hospitals-for-foreigners-guide",
+        "city": "Chengdu",
+        "track": "Neuro, spine and orthopedics",
+        "title": "Chengdu hospitals for foreigners: West China IMD vs international clinics (2026)",
+        "meta_title": "Chengdu Hospitals for Foreigners: West China IMD & International Clinics (2026) | SinoCareRoute",
+        "meta_desc": "Compare Chengdu's best hospitals welcoming international patients: West China Hospital International Medical Center, Global Doctor Chengdu, and Chengdu TCM Hospital. Passport booking, insurance, and costs.",
+        "summary": "A side by side guide to choosing between public Grade 3A International Medical Centers and English speaking private clinics in Chengdu, including passport registration, direct insurance billing, and 240 hour visa free entry.",
+        "stay": "3 to 7 days",
+        "cost": "$75 to $180 consultation",
+        "visa": "240 hour visa free transit (Chengdu Tianfu Airport) or 30 day visa free",
+        "booking": "International desk phone (+86 28 85422098) or English clinic booking",
+        "chinese_names": "四川大学华西医院国际医疗中心 / 成都环球医生 / 成都中医药大学附属医院",
+        "costs_table": [
+            ("West China Hospital IMD specialist consultation", "$75 to $160", "$350 to $750"),
+            ("Global Doctor Chengdu English GP / outpatient visit", "$90 to $145", "$250 to $450"),
+            ("Chengdu TCM Hospital acupuncture and Tuina session", "$35 to $85", "$140 to $260"),
+            ("3.0T MRI or chest CT scan in Chengdu", "$130 to $215", "$1,400 to $3,000"),
+        ],
+        "sections": [
+            (
+                "Which Chengdu hospitals welcome international patients?",
+                "International visitors in Chengdu generally choose among three distinct tiers. For complex diagnostics, thoracic surgery, neurology, or oncology, West China Hospital of Sichuan University (International Medical Center, No. 37 Guoxue Alley) ranks number two in China. For routine English speaking primary care, prescriptions, and direct international insurance billing, Global Doctor Chengdu offers zero language friction. For hospital grade acupuncture and musculoskeletal rehabilitation, the Affiliated Hospital of Chengdu University of TCM provides licensed clinical therapy.",
+            ),
+            (
+                "How Chengdu hospitals handle foreign payments and insurance",
+                "West China Hospital's International Medical Center and private international clinics accept Visa, Mastercard, Alipay, and WeChat Pay. Private clinics support direct billing with major global insurers (Cigna, Bupa, Allianz, MSH), while public International Medical Departments issue official stamped fiscal receipts (fapiao) and English medical summaries for home country reimbursement.",
+            ),
+            (
+                "Chengdu vs Hangzhou for international medical travelers",
+                "Travelers often compare Chengdu and Hangzhou as calmer, more affordable alternatives to Beijing and Shanghai. Choose Hangzhou (Sir Run Run Shaw Hospital, mainland China's first JCI accredited public hospital) if you are flying into Shanghai and want minimally invasive surgery 45 minutes away by bullet train. Choose Chengdu (West China Hospital) if you want top thoracic/oncology academic strength paired with direct flights into Chengdu Tianfu Airport (TFU) under the 240 hour visa free transit policy.",
+            ),
+        ],
+        "itinerary": [
+            ("Pre trip", "Call West China IMD (+86 28 85422098) or book Global Doctor Chengdu online and prepare prior imaging."),
+            ("Day 1", "Land at Chengdu Tianfu Airport (TFU), activate China eSIM, and stay near Huaxiba or Chunxi Road."),
+            ("Day 2", "Register with your foreign passport at the international desk and complete specialist consultation plus lab work."),
+            ("Day 3 to 5", "Complete MRI/CT imaging or TCM sessions, collect stamped English receipts, and depart."),
+        ],
+        "hotel_title": "Hotels near West China Hospital and Chengdu Chunxi Road",
+        "hotel_url": "https://www.trip.com/t/AL6lwznJTX2",
+        "faqs": [
+            ("Do Chengdu hospitals have English speaking doctors?", "Yes. West China Hospital's International Medical Center and private clinics like Global Doctor Chengdu provide English speaking physicians and bilingual nursing staff when booked in advance."),
+            ("Can I fly into Chengdu under China's 240 hour visa free transit?", "Yes. Chengdu Tianfu International Airport (TFU) is an approved 240 hour visa free transit port for travelers holding a confirmed onward ticket to a third country or region."),
+        ],
+    },
 ]
 
 
@@ -741,6 +833,8 @@ GUIDE_MEDIA = {
     "chengdu-west-china-hospital-international-guide": ("../images/chengdu-westchina.jpg", "Real photograph of West China Hospital Sichuan University in Chengdu (Wikimedia Commons, CC BY-SA 4.0)", "No. 37 Guoxue Alley, Wuhou District, Chengdu · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
     "wuhan-tongji-hospital-international-department-guide": ("../images/wuhan-tongji.jpg", "Real photograph of Wuhan Tongji Hospital Hankou Campus (Wikimedia Commons, CC BY-SA 4.0)", "No. 1095 Jiefang Avenue, Qiaokou District, Wuhan · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
     "nanjing-drum-tower-hospital-international-guide": ("../images/nanjing-drumtower.jpg", "Real photograph of Nanjing Drum Tower Hospital (Wikimedia Commons, CC BY-SA 3.0)", "No. 321 Zhongshan Road, Gulou District, Nanjing · Photo: Wikimedia Commons (CC BY-SA 3.0)"),
+    "boao-lecheng-accredited-hospitals-list-guide": ("../images/hainan-boao.jpg", "Real photograph of Boao International Hospital inside Boao Lecheng Pilot Zone, Hainan (Wikimedia Commons, CC BY-SA 4.0)", "Boao Lecheng International Medical Tourism Pilot Zone, Qionghai, Hainan · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
+    "chengdu-hospitals-for-foreigners-guide": ("../images/chengdu-westchina.jpg", "Real photograph of West China Hospital of Sichuan University in Chengdu (Wikimedia Commons, CC BY-SA 4.0)", "No. 37 Guoxue Alley, Wuhou District, Chengdu, Sichuan · Photo: Wikimedia Commons (CC BY-SA 4.0)"),
 }
 
 
@@ -757,7 +851,13 @@ def render_guide_page(guide: dict, all_guides: list[dict]) -> str:
         if guide["slug"] == "hainan-boao-lecheng-medical-tourism-guide"
         else "https://safetywing.com/nomad-insurance?referenceID=26649691&campaign=adam999&utm_campaign=adam999&utm_source=26649691&utm_medium=Ambassador"
     )
-    related = [g for g in all_guides if g["slug"] != guide["slug"]][:3]
+    # Prioritize same-city or same-track siblings for strong Topical Cluster internal linking
+    same_cluster = [
+        g for g in all_guides
+        if g["slug"] != guide["slug"] and (g["city"] == guide["city"] or g["track"] == guide["track"])
+    ]
+    others = [g for g in all_guides if g["slug"] != guide["slug"] and g not in same_cluster]
+    related = (same_cluster + others)[:3]
 
     direct_answer = (
         f"In 2026, international visitors seeking {guide['track'].lower()} in {guide['city']} typically plan "
@@ -1176,7 +1276,7 @@ def render_guides_hub(all_guides: list[dict]) -> str:
   <main id="main-content" style="padding-top:128px;padding-bottom:80px;">
     <div class="container" style="display:flex;flex-direction:column;gap:40px;">
       <header style="max-width:680px;display:flex;flex-direction:column;gap:16px;">
-        <span class="caption-3 mono-data text-accent">15 DEEP DIVE PLAYBOOKS</span>
+        <span class="caption-3 mono-data text-accent">17 DEEP DIVE PLAYBOOKS</span>
         <h1 class="heading-1 hero-heading">China medical travel playbooks by city and specialty</h1>
         <p class="body-3 text-secondary">
           Every guide includes real 2026 cost comparisons, passport registration instructions, day by day routes, and hotel districts near top hospitals.

@@ -1,0 +1,21 @@
+id,site_name,category,submit_url,auth_required,expected_rel,status,live_url,last_checked,notes
+1,GitHub Repository,Code/Authority,https://github.com/,yes,nofollow,ready,https://github.com/,,Push README.md + set repo Website to https://sinocareroute.com
+2,Pinterest Business,Visual Search,https://www.pinterest.com/,yes,nofollow,in_progress,https://www.pinterest.com/,,Domain verified; publish 2-3 vertical pins/day
+3,Product Hunt,Product Launch,https://www.producthunt.com/posts/new,yes,nofollow,pending,,,Launch as Free China Hospital Finder & Medical Cost Calculator
+4,AlternativeTo,Software/Tool Directory,https://alternativeto.net/manage-app/,yes,nofollow,pending,,,List as free alternative to Bookimed / Qunomedical for China
+5,SaaSHub,Tool Directory,https://www.saashub.com/submit,yes,dofollow,pending,,,Submit under Travel / Healthcare Tools
+6,Uneed,Maker Directory,https://www.uneed.best/submit-a-tool,yes,dofollow,pending,,,Free queue available; clean maker directory
+7,Fazier,Startup Directory,https://fazier.com/submit,yes,dofollow,pending,,,Fast submission for indie web tools
+8,MicroLaunch,Indie Launch,https://microlaunch.net/,yes,dofollow,pending,,,Good for indie web apps and calculators
+9,SimpleLister,Free Directory,https://simplelister.com/submit,no,dofollow,dead_redirect,,,Redirected to unrelated domain; skip
+10,StartupStash,Resource Directory,https://startupstash.com/add-listing/,yes,dofollow,pending,,,Submit under Travel / Health Resources
+11,BetaPage,Startup Directory,https://betapage.co/submit-startup,yes,nofollow,pending,,,Free indie product listing
+12,Launching Next,Startup Directory,https://www.launchingnext.com/submit/,no,dofollow,ready_to_submit,,,Form filled in browser; awaiting user bot check + Submit click
+13,SideProjectors,Indie Directory,https://www.sideprojectors.com/project/submit,yes,nofollow,pending,,,Great for solo developer web projects
+14,1000 Tools,Tool Directory,https://1000.tools/submit,yes,dofollow,skipped_paid,,,Now paid-only ($5.99/mo); skip
+15,OpenHunts,Product Directory,https://openhunts.com/,yes,dofollow,pending,,,Indie launch directory
+16,Medium,Content Platform,https://medium.com/new-story,yes,nofollow,pending,,,Publish 3 condensed China medical travel guides linking back
+17,Substack,Newsletter/Blog,https://substack.com/,yes,nofollow,pending,,,Cross-post 2026 China Medical Cost Index
+18,Quora,Q&A Platform,https://www.quora.com/,yes,nofollow,pending,,,Answer 5 high-intent Shenzhen dental & PUMCH questions
+19,LinkedIn Articles,Professional Network,https://www.linkedin.com/article/new/,yes,nofollow,pending,,,Publish expat healthcare in China executive guide
+20,Hacker News Show HN,Tech Community,https://news.ycombinator.com/submit,yes,nofollow,pending,,,Optional: Show HN: Static 100/100 PageSpeed China Hospital Directory for Foreigners
